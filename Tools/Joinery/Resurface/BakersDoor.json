@@ -1,0 +1,20 @@
+{
+  "model": "google/nano-banana-3/edit",
+  "parameters": {
+    "num_images": 1,
+    "output_format": "png",
+    "resolution": "4K",
+    "limit_generations": true,
+    "thinking_level": "minimal",
+    "enable_web_search": false,
+    "background": "opaque",
+    "prompt": "Restore this exact albedo capture to 4K. Pixel registration is critical, this will be projected back onto its 3D mesh. Treat the input as an orthographic scan. Keep the entire image composition pixel-aligned, the uniform flat grey background and margins, door silhouette, every corner, hinge, wood crack, nail, rosette, window bar, handle and threshold at the identical location and size. Keep the lighting flat, diffuse and unlit, the geometry and broad colors exactly as given. Only restore missing tiny surface information as if photographed with a sharper macro lens. Fine weathered honey-brown timber pores following the existing hewn grain, worn pale fibers on knots, rubbed edges of old oxblood red paint and tiny discontinuous flecks of exposed wood, natural variations in the old frosted yellow glass, pinpoint patina on dulled bronze, eroded porous grey stone foot blocks. Suppress blurry model reconstruction artifacts. No additional objects or carvings, no frame, text, no ambient occlusion, no new shadows, no specular highlights or lighting gradients. No crop, zoom, shift, rotation or perspective.\n",
+    "aspect_ratio": "3:4"
+  },
+  "image_sha256": "bf6218d16d1d4437e09bbac8bf20430505fdecf421aca73a1402bfe81495b354",
+  "sha256": "cb12ab2a585f72c508ce38aa0b1bcbdbc9af4a5929b53d5947d9fd2bbb978bbd",
+  "size": 16963748,
+  "elapsed_seconds": 35,
+  "billable_units": 0.140876538,
+  "usd": 0.140876538
+}

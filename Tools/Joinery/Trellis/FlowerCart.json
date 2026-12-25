@@ -1,0 +1,25 @@
+{
+  "source_faces": 13479024,
+  "triangles": 54578,
+  "extents": [
+    0.6285005807876587,
+    0.46295230090618134,
+    0.9987495243549347
+  ],
+  "seconds": 199.58,
+  "peak_gib": 7.62,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "FlowerCart",
+      "BakersDoor"
+    ],
+    "mode": "1536_cascade",
+    "seed": 694,
+    "tokens": 79500,
+    "triangles": 58000,
+    "size": 4096,
+    "remesh": false,
+    "out": "stonework"
+  }
+}

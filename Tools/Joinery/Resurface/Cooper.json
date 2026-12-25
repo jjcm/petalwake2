@@ -1,0 +1,20 @@
+{
+  "model": "google/nano-banana-3/edit",
+  "parameters": {
+    "num_images": 1,
+    "output_format": "png",
+    "resolution": "4K",
+    "limit_generations": true,
+    "thinking_level": "minimal",
+    "enable_web_search": false,
+    "background": "opaque",
+    "prompt": "Restore missing fine details on this exact 2x2 texture projection of four orthographic views of a single 3D cider barrel. Upscale like an extremely accurate restoration of an old photograph. Spatial consistency and exact alignment are critical. Preserve each of the four different views, including the subtle differences in grain and angle of the hoops and the locations of the carved emblem, plug, and each nail. Do not move, resize or change any silhouettes. Keep EXACTLY the same resolution proportions, even margins and dark flat gray background, same overall values and colour, unlit albedo, no shadows, no gradients. No painting, lighting, decoration or design changes. Sharpen to resolve only realistic microscopic texture that would be there in a close-up photograph: cracks in oak following the vertical grain, pores, sun-bleached flaking fibers, tiny splits, fine scratches and tarnished iron. Nothing new to be added. Return ONLY the 2x2 map with all four casks perfectly registered.\n",
+    "aspect_ratio": "1:1"
+  },
+  "image_sha256": "6a83701ff6227403b42e3e027ca1a3292a74ddc7dfbb19fb3f4c4a861c872ec1",
+  "sha256": "ccfc7df5c027fe067981c78abb3c0d124f61c5630d3da2f57380f4a2e74e6705",
+  "size": 17601999,
+  "elapsed_seconds": 24,
+  "billable_units": 0.140551863,
+  "usd": 0.140551863
+}

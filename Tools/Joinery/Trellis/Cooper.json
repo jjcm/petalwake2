@@ -1,0 +1,24 @@
+{
+  "source_faces": 30119252,
+  "triangles": 32782,
+  "extents": [
+    0.9657894670963287,
+    0.9865417182445526,
+    0.9832004010677338
+  ],
+  "seconds": 560.38,
+  "peak_gib": 16.07,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Cooper"
+    ],
+    "mode": "1536_cascade",
+    "seed": 694,
+    "tokens": 79500,
+    "triangles": 34800,
+    "size": 4096,
+    "remesh": false,
+    "out": "stonework"
+  }
+}

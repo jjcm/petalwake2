@@ -1,0 +1,20 @@
+{
+  "model": "google/nano-banana-3/edit",
+  "parameters": {
+    "num_images": 1,
+    "output_format": "png",
+    "resolution": "4K",
+    "limit_generations": true,
+    "thinking_level": "minimal",
+    "enable_web_search": false,
+    "background": "opaque",
+    "prompt": "Restore fine surface texture in this exact flat orthographic albedo photograph of ONE Alpine window with two shutters. Do not move, redesign, stretch, relight or change a single element. Keep the original dark middle gray flat background and every margin exactly as they are. All four sides of the shuttered window, all six panes of glass, sash bars, iron hinges and brass nails must stay precisely registered at 4K for reprojection. Restore only the tactile detail of a real photograph: worn red paint peeled at the corners revealing pale oak splinters, fine vertical hairline checks, tiny raised grain in the wavy lintel, hammered iron and tarnished brass. Preserve the exact brightness of the amber panes. Subtle hand-blown texture in each amber panel, just discernible rippling. No scenery or reflections added, no flowering plants, no text, no people, no changes in outline. No light or shadow. Return only the detailed texture.\n",
+    "aspect_ratio": "4:3"
+  },
+  "image_sha256": "270e1e1ef01cfed98c9494349868c238888a1351f90e6471caefdffe547520f9",
+  "sha256": "323b415c8f8b4ff4d67ee4ac31e76e2b29f0b3fb886fc72a27ccd0a71542eadb",
+  "size": 16169473,
+  "elapsed_seconds": 28,
+  "billable_units": 0.140678922,
+  "usd": 0.140678922
+}

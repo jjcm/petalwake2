@@ -1,0 +1,26 @@
+{
+  "seed": 76,
+  "source_faces": 11932494,
+  "triangles": 36271,
+  "extents": [
+    0.9933103621006012,
+    0.7194764912128448,
+    0.22719167172908783
+  ],
+  "seconds": 97.9,
+  "peak_gib": 6.88,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Mullion"
+    ],
+    "mode": "1536_cascade",
+    "seed": 71,
+    "tokens": 79500,
+    "triangles": 38700,
+    "size": 4096,
+    "remesh": false,
+    "facade": 16,
+    "out": "thin"
+  }
+}

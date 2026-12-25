@@ -1,0 +1,4015 @@
+{
+  "schema": 1,
+  "bytes": 2719588,
+  "sha256": "14b4c61af989480b1867a0d060fdaf8223c18967077c91f0915e1972f6d96596",
+  "clips": [
+    {
+      "cue": "AnjaBravo",
+      "frames": 124,
+      "rate": 24,
+      "role": "anja",
+      "source": "Records/anja/bravo.json",
+      "sha256": "167efbdc64d617225df7e826c7d156fd7102ec5e1ac1e378e43a1f8e74aa4c7c",
+      "reprojection_px": {
+        "front": 4.188923010768266,
+        "front_x_only": 1.5454584362522024,
+        "side": 2.496201530836339
+      },
+      "height_gap_px": 3.9383892711129205,
+      "fk_error_mm": 0.08967
+    },
+    {
+      "cue": "AnjaFalls",
+      "frames": 124,
+      "rate": 24,
+      "role": "anja",
+      "source": "Records/anja/falls.json",
+      "fingers": {
+        "file": "Fingers/anja/falls.npz",
+        "sha256": "3b522a96d9c4c5c4c9af0b9ecf80c82829fda62e45f5074127efdd6dad4e5772",
+        "active": [
+          8,
+          50
+        ],
+        "crop": {
+          "bind": "AnjaBind.npz",
+          "bind_sha256": "0908d055ddd1007602e497f89a5d239ba0dfd809e3c27098bc0d0d20eec3a4cd",
+          "choice_count": [
+            348,
+            105,
+            43
+          ],
+          "left_mm": 204.893,
+          "right_mm": 202.112,
+          "widths": [
+            80,
+            70,
+            62
+          ]
+        },
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.37,
+          0.78
+        ],
+        "median_height_deviation_px": 2.25,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "ec49e4646123a1eca9091a1a7a1ae90ba6beb61595ef13366f4886d912ea4972",
+        "optical_flow": {
+          "active": [
+            8,
+            50
+          ],
+          "anchors": [
+            8,
+            50
+          ],
+          "holdout_error_px": [
+            0.48,
+            1.66
+          ],
+          "supported": [
+            9,
+            45
+          ],
+          "validation_landmarks": 2081
+        },
+        "reflected": true,
+        "solve": "9ec790b1a4c36369cd636486f215fdeb1f1b8a9d83ef4e100f802d305b1022c6",
+        "source": "anja/falls",
+        "strict": [
+          3,
+          27
+        ],
+        "supported": [
+          9,
+          45
+        ]
+      },
+      "sha256": "9ec790b1a4c36369cd636486f215fdeb1f1b8a9d83ef4e100f802d305b1022c6",
+      "reprojection_px": {
+        "front": 2.4185236156809937,
+        "front_x_only": 0.8137835540574068,
+        "side": 2.323010564362192
+      },
+      "height_gap_px": 2.9737143705973583,
+      "fk_error_mm": 0.08901
+    },
+    {
+      "cue": "AnjaListen",
+      "frames": 124,
+      "rate": 24,
+      "role": "anja",
+      "source": "Records/anja/listen.json",
+      "fingers": {
+        "file": "Fingers/anja/listen.npz",
+        "sha256": "582f9e1231617bd83a8e2afad317d852807e0d4d4feac15372b7e6883eddaaa3",
+        "active": [
+          0,
+          9
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.41
+        ],
+        "median_height_deviation_px": 2.12,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "ec210c850c159814e69db58b55c69c55e7e7aac6a1e7f557ecfc160436486b9c",
+        "optical_flow": {
+          "active": [
+            0,
+            9
+          ],
+          "anchors": [
+            0,
+            8
+          ],
+          "holdout_error_px": [
+            1.23,
+            3.03
+          ],
+          "supported": [
+            0,
+            9
+          ],
+          "validation_landmarks": 216
+        },
+        "reflected": true,
+        "solve": "1f84acfeadbb74db9f7795ef3f87e2f7310af2c873330997640b86ee565060ed",
+        "source": "anja/listen",
+        "strict": [
+          0,
+          7
+        ],
+        "supported": [
+          0,
+          9
+        ]
+      },
+      "sha256": "1f84acfeadbb74db9f7795ef3f87e2f7310af2c873330997640b86ee565060ed",
+      "reprojection_px": {
+        "front": 4.685463980832051,
+        "front_x_only": 1.4361463145855267,
+        "side": 4.935477257857283
+      },
+      "height_gap_px": 3.4297188100739495,
+      "fk_error_mm": 0.08669
+    },
+    {
+      "cue": "AnjaTour",
+      "frames": 124,
+      "rate": 24,
+      "role": "anja",
+      "source": "Records/anja/tour.json",
+      "fingers": {
+        "file": "Fingers/anja/tour.npz",
+        "sha256": "46089623da5c4247ca9ffbf402c9b2bcd6636417119382aaa49a051308ccbb1a",
+        "active": [
+          24,
+          0
+        ],
+        "crop": {
+          "bind": "AnjaBind.npz",
+          "bind_sha256": "0908d055ddd1007602e497f89a5d239ba0dfd809e3c27098bc0d0d20eec3a4cd",
+          "choice_count": [
+            427,
+            57,
+            12
+          ],
+          "left_mm": 204.893,
+          "right_mm": 202.112,
+          "widths": [
+            80,
+            70,
+            62
+          ]
+        },
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.78,
+          0.0
+        ],
+        "median_height_deviation_px": 1.65,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "28ac8d32b2ba9591d7b7690cee91ee96476fa391c9f44989a6926c6d28137317",
+        "optical_flow": {
+          "active": [
+            24,
+            0
+          ],
+          "anchors": [
+            22,
+            5
+          ],
+          "holdout_error_px": [
+            0.32,
+            0.94
+          ],
+          "supported": [
+            22,
+            0
+          ],
+          "validation_landmarks": 949
+        },
+        "reflected": true,
+        "solve": "72a4f20ba3fb78b8f73da3655469087670dcad636143cdfc0d966955b823807d",
+        "source": "anja/tour",
+        "strict": [
+          4,
+          3
+        ],
+        "supported": [
+          22,
+          0
+        ]
+      },
+      "sha256": "72a4f20ba3fb78b8f73da3655469087670dcad636143cdfc0d966955b823807d",
+      "reprojection_px": {
+        "front": 3.2143790501752254,
+        "front_x_only": 0.9009917921236522,
+        "side": 2.779273332973448
+      },
+      "height_gap_px": 3.766991646404999,
+      "fk_error_mm": 0.08903
+    },
+    {
+      "cue": "BrionyBasket",
+      "frames": 124,
+      "rate": 24,
+      "role": "briony",
+      "source": "Records/briony/basket.json",
+      "sha256": "cef845ecd764e0ddd73d1f538b718cfff24e6de93d59a743e4f7de095ccc4805",
+      "reprojection_px": {
+        "front": 4.489450833245024,
+        "front_x_only": 1.52681648729623,
+        "side": 3.140596361114567
+      },
+      "height_gap_px": 5.089446022967817,
+      "fk_error_mm": 0.08402
+    },
+    {
+      "cue": "BrionyDirections",
+      "frames": 124,
+      "rate": 24,
+      "role": "briony",
+      "source": "Records/briony/directions.json",
+      "fingers": {
+        "file": "Fingers/briony/directions.npz",
+        "sha256": "c59e843afa6e9b4953d201c007c2cdf96001f8230a98ba3b15e6c6ea4a550bbd",
+        "active": [
+          14,
+          0
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.696,
+          0.0
+        ],
+        "median_height_deviation_px": 2.6,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "b5b3b0b8127b6f761538aba21e8c8bfeabd8f7b79e77e24ce5dda7a3b451cfd6",
+        "optical_flow": {
+          "active": [
+            14,
+            0
+          ],
+          "anchors": [
+            15,
+            0
+          ],
+          "holdout_error_px": [
+            0.17,
+            1.58
+          ],
+          "supported": [
+            18,
+            0
+          ],
+          "validation_landmarks": 617
+        },
+        "reflected": true,
+        "solve": "0295432ea70df4e7f5bb51e48b438e65509e5e1e7ff680b25f77775eda86fa6c",
+        "source": "briony/directions",
+        "strict": [
+          40,
+          3
+        ],
+        "supported": [
+          18,
+          0
+        ]
+      },
+      "sha256": "0295432ea70df4e7f5bb51e48b438e65509e5e1e7ff680b25f77775eda86fa6c",
+      "reprojection_px": {
+        "front": 3.1982359156757427,
+        "front_x_only": 1.1191259597851457,
+        "side": 2.1879642815614297
+      },
+      "height_gap_px": 3.164855057581436,
+      "fk_error_mm": 0.08644
+    },
+    {
+      "cue": "BrionyLook",
+      "frames": 124,
+      "rate": 24,
+      "role": "briony",
+      "source": "Records/briony/look.json",
+      "fingers": {
+        "file": "Fingers/briony/look.npz",
+        "sha256": "899a44c834c318e4b5965fb142e3259e4986b1034f5bf653c5ae7a85e59687b6",
+        "active": [
+          0,
+          10
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.651
+        ],
+        "median_height_deviation_px": 2.23,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "8a0f25653fa43972c924cd781b4492b4ed3b7d4c488961dce01171d87895334a",
+        "optical_flow": {
+          "active": [
+            0,
+            10
+          ],
+          "anchors": [
+            0,
+            6
+          ],
+          "holdout_error_px": [
+            1.13,
+            2.42
+          ],
+          "supported": [
+            0,
+            8
+          ],
+          "validation_landmarks": 169
+        },
+        "reflected": true,
+        "solve": "64442faa7f0ddf3acc4cbd4f84e672a619bc9d61f18d51d797ad00b11da515e1",
+        "source": "briony/look",
+        "strict": [
+          0,
+          1
+        ],
+        "supported": [
+          0,
+          8
+        ]
+      },
+      "sha256": "64442faa7f0ddf3acc4cbd4f84e672a619bc9d61f18d51d797ad00b11da515e1",
+      "reprojection_px": {
+        "front": 6.703794053813857,
+        "front_x_only": 3.0945454127748047,
+        "side": 6.124517704973018
+      },
+      "height_gap_px": 3.2234991147869034,
+      "fk_error_mm": 0.08418
+    },
+    {
+      "cue": "BrionyThanks",
+      "frames": 124,
+      "rate": 24,
+      "role": "briony",
+      "source": "Records/briony/thanks.json",
+      "fingers": {
+        "file": "Fingers/briony/thanks.npz",
+        "sha256": "7c3bfb39e39b0e25e56168a06801bb407c77742e8736858bd131dc90f2bcf204",
+        "active": [
+          0,
+          31
+        ],
+        "crop": {
+          "choice_count": [
+            322,
+            77,
+            97
+          ],
+          "widths": [
+            80,
+            70,
+            62
+          ]
+        },
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 2.24,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "8aa591d6dcca3f77d999caad304c790c431b4dddcaa5e3955b00bff2a3d81d20",
+        "optical_flow": {
+          "active": [
+            0,
+            31
+          ],
+          "anchors": [
+            0,
+            36
+          ],
+          "holdout_error_px": [
+            0.45,
+            2.35
+          ],
+          "supported": [
+            0,
+            41
+          ],
+          "validation_landmarks": 1218
+        },
+        "reflected": true,
+        "solve": "b1139851f6875ba778360821baaef5620469a021fc302f744b34ac65d60a298e",
+        "source": "briony/thanks",
+        "strict": [
+          0,
+          28
+        ],
+        "supported": [
+          0,
+          41
+        ]
+      },
+      "sha256": "b1139851f6875ba778360821baaef5620469a021fc302f744b34ac65d60a298e",
+      "reprojection_px": {
+        "front": 3.0057113426111575,
+        "front_x_only": 1.194771438166427,
+        "side": 3.0037341706595577
+      },
+      "height_gap_px": 2.5321400569859285,
+      "fk_error_mm": 0.08651
+    },
+    {
+      "cue": "BrionyWelcome",
+      "frames": 124,
+      "rate": 24,
+      "role": "briony",
+      "source": "Records/briony/welcome.json",
+      "fingers": {
+        "file": "Fingers/briony/welcome.npz",
+        "sha256": "c2698d41705fdf7c8b310090badac368773a351651b34dd1cb448f464b68e169",
+        "active": [
+          0,
+          15
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.86,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "30982d1a17312e80c11fe442ed4f95b7d3a2fd862ccd121546f6eb6c5c16dd64",
+        "optical_flow": {
+          "active": [
+            0,
+            15
+          ],
+          "anchors": [
+            0,
+            19
+          ],
+          "holdout_error_px": [
+            0.32,
+            1.87
+          ],
+          "supported": [
+            0,
+            17
+          ],
+          "validation_landmarks": 685
+        },
+        "reflected": true,
+        "solve": "24dcc5bf12fdaa5bd1bd6c058a1ee5dd800584d33e70388b02bb9982ef4689bd",
+        "source": "briony/welcome",
+        "strict": [
+          0,
+          14
+        ],
+        "supported": [
+          0,
+          17
+        ]
+      },
+      "sha256": "24dcc5bf12fdaa5bd1bd6c058a1ee5dd800584d33e70388b02bb9982ef4689bd",
+      "reprojection_px": {
+        "front": 3.57091594407138,
+        "front_x_only": 1.3478375386562753,
+        "side": 3.217291328103367
+      },
+      "height_gap_px": 3.5277156770448506,
+      "fk_error_mm": 0.08663
+    },
+    {
+      "cue": "KitCheer",
+      "frames": 124,
+      "rate": 24,
+      "role": "kit",
+      "source": "Records/kit/cheer.json",
+      "fingers": {
+        "file": "Fingers/kit/cheer.npz",
+        "sha256": "e2757fddae586806395e96a5ced17c664c75d895707d607d95e230cc320c74ba",
+        "active": [
+          0,
+          41
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.59,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "4bba4ed2477edbbe0869ea649c2b4b2115ab2ac199747c0e5b06e8263d2d9f42",
+        "optical_flow": {
+          "active": [
+            0,
+            41
+          ],
+          "anchors": [
+            4,
+            38
+          ],
+          "holdout_error_px": [
+            0.31,
+            1.5
+          ],
+          "supported": [
+            0,
+            38
+          ],
+          "validation_landmarks": 1494
+        },
+        "reflected": true,
+        "solve": "ec3fed88d816d64a82a02c0db60cca097eaad51259e2e225b9265961daff78ab",
+        "source": "kit/cheer",
+        "strict": [
+          1,
+          28
+        ],
+        "supported": [
+          0,
+          38
+        ]
+      },
+      "sha256": "ec3fed88d816d64a82a02c0db60cca097eaad51259e2e225b9265961daff78ab",
+      "reprojection_px": {
+        "front": 4.669457410731922,
+        "front_x_only": 1.2080621876733384,
+        "side": 4.251152234745724
+      },
+      "height_gap_px": 3.586147396125708,
+      "fk_error_mm": 0.08666
+    },
+    {
+      "cue": "KitShelter",
+      "frames": 124,
+      "rate": 24,
+      "role": "kit",
+      "source": "Records/kit/shelter.json",
+      "fingers": {
+        "file": "Fingers/kit/shelter.npz",
+        "sha256": "ff45a8e1250c00f2be4821a5b542361db997a89e72699e6787c102d1f521f376",
+        "active": [
+          6,
+          48
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.534,
+          0.78
+        ],
+        "median_height_deviation_px": 1.41,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "62c4fb618c64fa2106a34b9f5fa6ae51e4cdcd60ace05105cf07d0a797e55b87",
+        "optical_flow": {
+          "active": [
+            6,
+            48
+          ],
+          "anchors": [
+            6,
+            44
+          ],
+          "holdout_error_px": [
+            0.3,
+            1.16
+          ],
+          "supported": [
+            5,
+            44
+          ],
+          "validation_landmarks": 1935
+        },
+        "reflected": true,
+        "solve": "9e51f8a921b95433b224ebd0cbb7fba67efb6d8ee1417f5d36ae8aac3008064f",
+        "source": "kit/shelter",
+        "strict": [
+          7,
+          2
+        ],
+        "supported": [
+          5,
+          44
+        ]
+      },
+      "sha256": "9e51f8a921b95433b224ebd0cbb7fba67efb6d8ee1417f5d36ae8aac3008064f",
+      "reprojection_px": {
+        "front": 4.3397797892867995,
+        "front_x_only": 1.2534123579288519,
+        "side": 5.219588424948446
+      },
+      "height_gap_px": 4.326633691412742,
+      "fk_error_mm": 0.08679
+    },
+    {
+      "cue": "KitSnowsun",
+      "frames": 124,
+      "rate": 24,
+      "role": "kit",
+      "source": "Records/kit/snowsun.json",
+      "fingers": {
+        "file": "Fingers/kit/snowsun.npz",
+        "sha256": "434284b76b0607daa6d410fc639587be276e9be28911c9f885f2cc8e5c1355cb",
+        "active": [
+          0,
+          14
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.54,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "41b5ae3b7e82730e7bf4731079cd502b40451bd2684465083f2a3c54dae165e2",
+        "optical_flow": {
+          "active": [
+            0,
+            14
+          ],
+          "anchors": [
+            0,
+            12
+          ],
+          "holdout_error_px": [
+            0.5,
+            1.68
+          ],
+          "supported": [
+            0,
+            13
+          ],
+          "validation_landmarks": 494
+        },
+        "reflected": true,
+        "solve": "ca7895b3b5eef180c498bee39e9f2d927afa4d4c463f85039c5f34e4ec217c8b",
+        "source": "kit/snowsun",
+        "strict": [
+          0,
+          6
+        ],
+        "supported": [
+          0,
+          13
+        ]
+      },
+      "sha256": "ca7895b3b5eef180c498bee39e9f2d927afa4d4c463f85039c5f34e4ec217c8b",
+      "reprojection_px": {
+        "front": 3.7460673865716285,
+        "front_x_only": 1.3265373339099602,
+        "side": 1.81746666770176
+      },
+      "height_gap_px": 2.967498880550536,
+      "fk_error_mm": 0.08553
+    },
+    {
+      "cue": "KitSurprise",
+      "frames": 124,
+      "rate": 24,
+      "role": "kit",
+      "source": "Records/kit/surprise.json",
+      "fingers": {
+        "file": "Fingers/kit/surprise.npz",
+        "sha256": "ef2afbc1ec3dc538649dae858581d8c44687991f3897886e1c28c81b2dca2c03",
+        "active": [
+          0,
+          55
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.98,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "920aa61108d509e5c2cd91c5bd4eb8f025d5429bc9b90c4683a06eeb1b45f9db",
+        "optical_flow": {
+          "active": [
+            0,
+            55
+          ],
+          "anchors": [
+            0,
+            51
+          ],
+          "holdout_error_px": [
+            0.78,
+            2.17
+          ],
+          "supported": [
+            0,
+            51
+          ],
+          "validation_landmarks": 2034
+        },
+        "reflected": true,
+        "solve": "69ccc00d186cd72c360bf3a3bed144337511a96a76b349c2842d859cacf0ff99",
+        "source": "kit/surprise",
+        "strict": [
+          0,
+          44
+        ],
+        "supported": [
+          0,
+          51
+        ]
+      },
+      "sha256": "69ccc00d186cd72c360bf3a3bed144337511a96a76b349c2842d859cacf0ff99",
+      "reprojection_px": {
+        "front": 4.761342245337526,
+        "front_x_only": 1.0513799399977959,
+        "side": 3.9190736497520677
+      },
+      "height_gap_px": 4.226563408999834,
+      "fk_error_mm": 0.08839
+    },
+    {
+      "cue": "KitWin",
+      "frames": 124,
+      "rate": 24,
+      "role": "kit",
+      "source": "Records/kit/win.json",
+      "fingers": {
+        "file": "Fingers/kit/win.npz",
+        "sha256": "e0beabe8bc5fd1833d25745649e5525b8162dd27ad9e0b63851faf59b45a0865",
+        "active": [
+          0,
+          16
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.568
+        ],
+        "median_height_deviation_px": 2.71,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "e4667e87160288b7200b041c0683d48857f44159b0d2ebc68ad47f480ee585a6",
+        "optical_flow": {
+          "active": [
+            0,
+            16
+          ],
+          "anchors": [
+            0,
+            16
+          ],
+          "holdout_error_px": [
+            0.43,
+            1.86
+          ],
+          "supported": [
+            0,
+            24
+          ],
+          "validation_landmarks": 493
+        },
+        "reflected": true,
+        "solve": "fcea196fa2f8aafe59aad47a5af27e0e47340255c07b4fbc94c7185dd3d321de",
+        "source": "kit/win",
+        "strict": [
+          0,
+          7
+        ],
+        "supported": [
+          0,
+          24
+        ]
+      },
+      "sha256": "fcea196fa2f8aafe59aad47a5af27e0e47340255c07b4fbc94c7185dd3d321de",
+      "reprojection_px": {
+        "front": 4.434236324503539,
+        "front_x_only": 1.5110517908854686,
+        "side": 5.170089228076337
+      },
+      "height_gap_px": 3.721538117005446,
+      "fk_error_mm": 0.08817
+    },
+    {
+      "cue": "LarkAgree",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/agree.json",
+      "fingers": {
+        "file": "Fingers/lark/agree.npz",
+        "sha256": "9a3cb90ad71f4f1db1fae52c3924e7cdc26e9af20b86b06513ba1a2f8c1f7fd7",
+        "active": [
+          0,
+          22
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 2.13,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "dc8eee6f7cb93024f2d58847d578367560da21f5b28c157027edec00d57c70fd",
+        "optical_flow": {
+          "active": [
+            0,
+            22
+          ],
+          "anchors": [
+            0,
+            25
+          ],
+          "holdout_error_px": [
+            0.19,
+            0.55
+          ],
+          "supported": [
+            0,
+            22
+          ],
+          "validation_landmarks": 942
+        },
+        "reflected": true,
+        "solve": "88137e76487400419ca1e0302d3e387906cf0b7f09f5981dbe21a7063082ed34",
+        "source": "lark/agree",
+        "strict": [
+          0,
+          17
+        ],
+        "supported": [
+          0,
+          22
+        ]
+      },
+      "sha256": "88137e76487400419ca1e0302d3e387906cf0b7f09f5981dbe21a7063082ed34",
+      "reprojection_px": {
+        "front": 2.2173188278230698,
+        "front_x_only": 0.5669447396823396,
+        "side": 2.0292966775528356
+      },
+      "height_gap_px": 2.60774493830011,
+      "fk_error_mm": 0.089
+    },
+    {
+      "cue": "LarkAlight",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/alight.json",
+      "fingers": {
+        "file": "Fingers/lark/alight.npz",
+        "sha256": "83fd8781ed143365ddaaf9f96e7bbdefa521daad54353a6873b2e046401b481b",
+        "active": [
+          0,
+          32
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.066,
+          0.78
+        ],
+        "median_height_deviation_px": 1.69,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "22ac0e5a443cac9d65a9f8dafac0f475698f2b2d53d1dfa52ef456a75463f71b",
+        "optical_flow": {
+          "active": [
+            0,
+            32
+          ],
+          "anchors": [
+            4,
+            30
+          ],
+          "holdout_error_px": [
+            0.45,
+            1.54
+          ],
+          "supported": [
+            2,
+            30
+          ],
+          "validation_landmarks": 1262
+        },
+        "reflected": true,
+        "solve": "3b596f66b6011c7dc2cc2a2436cd51c825ac1e5facefc80debf5d7f3ba863c2d",
+        "source": "lark/alight",
+        "strict": [
+          2,
+          7
+        ],
+        "supported": [
+          2,
+          30
+        ]
+      },
+      "sha256": "3b596f66b6011c7dc2cc2a2436cd51c825ac1e5facefc80debf5d7f3ba863c2d",
+      "reprojection_px": {
+        "front": 3.0589329877743934,
+        "front_x_only": 0.6583740775927565,
+        "side": 2.7784736141495237
+      },
+      "height_gap_px": 3.274087847307019,
+      "fk_error_mm": 0.0879
+    },
+    {
+      "cue": "LarkBalance",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/balance.json",
+      "sha256": "880de3d001ce9453fdc91c528fecacccdbaa2d7220e77656a33e42633fd25935",
+      "reprojection_px": {
+        "front": 4.238633831424927,
+        "front_x_only": 1.4734909562118605,
+        "side": 5.110823456614656
+      },
+      "height_gap_px": 2.843219912946714,
+      "fk_error_mm": 0.09347
+    },
+    {
+      "cue": "LarkBend",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/bend.json",
+      "fingers": {
+        "file": "Fingers/lark/bend.npz",
+        "sha256": "d58e13ba08c319220ca9a60fff5113e21b211537835bf2f617b6dd39838fe983",
+        "active": [
+          0,
+          29
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 2.03,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "903da34b7c04813da320bddfe0ed5e9a1d2ee7be6cc718186520c2f1e2262ead",
+        "optical_flow": {
+          "active": [
+            0,
+            29
+          ],
+          "anchors": [
+            0,
+            27
+          ],
+          "holdout_error_px": [
+            0.81,
+            2.21
+          ],
+          "supported": [
+            0,
+            22
+          ],
+          "validation_landmarks": 908
+        },
+        "reflected": true,
+        "solve": "2d5e4811435e0386bd6678883966e75185ecc84649eb3b3b446c1d046f708282",
+        "source": "lark/bend",
+        "strict": [
+          0,
+          32
+        ],
+        "supported": [
+          0,
+          22
+        ]
+      },
+      "sha256": "2d5e4811435e0386bd6678883966e75185ecc84649eb3b3b446c1d046f708282",
+      "reprojection_px": {
+        "front": 3.342491477650291,
+        "front_x_only": 0.7822693652432157,
+        "side": 3.822373614749002
+      },
+      "height_gap_px": 2.980900969455886,
+      "fk_error_mm": 0.08421
+    },
+    {
+      "cue": "LarkBracewall",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/bracewall.json",
+      "fingers": {
+        "file": "Fingers/lark/bracewall.npz",
+        "sha256": "2a6603a25ac9bc8a0a51606b2708fd499cfa0b28cc3eeecbd38cec95255a3f46",
+        "active": [
+          0,
+          31
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.84,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "5bbb07a9eba6a970a91139dcb0915b3b02377d3e3b6c271ca3ae8dfa3e95cde9",
+        "optical_flow": {
+          "active": [
+            0,
+            31
+          ],
+          "anchors": [
+            2,
+            25
+          ],
+          "holdout_error_px": [
+            0.59,
+            1.62
+          ],
+          "supported": [
+            0,
+            27
+          ],
+          "validation_landmarks": 998
+        },
+        "reflected": true,
+        "solve": "bcb5296689c4f8b5ab7dc6a0c6a55e95fe68df11037b22b00eda7136cd15e35e",
+        "source": "lark/bracewall",
+        "strict": [
+          0,
+          17
+        ],
+        "supported": [
+          0,
+          27
+        ]
+      },
+      "sha256": "bcb5296689c4f8b5ab7dc6a0c6a55e95fe68df11037b22b00eda7136cd15e35e",
+      "reprojection_px": {
+        "front": 5.7913435838232665,
+        "front_x_only": 0.8981658611813755,
+        "side": 3.7134153150153097
+      },
+      "height_gap_px": 6.7026953429141605,
+      "fk_error_mm": 0.01431
+    },
+    {
+      "cue": "LarkCanter",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/canter.json",
+      "sha256": "00a7c34ada0e6c327b508cf6fa5ca3b225307f05775f5248548ffe07fb39ebcf",
+      "reprojection_px": {
+        "front": 5.672392243175272,
+        "front_x_only": 1.7211723249981323,
+        "side": 6.381045380042754
+      },
+      "height_gap_px": 3.3883985807224497,
+      "fk_error_mm": 0.08728
+    },
+    {
+      "cue": "LarkCatch",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/catch.json",
+      "fingers": {
+        "file": "Fingers/lark/catch.npz",
+        "sha256": "ef0e2d55577a592e1241011d4c124639e1ff76ce49e1191c63529161520a7221",
+        "active": [
+          4,
+          24
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.269,
+          0.78
+        ],
+        "median_height_deviation_px": 1.79,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "b545253df6561f60d5ea55931f73550981c6fb4659efafc1959efac4d51f528c",
+        "optical_flow": {
+          "active": [
+            4,
+            24
+          ],
+          "anchors": [
+            4,
+            22
+          ],
+          "holdout_error_px": [
+            0.64,
+            2.13
+          ],
+          "supported": [
+            5,
+            20
+          ],
+          "validation_landmarks": 866
+        },
+        "reflected": true,
+        "solve": "ec09adad015650f883993c766b3d2a4faa98d33dcc158903a441114e917e8a2d",
+        "source": "lark/catch",
+        "strict": [
+          0,
+          9
+        ],
+        "supported": [
+          5,
+          20
+        ]
+      },
+      "sha256": "ec09adad015650f883993c766b3d2a4faa98d33dcc158903a441114e917e8a2d",
+      "reprojection_px": {
+        "front": 2.9877825112243754,
+        "front_x_only": 0.6874146173013783,
+        "side": 4.097109424482717
+      },
+      "height_gap_px": 3.3047017493430557,
+      "fk_error_mm": 0.08558
+    },
+    {
+      "cue": "LarkCheckfall",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/checkfall.json",
+      "fingers": {
+        "file": "Fingers/lark/checkfall.npz",
+        "sha256": "2bc70640bfb493a8a16d43b54fbfcab6d869c2de4b6eacd7792d21693c4a2929",
+        "active": [
+          3,
+          36
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.178,
+          0.78
+        ],
+        "median_height_deviation_px": 1.3,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "6db8da66b9fef56a0896c4bfec63d1e2e5bffc83597b123a0af0f20075b09e9b",
+        "optical_flow": {
+          "active": [
+            3,
+            36
+          ],
+          "anchors": [
+            1,
+            32
+          ],
+          "holdout_error_px": [
+            0.52,
+            2.04
+          ],
+          "supported": [
+            3,
+            30
+          ],
+          "validation_landmarks": 1177
+        },
+        "reflected": true,
+        "solve": "099a06c9ac122353620c0800c5e4ba5bc4ffaa4206f74723be7902010382a3fc",
+        "source": "lark/checkfall",
+        "strict": [
+          2,
+          35
+        ],
+        "supported": [
+          3,
+          30
+        ]
+      },
+      "sha256": "099a06c9ac122353620c0800c5e4ba5bc4ffaa4206f74723be7902010382a3fc",
+      "reprojection_px": {
+        "front": 6.037438155818487,
+        "front_x_only": 1.4734043529441987,
+        "side": 5.441624265394257
+      },
+      "height_gap_px": 6.446449204044396,
+      "fk_error_mm": 0.01511
+    },
+    {
+      "cue": "LarkCheer",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/cheer.json",
+      "fingers": {
+        "file": "Fingers/lark/cheer.npz",
+        "sha256": "28d8764176dfb578950d50ba369ead6b1106426a286ea927378badab3755fbcf",
+        "active": [
+          0,
+          45
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 2.3,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "5be62f67fd9365ecb154622a2d60364124f1a1dbfaddca7404e947764d5c8389",
+        "optical_flow": {
+          "active": [
+            0,
+            45
+          ],
+          "anchors": [
+            0,
+            47
+          ],
+          "holdout_error_px": [
+            0.41,
+            1.44
+          ],
+          "supported": [
+            0,
+            44
+          ],
+          "validation_landmarks": 1701
+        },
+        "reflected": true,
+        "solve": "65075b16aa3d60334b9ff119324ab3bdcc32458616c1ce5f9e8de46845179da3",
+        "source": "lark/cheer",
+        "strict": [
+          0,
+          41
+        ],
+        "supported": [
+          0,
+          44
+        ]
+      },
+      "sha256": "65075b16aa3d60334b9ff119324ab3bdcc32458616c1ce5f9e8de46845179da3",
+      "reprojection_px": {
+        "front": 3.195243884481351,
+        "front_x_only": 0.7556723214103431,
+        "side": 2.8537337157787697
+      },
+      "height_gap_px": 2.7051239905367326,
+      "fk_error_mm": 0.09621
+    },
+    {
+      "cue": "LarkCoast",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/coast.json",
+      "fingers": {
+        "file": "Fingers/lark/coast.npz",
+        "sha256": "696a04ca19264934d98375c56cd4671909d3316c0164a84f85c760fdc5abffa6",
+        "active": [
+          0,
+          36
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 2.34,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "22cea40f682fc66f730c127277e9780ae92a1f92d69e6ee90df139b6c56cf150",
+        "optical_flow": {
+          "active": [
+            0,
+            36
+          ],
+          "anchors": [
+            0,
+            43
+          ],
+          "holdout_error_px": [
+            0.8,
+            2.52
+          ],
+          "supported": [
+            0,
+            41
+          ],
+          "validation_landmarks": 1683
+        },
+        "reflected": true,
+        "solve": "587ac29809da6e79b369e70630c3a5a1a57facd61954813bde9299a2b2dd1f39",
+        "source": "lark/coast",
+        "strict": [
+          0,
+          19
+        ],
+        "supported": [
+          0,
+          41
+        ]
+      },
+      "sha256": "587ac29809da6e79b369e70630c3a5a1a57facd61954813bde9299a2b2dd1f39",
+      "reprojection_px": {
+        "front": 2.8076497728410432,
+        "front_x_only": 0.5157540190585964,
+        "side": 1.5160690120523892
+      },
+      "height_gap_px": 2.792322327537177,
+      "fk_error_mm": 0.08903
+    },
+    {
+      "cue": "LarkCollect",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/collect.json",
+      "sha256": "9e2c8c931e31c9c96f4be6f5b1f487ea871c306588d1511166ebf1077e7b9b29",
+      "reprojection_px": {
+        "front": 3.7233314147202416,
+        "front_x_only": 1.3110778592118484,
+        "side": 3.609968231110212
+      },
+      "height_gap_px": 3.451973778253916,
+      "fk_error_mm": 0.08513
+    },
+    {
+      "cue": "LarkCruise",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/cruise.json",
+      "sha256": "a7ff0940086c0bf55b418b013dd45e60ad2cc6b4fd184a646c9576467b2c195f",
+      "reprojection_px": {
+        "front": 4.145831029925403,
+        "front_x_only": 1.5989857920563502,
+        "side": 3.382754498587391
+      },
+      "height_gap_px": 3.2907119206286004,
+      "fk_error_mm": 0.08697
+    },
+    {
+      "cue": "LarkDash",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/dash.json",
+      "sha256": "344832eb880e26803d9d39d90949ea9f524f57f6a50c07a81dce6dcb2b53b90b",
+      "reprojection_px": {
+        "front": 6.09325651515645,
+        "front_x_only": 0.7876979854868301,
+        "side": 7.093441583657822
+      },
+      "height_gap_px": 7.040979504374261,
+      "fk_error_mm": 0.08752
+    },
+    {
+      "cue": "LarkDustoff",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/dustoff.json",
+      "fingers": {
+        "file": "Fingers/lark/dustoff.npz",
+        "sha256": "7c396160f74c9762c2d55535a23634aa492ec5dfb77d5fde73266a90ab5b7dac",
+        "active": [
+          24,
+          18
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.78,
+          0.78
+        ],
+        "median_height_deviation_px": 1.81,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "b1003b2dec6e80bcf0931708438dee73d87d811f1309423915e66fbf8626e03a",
+        "optical_flow": {
+          "active": [
+            24,
+            18
+          ],
+          "anchors": [
+            24,
+            19
+          ],
+          "holdout_error_px": [
+            0.44,
+            1.95
+          ],
+          "supported": [
+            24,
+            16
+          ],
+          "validation_landmarks": 1538
+        },
+        "reflected": true,
+        "solve": "244dbc261b1c1ed76f4c6e9c022b0497f87e3687f83ad704fc42fc56f2863066",
+        "source": "lark/dustoff",
+        "strict": [
+          23,
+          15
+        ],
+        "supported": [
+          24,
+          16
+        ]
+      },
+      "sha256": "244dbc261b1c1ed76f4c6e9c022b0497f87e3687f83ad704fc42fc56f2863066",
+      "reprojection_px": {
+        "front": 3.260281466014714,
+        "front_x_only": 1.0020157148872442,
+        "side": 3.953212294413262
+      },
+      "height_gap_px": 3.283129798322092,
+      "fk_error_mm": 0.08517
+    },
+    {
+      "cue": "LarkFlight",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/flight.json",
+      "sha256": "52fa012e43f7f5a5003f2aaa535358e4761670ca8da034a5ebf644b099bc43db",
+      "reprojection_px": {
+        "front": 12.031179911280466,
+        "front_x_only": 4.775314427732346,
+        "side": 7.896395969842734
+      },
+      "height_gap_px": 10.921947022086409,
+      "fk_error_mm": 0.08873
+    },
+    {
+      "cue": "LarkFlutter",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/flutter.json",
+      "fingers": {
+        "file": "Fingers/lark/flutter.npz",
+        "sha256": "26dabdffbeaf60663a6c42ab40be94e0b7f6d4d26643a84f1677bb118a85d782",
+        "active": [
+          0,
+          26
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.777
+        ],
+        "median_height_deviation_px": 2.23,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "d24ae5abde38fad8c44ce5ee00659b9fe8b037f9010e34a7cb33d4223230e947",
+        "optical_flow": {
+          "active": [
+            0,
+            26
+          ],
+          "anchors": [
+            0,
+            24
+          ],
+          "holdout_error_px": [
+            0.77,
+            2.8
+          ],
+          "supported": [
+            0,
+            24
+          ],
+          "validation_landmarks": 653
+        },
+        "reflected": true,
+        "solve": "512b90b87d7c77bf35e9a09ad576e83378220191b08dbf610fcd3eda389b06d5",
+        "source": "lark/flutter",
+        "strict": [
+          0,
+          3
+        ],
+        "supported": [
+          0,
+          24
+        ]
+      },
+      "sha256": "512b90b87d7c77bf35e9a09ad576e83378220191b08dbf610fcd3eda389b06d5",
+      "reprojection_px": {
+        "front": 3.1288850304038687,
+        "front_x_only": 1.413245558680208,
+        "side": 2.671671050901396
+      },
+      "height_gap_px": 2.040004590259273,
+      "fk_error_mm": 0.08692
+    },
+    {
+      "cue": "LarkGallop",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/gallop.json",
+      "fingers": {
+        "file": "Fingers/lark/gallop.npz",
+        "sha256": "c6661ccb3ea591fa1109af80b4b3455c3c920a419155589a02002da4b523a992",
+        "active": [
+          0,
+          4
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.81,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "b68a7f500818a2499bf2437019f830c010dadde2fae0c65954c4db09c5b8690e",
+        "optical_flow": {
+          "active": [
+            0,
+            4
+          ],
+          "anchors": [
+            0,
+            5
+          ],
+          "holdout_error_px": [
+            0.37,
+            1.66
+          ],
+          "supported": [
+            0,
+            3
+          ],
+          "validation_landmarks": 155
+        },
+        "reflected": true,
+        "solve": "bf081daf5051a47e2ffb36371ff9abff402d25b0c612a334d641d9b7dc8b0ee9",
+        "source": "lark/gallop",
+        "strict": [
+          0,
+          0
+        ],
+        "supported": [
+          0,
+          3
+        ]
+      },
+      "sha256": "bf081daf5051a47e2ffb36371ff9abff402d25b0c612a334d641d9b7dc8b0ee9",
+      "reprojection_px": {
+        "front": 6.98668220693223,
+        "front_x_only": 0.8617728824518508,
+        "side": 5.0668722604296645
+      },
+      "height_gap_px": 8.615468568366577,
+      "fk_error_mm": 0.01707
+    },
+    {
+      "cue": "LarkGreeting",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/greeting.json",
+      "fingers": {
+        "file": "Fingers/lark/greeting.npz",
+        "sha256": "3b8135c8ca8e7b51f6204aa731a7a51261f9bff785a2514e2f3ddbe8a4807a25",
+        "active": [
+          0,
+          54
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 2.19,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "39784ddb3e1631c7ac38c54ecd386a34761cbcd8ce55dd31addafb659659f131",
+        "optical_flow": {
+          "active": [
+            0,
+            54
+          ],
+          "anchors": [
+            0,
+            53
+          ],
+          "holdout_error_px": [
+            0.26,
+            1.02
+          ],
+          "supported": [
+            0,
+            57
+          ],
+          "validation_landmarks": 2189
+        },
+        "reflected": true,
+        "solve": "6cadbb382ee8c245a91272181ba97584af64c3fd8a29fe149dc57b03cd105ae7",
+        "source": "lark/greeting",
+        "strict": [
+          0,
+          4
+        ],
+        "supported": [
+          0,
+          57
+        ]
+      },
+      "sha256": "6cadbb382ee8c245a91272181ba97584af64c3fd8a29fe149dc57b03cd105ae7",
+      "reprojection_px": {
+        "front": 2.4313544062107675,
+        "front_x_only": 0.5248350496746463,
+        "side": 2.2011072389493616
+      },
+      "height_gap_px": 3.093532705645108,
+      "fk_error_mm": 0.08973
+    },
+    {
+      "cue": "LarkHighside",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/highside.json",
+      "fingers": {
+        "file": "Fingers/lark/highside.npz",
+        "sha256": "11b75530a897d36290fb8f5effab550248553512f62a231df555056d620eecc4",
+        "active": [
+          6,
+          62
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.176,
+          0.78
+        ],
+        "median_height_deviation_px": 2.28,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "90511e0738a77403d0b07fbeabd5713846f3c2764ca7eef8be79905a5b09f439",
+        "optical_flow": {
+          "active": [
+            6,
+            62
+          ],
+          "anchors": [
+            14,
+            60
+          ],
+          "holdout_error_px": [
+            0.22,
+            0.91
+          ],
+          "supported": [
+            16,
+            64
+          ],
+          "validation_landmarks": 3063
+        },
+        "reflected": true,
+        "solve": "e38bc7bdfb5048b093db7e8c013d6a2f61bd54924ee7a1fa8e80fe3fcc767fca",
+        "source": "lark/highside",
+        "strict": [
+          1,
+          35
+        ],
+        "supported": [
+          16,
+          64
+        ]
+      },
+      "sha256": "e38bc7bdfb5048b093db7e8c013d6a2f61bd54924ee7a1fa8e80fe3fcc767fca",
+      "reprojection_px": {
+        "front": 3.988091513998045,
+        "front_x_only": 0.9959629910545807,
+        "side": 4.1592595588695165
+      },
+      "height_gap_px": 4.816660533829682,
+      "fk_error_mm": 0.01137
+    },
+    {
+      "cue": "LarkIdle",
+      "frames": 158,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/idle.json",
+      "fingers": {
+        "file": "Fingers/lark/idle.npz",
+        "sha256": "40e1adebe70e356b4f1ffc3e6b647f65496bfa1a3efcf611cd0c303452dfea1e",
+        "active": [
+          0,
+          154
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 158,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.55,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "2573acf404a9892ec7b73462709acf687a9978d202fc250d217879b38b78f414",
+        "optical_flow": {
+          "active": [
+            0,
+            154
+          ],
+          "anchors": [
+            0,
+            138
+          ],
+          "holdout_error_px": [
+            0.51,
+            1.7
+          ],
+          "supported": [
+            0,
+            139
+          ],
+          "validation_landmarks": 5690
+        },
+        "reflected": true,
+        "solve": "438dfefcbb7c098237131caba1547bb8c571e523e21189cdc73ca5f29c3bb6d8",
+        "source": "lark/idle",
+        "strict": [
+          0,
+          83
+        ],
+        "supported": [
+          0,
+          139
+        ]
+      },
+      "sha256": "438dfefcbb7c098237131caba1547bb8c571e523e21189cdc73ca5f29c3bb6d8",
+      "reprojection_px": {
+        "front": 1.8683421382729484,
+        "front_x_only": 0.3296551445726856,
+        "side": 1.5152686585294421
+      },
+      "height_gap_px": 2.0939295836241163,
+      "fk_error_mm": 0.08806
+    },
+    {
+      "cue": "LarkJumpdown",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/jumpdown.json",
+      "fingers": {
+        "file": "Fingers/lark/jumpdown.npz",
+        "sha256": "972e7d68585a63d80fba6fda47c65b02693fa06be7f68538ec370fc65205ca1e",
+        "active": [
+          0,
+          38
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.17,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "fd459f5ea89d029b5bf0980946952aae333bb97c9b93d3d6702bc8d7fa2f2562",
+        "optical_flow": {
+          "active": [
+            0,
+            38
+          ],
+          "anchors": [
+            1,
+            40
+          ],
+          "holdout_error_px": [
+            0.61,
+            2.18
+          ],
+          "supported": [
+            0,
+            39
+          ],
+          "validation_landmarks": 1470
+        },
+        "reflected": true,
+        "solve": "46bdda8218591c00d32abca7354753ae2b379b7d9235ad35a214d42db1298899",
+        "source": "lark/jumpdown",
+        "strict": [
+          0,
+          2
+        ],
+        "supported": [
+          0,
+          39
+        ]
+      },
+      "sha256": "46bdda8218591c00d32abca7354753ae2b379b7d9235ad35a214d42db1298899",
+      "reprojection_px": {
+        "front": 10.283074608775777,
+        "front_x_only": 3.1060280437252863,
+        "side": 11.757730093608686
+      },
+      "height_gap_px": 4.480792584817993,
+      "fk_error_mm": 0.01664
+    },
+    {
+      "cue": "LarkLiftaway",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/liftaway.json",
+      "fingers": {
+        "file": "Fingers/lark/liftaway.npz",
+        "sha256": "0d8223a263f125fcea42a4dcc55b176a2fc12f4494d0cd7cdd8fa9f81b16fb97",
+        "active": [
+          0,
+          32
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.75,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "d5b09b8f4a06dd58a34f2d58a395661309b16550f9287949afdb3b5ca973fba9",
+        "optical_flow": {
+          "active": [
+            0,
+            32
+          ],
+          "anchors": [
+            0,
+            29
+          ],
+          "holdout_error_px": [
+            0.67,
+            2.52
+          ],
+          "supported": [
+            0,
+            30
+          ],
+          "validation_landmarks": 1027
+        },
+        "reflected": true,
+        "solve": "886cb4621505c43d0f3c335e116bc1ae1b20675c373f4d3af65dafb10674b5a2",
+        "source": "lark/liftaway",
+        "strict": [
+          0,
+          5
+        ],
+        "supported": [
+          0,
+          30
+        ]
+      },
+      "sha256": "886cb4621505c43d0f3c335e116bc1ae1b20675c373f4d3af65dafb10674b5a2",
+      "reprojection_px": {
+        "front": 9.373006263927996,
+        "front_x_only": 1.321344907182338,
+        "side": 8.96670027322921
+      },
+      "height_gap_px": 3.71321446249769,
+      "fk_error_mm": 0.08816
+    },
+    {
+      "cue": "LarkMitt",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/mitt.json",
+      "fingers": {
+        "file": "Fingers/lark/mitt.npz",
+        "sha256": "136389919aaf9113bed72909b0ae2236838d472bd8ee92f3403f371a6d0a8add",
+        "active": [
+          0,
+          37
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.758
+        ],
+        "median_height_deviation_px": 2.38,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "94a18a5c57849b6c94c10da6ea6cd790b37de7e61917a7354ac62912fcb079ca",
+        "optical_flow": {
+          "active": [
+            0,
+            37
+          ],
+          "anchors": [
+            0,
+            34
+          ],
+          "holdout_error_px": [
+            0.28,
+            1.21
+          ],
+          "supported": [
+            0,
+            37
+          ],
+          "validation_landmarks": 1292
+        },
+        "reflected": true,
+        "solve": "6f6e6dfab0fa0654f88b8ef30dea932d0cb5c36f3ed03a034e56b34c81fc6716",
+        "source": "lark/mitt",
+        "strict": [
+          0,
+          17
+        ],
+        "supported": [
+          0,
+          37
+        ]
+      },
+      "sha256": "6f6e6dfab0fa0654f88b8ef30dea932d0cb5c36f3ed03a034e56b34c81fc6716",
+      "reprojection_px": {
+        "front": 2.1750868554426,
+        "front_x_only": 0.7640355441727404,
+        "side": 2.3188362609870836
+      },
+      "height_gap_px": 2.189116563204236,
+      "fk_error_mm": 0.08241
+    },
+    {
+      "cue": "LarkPass",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/pass.json",
+      "fingers": {
+        "file": "Fingers/lark/pass.npz",
+        "sha256": "18352aa971f620b56ab58f74d54fc02a4737f87f1b515eff103bd796c6fd45e1",
+        "active": [
+          0,
+          11
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.18,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "407bd74ab3e4f1ec2270a0cb5f3730dcd91029784d48332dfec9a7df779a8ee2",
+        "optical_flow": {
+          "active": [
+            0,
+            11
+          ],
+          "anchors": [
+            0,
+            14
+          ],
+          "holdout_error_px": [
+            0.38,
+            2.33
+          ],
+          "supported": [
+            0,
+            10
+          ],
+          "validation_landmarks": 404
+        },
+        "reflected": true,
+        "solve": "e4bc41b9f50aab9edebdde4eb670d4ea71ef2fb15e56c5de2715003c9e9f9aa2",
+        "source": "lark/pass",
+        "strict": [
+          0,
+          2
+        ],
+        "supported": [
+          0,
+          10
+        ]
+      },
+      "sha256": "e4bc41b9f50aab9edebdde4eb670d4ea71ef2fb15e56c5de2715003c9e9f9aa2",
+      "reprojection_px": {
+        "front": 2.7344863537123634,
+        "front_x_only": 0.6386128744496916,
+        "side": 2.5043859822158954
+      },
+      "height_gap_px": 2.916532827772846,
+      "fk_error_mm": 0.08478
+    },
+    {
+      "cue": "LarkPaws",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/paws.json",
+      "fingers": {
+        "file": "Fingers/lark/paws.npz",
+        "sha256": "ee8df84d7bfe4abd2249ea552dc96413e355667e5cc045c464754fbca22bf655",
+        "active": [
+          0,
+          85
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 2.02,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "4ebc2516c979694bde627dec1cffd749493e3be44a568022774c8716eeaf9ac3",
+        "optical_flow": {
+          "active": [
+            0,
+            85
+          ],
+          "anchors": [
+            0,
+            83
+          ],
+          "holdout_error_px": [
+            0.31,
+            1.24
+          ],
+          "supported": [
+            0,
+            79
+          ],
+          "validation_landmarks": 3398
+        },
+        "reflected": true,
+        "solve": "045346499a690ba571c3b80937ef3612f294e94b0bda988251a95fde1fe3268f",
+        "source": "lark/paws",
+        "strict": [
+          0,
+          22
+        ],
+        "supported": [
+          0,
+          79
+        ]
+      },
+      "sha256": "045346499a690ba571c3b80937ef3612f294e94b0bda988251a95fde1fe3268f",
+      "reprojection_px": {
+        "front": 2.988682504513873,
+        "front_x_only": 0.6563548850591173,
+        "side": 4.419116225809244
+      },
+      "height_gap_px": 2.0696804870635246,
+      "fk_error_mm": 0.08782
+    },
+    {
+      "cue": "LarkReceive",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/receive.json",
+      "sha256": "12ca0648700aad224803ee0e50cb3a943afb675c00d8cf66baf36b6ea0eb48a7",
+      "reprojection_px": {
+        "front": 3.579122376495308,
+        "front_x_only": 0.7931280140929854,
+        "side": 2.4279203369025284
+      },
+      "height_gap_px": 3.578624928408109,
+      "fk_error_mm": 0.08748
+    },
+    {
+      "cue": "LarkRecover",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/recover.json",
+      "fingers": {
+        "file": "Fingers/lark/recover.npz",
+        "sha256": "225d286458fea813e02d298f1ba76ed588fa24c57c4e1d607eb92b7a750c9050",
+        "active": [
+          14,
+          44
+        ],
+        "crop": {
+          "choice_count": [
+            330,
+            95,
+            71
+          ],
+          "widths": [
+            80,
+            70,
+            62
+          ]
+        },
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.615,
+          0.78
+        ],
+        "median_height_deviation_px": 2.2,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "6c1baa0ebedc7db8819301a52d1b54df656507e3715b5b908ed3dd52a7632c92",
+        "optical_flow": {
+          "active": [
+            14,
+            44
+          ],
+          "anchors": [
+            12,
+            35
+          ],
+          "holdout_error_px": [
+            1.17,
+            3.29
+          ],
+          "supported": [
+            12,
+            46
+          ],
+          "validation_landmarks": 1586
+        },
+        "reflected": true,
+        "solve": "43e10848847b0067d5458d7b9385bd4ec6632d886c95325d963e9978f1015367",
+        "source": "lark/recover",
+        "strict": [
+          1,
+          14
+        ],
+        "supported": [
+          12,
+          46
+        ]
+      },
+      "sha256": "43e10848847b0067d5458d7b9385bd4ec6632d886c95325d963e9978f1015367",
+      "reprojection_px": {
+        "front": 6.558506642489184,
+        "front_x_only": 3.027894484514712,
+        "side": 5.562521510345592
+      },
+      "height_gap_px": 4.245853760493618,
+      "fk_error_mm": 0.09009
+    },
+    {
+      "cue": "LarkRise",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/rise.json",
+      "fingers": {
+        "file": "Fingers/lark/rise.npz",
+        "sha256": "2f90fa74fd08eb7265b4f38bbcb7356a030a01ba9f4974de75b05a79cfafc111",
+        "active": [
+          13,
+          86
+        ],
+        "crop": {
+          "choice_count": [
+            281,
+            118,
+            97
+          ],
+          "widths": [
+            80,
+            70,
+            62
+          ]
+        },
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.478,
+          0.78
+        ],
+        "median_height_deviation_px": 1.69,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "d49d635787aeb4084f69dc4f6d0a48c0d1e6aec89d91ab58e33670177a452902",
+        "optical_flow": {
+          "active": [
+            13,
+            86
+          ],
+          "anchors": [
+            21,
+            78
+          ],
+          "holdout_error_px": [
+            0.47,
+            1.66
+          ],
+          "supported": [
+            30,
+            79
+          ],
+          "validation_landmarks": 3748
+        },
+        "reflected": true,
+        "solve": "3d5fac42dde6b7f63aca1b45e8306aad09174c2742d50f9ab8417095b37ca754",
+        "source": "lark/rise",
+        "strict": [
+          0,
+          72
+        ],
+        "supported": [
+          30,
+          79
+        ]
+      },
+      "sha256": "3d5fac42dde6b7f63aca1b45e8306aad09174c2742d50f9ab8417095b37ca754",
+      "reprojection_px": {
+        "front": 6.5367197844178335,
+        "front_x_only": 3.2354943641401674,
+        "side": 6.596766707997201
+      },
+      "height_gap_px": 4.016635196956062,
+      "fk_error_mm": 0.09029
+    },
+    {
+      "cue": "LarkSalute",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/salute.json",
+      "fingers": {
+        "file": "Fingers/lark/salute.npz",
+        "sha256": "a4da3ac43621c7bdff3adedd5754516ded58b4842c18d995a22f3a9d085494a6",
+        "active": [
+          0,
+          73
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.4,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "06049d1835f5780a3049339fd22f85d1f0d5ecd9eb921c44df792b02b0223060",
+        "optical_flow": {
+          "active": [
+            0,
+            73
+          ],
+          "anchors": [
+            0,
+            64
+          ],
+          "holdout_error_px": [
+            0.36,
+            1.86
+          ],
+          "supported": [
+            0,
+            65
+          ],
+          "validation_landmarks": 2219
+        },
+        "reflected": true,
+        "solve": "f0a8750e653aa581b124a606a407bbc5e46883b078ec50ae957dcc1da3d9236e",
+        "source": "lark/salute",
+        "strict": [
+          0,
+          40
+        ],
+        "supported": [
+          0,
+          65
+        ]
+      },
+      "sha256": "f0a8750e653aa581b124a606a407bbc5e46883b078ec50ae957dcc1da3d9236e",
+      "reprojection_px": {
+        "front": 1.2565679513017418,
+        "front_x_only": 0.37917469772857465,
+        "side": 1.1955606554725928
+      },
+      "height_gap_px": 1.5890157760893362,
+      "fk_error_mm": 0.08706
+    },
+    {
+      "cue": "LarkSethat",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/sethat.json",
+      "fingers": {
+        "file": "Fingers/lark/sethat.npz",
+        "sha256": "ba4e290838fb83bbaff0ef4ae7dd87d8837848e18e66dfc8d15811cfd7846f5d",
+        "active": [
+          0,
+          6
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.88,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "714afd9a7838c5a37e970183f3d54356a1eda6c05a2691c77bcaadbfa52145aa",
+        "optical_flow": {
+          "active": [
+            0,
+            6
+          ],
+          "anchors": [
+            0,
+            15
+          ],
+          "holdout_error_px": [
+            0.51,
+            2.71
+          ],
+          "supported": [
+            0,
+            12
+          ],
+          "validation_landmarks": 319
+        },
+        "reflected": true,
+        "solve": "a86a7a40717d69a18ea06ac83faf21c67487cc0d73be8e85f1cee03f56821a3a",
+        "source": "lark/sethat",
+        "strict": [
+          0,
+          4
+        ],
+        "supported": [
+          0,
+          12
+        ]
+      },
+      "sha256": "a86a7a40717d69a18ea06ac83faf21c67487cc0d73be8e85f1cee03f56821a3a",
+      "reprojection_px": {
+        "front": 3.352469405175386,
+        "front_x_only": 1.238123600177816,
+        "side": 2.6425969126540996
+      },
+      "height_gap_px": 2.770754652160308,
+      "fk_error_mm": 0.08967
+    },
+    {
+      "cue": "LarkSoftstep",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/softstep.json",
+      "sha256": "1c8cd832fef58b9d29aee5cc20d5c237b0217bbb843a82dc8299a5bf15a50cfe",
+      "reprojection_px": {
+        "front": 3.3246788202710342,
+        "front_x_only": 1.217633657737936,
+        "side": 3.5010186565158468
+      },
+      "height_gap_px": 2.6172959487475347,
+      "fk_error_mm": 0.09327
+    },
+    {
+      "cue": "LarkStepoff",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/stepoff.json",
+      "fingers": {
+        "file": "Fingers/lark/stepoff.npz",
+        "sha256": "5eca8fed19902966d3f033a4b99996e04ad53f9d1ef599a66469f851f476daad",
+        "active": [
+          1,
+          13
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.115,
+          0.78
+        ],
+        "median_height_deviation_px": 2.16,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "3478641ff67ac1169e038e183c8976e660927a13280e3de83dd520dbcc832a9b",
+        "optical_flow": {
+          "active": [
+            1,
+            13
+          ],
+          "anchors": [
+            4,
+            13
+          ],
+          "holdout_error_px": [
+            1.02,
+            2.63
+          ],
+          "supported": [
+            3,
+            15
+          ],
+          "validation_landmarks": 469
+        },
+        "reflected": true,
+        "solve": "83427dabb26d3c5e3cd2141fc4f954086bc19417c88c1290eea5ccb7310771ca",
+        "source": "lark/stepoff",
+        "strict": [
+          6,
+          6
+        ],
+        "supported": [
+          3,
+          15
+        ]
+      },
+      "sha256": "83427dabb26d3c5e3cd2141fc4f954086bc19417c88c1290eea5ccb7310771ca",
+      "reprojection_px": {
+        "front": 10.461506396510973,
+        "front_x_only": 1.9752120185986233,
+        "side": 9.948067124010391
+      },
+      "height_gap_px": 3.622563924231254,
+      "fk_error_mm": 0.01174
+    },
+    {
+      "cue": "LarkStroll",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/stroll.json",
+      "fingers": {
+        "file": "Fingers/lark/stroll.npz",
+        "sha256": "bf09cb60c2402ac8246ab9f9c89ccae922917edb41c53bc765fcac00a0de28fa",
+        "active": [
+          7,
+          20
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.247,
+          0.588
+        ],
+        "median_height_deviation_px": 1.88,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "54438a5b695073cb7ff93d64a65a054d4fc314fe4f272ad90fd4b96172a79774",
+        "optical_flow": {
+          "active": [
+            7,
+            20
+          ],
+          "anchors": [
+            11,
+            27
+          ],
+          "holdout_error_px": [
+            1.12,
+            3.31
+          ],
+          "supported": [
+            8,
+            14
+          ],
+          "validation_landmarks": 935
+        },
+        "reflected": true,
+        "solve": "89726bdec0643871205955cce697e93e1dbad9d64c563aaeb40f974b8a7539c9",
+        "source": "lark/stroll",
+        "strict": [
+          0,
+          10
+        ],
+        "supported": [
+          8,
+          14
+        ]
+      },
+      "sha256": "89726bdec0643871205955cce697e93e1dbad9d64c563aaeb40f974b8a7539c9",
+      "reprojection_px": {
+        "front": 2.8976112385841883,
+        "front_x_only": 0.40889311464711947,
+        "side": 2.383960711709883
+      },
+      "height_gap_px": 3.3156855279353428,
+      "fk_error_mm": 0.084
+    },
+    {
+      "cue": "LarkTurnaway",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/turnaway.json",
+      "fingers": {
+        "file": "Fingers/lark/turnaway.npz",
+        "sha256": "7e5c92fc62bdace59bc7fcd1ff428ebf2d6237ee6cdf93a51be62820ffeb7a59",
+        "active": [
+          0,
+          10
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.71,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "338dfee15e626bfbc1ba7721fb872a9cbfcff36b0a6bd93cbb75c5c2142e5021",
+        "optical_flow": {
+          "active": [
+            0,
+            10
+          ],
+          "anchors": [
+            0,
+            8
+          ],
+          "holdout_error_px": [
+            0.21,
+            0.67
+          ],
+          "supported": [
+            0,
+            8
+          ],
+          "validation_landmarks": 336
+        },
+        "reflected": true,
+        "solve": "61a5b7619714a82c2315dcb802ed978054b0e71d670b257e1319abb84ec09768",
+        "source": "lark/turnaway",
+        "strict": [
+          2,
+          0
+        ],
+        "supported": [
+          0,
+          8
+        ]
+      },
+      "sha256": "61a5b7619714a82c2315dcb802ed978054b0e71d670b257e1319abb84ec09768",
+      "reprojection_px": {
+        "front": 6.373210244204926,
+        "front_x_only": 3.955152133784052,
+        "side": 7.166663187654854
+      },
+      "height_gap_px": 5.07732173591991,
+      "fk_error_mm": 0.01389
+    },
+    {
+      "cue": "LarkVaulting",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/vaulting.json",
+      "fingers": {
+        "file": "Fingers/lark/vaulting.npz",
+        "sha256": "5efd5fc4350c15b2b0ccb941c95c82ef82acb1f2f0daf8b848f0354988599cb8",
+        "active": [
+          0,
+          10
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.83,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "43af0ed6daf379b302c53e537ff634c5a12780fd76d56c4bc69ef4cb2b030f56",
+        "optical_flow": {
+          "active": [
+            0,
+            10
+          ],
+          "anchors": [
+            0,
+            11
+          ],
+          "holdout_error_px": [
+            0.2,
+            0.65
+          ],
+          "supported": [
+            0,
+            9
+          ],
+          "validation_landmarks": 380
+        },
+        "reflected": true,
+        "solve": "a8ca887b90e1ab505dc19139b6f84c460e40662ed0f643aee46b4923ab234c0d",
+        "source": "lark/vaulting",
+        "strict": [
+          0,
+          6
+        ],
+        "supported": [
+          0,
+          9
+        ]
+      },
+      "sha256": "a8ca887b90e1ab505dc19139b6f84c460e40662ed0f643aee46b4923ab234c0d",
+      "reprojection_px": {
+        "front": 3.1140147215087954,
+        "front_x_only": 0.7258438715414292,
+        "side": 4.824618346237641
+      },
+      "height_gap_px": 2.8186687577269063,
+      "fk_error_mm": 0.09219
+    },
+    {
+      "cue": "LarkWave",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/wave.json",
+      "sha256": "63a8299b39d3ee11383f81529ac2b89dd9bedf0ebc83fc17a1940ab4704c1aeb",
+      "reprojection_px": {
+        "front": 4.028162427948385,
+        "front_x_only": 1.125473411598627,
+        "side": 3.8533890450791977
+      },
+      "height_gap_px": 3.4843434606485792,
+      "fk_error_mm": 0.08658
+    },
+    {
+      "cue": "LarkWingover",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/wingover.json",
+      "fingers": {
+        "file": "Fingers/lark/wingover.npz",
+        "sha256": "84c5f08b06838186b6ac05c227f9d3c0707591a8de8437c0d47d4b31e1875c01",
+        "active": [
+          0,
+          8
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.64
+        ],
+        "median_height_deviation_px": 2.6,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "4589e4916f31ec6bc7e7e7a25380a8e1812840641804c64c23b4e1597ee51587",
+        "optical_flow": {
+          "active": [
+            0,
+            8
+          ],
+          "anchors": [
+            1,
+            15
+          ],
+          "holdout_error_px": [
+            1.39,
+            4.14
+          ],
+          "supported": [
+            0,
+            10
+          ],
+          "validation_landmarks": 430
+        },
+        "reflected": true,
+        "solve": "f9acdbe3cc59e4ede2a18ac63a862ae02bd87fca306229dd93ecbc0ff1ce5be7",
+        "source": "lark/wingover",
+        "strict": [
+          0,
+          2
+        ],
+        "supported": [
+          0,
+          10
+        ]
+      },
+      "sha256": "f9acdbe3cc59e4ede2a18ac63a862ae02bd87fca306229dd93ecbc0ff1ce5be7",
+      "reprojection_px": {
+        "front": 7.200445948354515,
+        "front_x_only": 4.881733318221373,
+        "side": 4.920443289865851
+      },
+      "height_gap_px": 3.7299169965731043,
+      "fk_error_mm": 0.01646
+    },
+    {
+      "cue": "LarkWinter",
+      "frames": 124,
+      "rate": 24,
+      "role": "lark",
+      "source": "Records/lark/winter.json",
+      "fingers": {
+        "file": "Fingers/lark/winter.npz",
+        "sha256": "6b0adf08004b9629a3f5c5227dd1a9b4a73989195e8524d48b859b066da2dc95",
+        "active": [
+          0,
+          17
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.95,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "0c8c76aef8ab849c7a6a87d37ec9cff288bca764b345881656910759efb5f8f1",
+        "optical_flow": {
+          "active": [
+            0,
+            17
+          ],
+          "anchors": [
+            0,
+            22
+          ],
+          "holdout_error_px": [
+            0.2,
+            0.61
+          ],
+          "supported": [
+            0,
+            18
+          ],
+          "validation_landmarks": 761
+        },
+        "reflected": true,
+        "solve": "85623e6d0daf07e7bd6d62afd3de4d07c98d49d514884e564838ab3f163237e7",
+        "source": "lark/winter",
+        "strict": [
+          0,
+          5
+        ],
+        "supported": [
+          0,
+          18
+        ]
+      },
+      "sha256": "85623e6d0daf07e7bd6d62afd3de4d07c98d49d514884e564838ab3f163237e7",
+      "reprojection_px": {
+        "front": 5.594009424597705,
+        "front_x_only": 0.8682186293649315,
+        "side": 4.716150454410432
+      },
+      "height_gap_px": 3.4445138348367585,
+      "fk_error_mm": 0.08847
+    },
+    {
+      "cue": "NilsBeard",
+      "frames": 124,
+      "rate": 24,
+      "role": "nils",
+      "source": "Records/nils/beard.json",
+      "sha256": "e7d1be8703e36a33822977adcd10613ac5ddf0ae235295a8ab4c85c8eea38f6d",
+      "reprojection_px": {
+        "front": 5.03365213055553,
+        "front_x_only": 1.5920019977456445,
+        "side": 10.765209251760275
+      },
+      "height_gap_px": 5.073502091129726,
+      "fk_error_mm": 0.08324
+    },
+    {
+      "cue": "NilsHello",
+      "frames": 124,
+      "rate": 24,
+      "role": "nils",
+      "source": "Records/nils/hello.json",
+      "fingers": {
+        "file": "Fingers/nils/hello.npz",
+        "sha256": "6f157e0d72bac58d1ad04ad99a1e310053758c6c950977cb58a98c14b08d9dda",
+        "active": [
+          0,
+          38
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 2.56,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "b7fe10b690e41561ca7187ca48244115e1608a1600277925b795c503015fd1be",
+        "optical_flow": {
+          "active": [
+            0,
+            38
+          ],
+          "anchors": [
+            0,
+            33
+          ],
+          "holdout_error_px": [
+            0.29,
+            1.58
+          ],
+          "supported": [
+            0,
+            34
+          ],
+          "validation_landmarks": 1119
+        },
+        "reflected": true,
+        "solve": "515c22a93bff5245ce4f2cb8c024cb297a8288fb0ad29c8286200d7b57af7dcf",
+        "source": "nils/hello",
+        "strict": [
+          0,
+          24
+        ],
+        "supported": [
+          0,
+          34
+        ]
+      },
+      "sha256": "515c22a93bff5245ce4f2cb8c024cb297a8288fb0ad29c8286200d7b57af7dcf",
+      "reprojection_px": {
+        "front": 4.442963712199217,
+        "front_x_only": 1.1849935781096166,
+        "side": 5.425458996362134
+      },
+      "height_gap_px": 5.949702465790435,
+      "fk_error_mm": 0.0929
+    },
+    {
+      "cue": "NilsHorizon",
+      "frames": 124,
+      "rate": 24,
+      "role": "nils",
+      "source": "Records/nils/horizon.json",
+      "sha256": "8dcdc0af53ec05557642fc7113c441aa601c1aa803d8ba9aeb2fc20f1a358879",
+      "reprojection_px": {
+        "front": 3.4789022738769066,
+        "front_x_only": 1.5257917334205142,
+        "side": 3.9052224532274717
+      },
+      "height_gap_px": 3.1965488217337183,
+      "fk_error_mm": 0.08512
+    },
+    {
+      "cue": "NilsSignal",
+      "frames": 124,
+      "rate": 24,
+      "role": "nils",
+      "source": "Records/nils/signal.json",
+      "sha256": "558c1260f7994b329845d06504c9ed83c5f2fd370652a6fe6a4ad758b33af45e",
+      "reprojection_px": {
+        "front": 2.8729644633936364,
+        "front_x_only": 0.9882821195723459,
+        "side": 4.060529282299496
+      },
+      "height_gap_px": 3.439243929827587,
+      "fk_error_mm": 0.08625
+    },
+    {
+      "cue": "OrenCap",
+      "frames": 124,
+      "rate": 24,
+      "role": "oren",
+      "source": "Records/oren/cap.json",
+      "fingers": {
+        "file": "Fingers/oren/cap.npz",
+        "sha256": "ad0611c0576a799a1c5a1fc3134c9364ed83c95b5736f9e6c8d211a7572193d1",
+        "active": [
+          0,
+          70
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 2.49,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "f5caf5c4d93d59dbeed9af414cc70dd21f884895d55038a0d6fc65a282b92132",
+        "optical_flow": {
+          "active": [
+            0,
+            70
+          ],
+          "anchors": [
+            0,
+            63
+          ],
+          "holdout_error_px": [
+            0.34,
+            1.27
+          ],
+          "supported": [
+            0,
+            63
+          ],
+          "validation_landmarks": 2519
+        },
+        "reflected": true,
+        "solve": "1279591e7d03e0d77d25d25ffd19535779f75de8b007db6ee62b93bfa70b412e",
+        "source": "oren/cap",
+        "strict": [
+          0,
+          68
+        ],
+        "supported": [
+          0,
+          63
+        ]
+      },
+      "sha256": "1279591e7d03e0d77d25d25ffd19535779f75de8b007db6ee62b93bfa70b412e",
+      "reprojection_px": {
+        "front": 2.2390108073684014,
+        "front_x_only": 0.7005995762249703,
+        "side": 2.2967857594120153
+      },
+      "height_gap_px": 2.6304996449119953,
+      "fk_error_mm": 0.09736
+    },
+    {
+      "cue": "OrenStory",
+      "frames": 124,
+      "rate": 24,
+      "role": "oren",
+      "source": "Records/oren/story.json",
+      "fingers": {
+        "file": "Fingers/oren/story.npz",
+        "sha256": "6422e4e03d12e907696c3994a4ff64b1b9137bab85bfad96a0af0d00fbbe532b",
+        "active": [
+          0,
+          97
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 2.7,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "3ad4b294e5da70f0bdd25804bf2cc6c45e638426d2b309c816033c5aed162f1b",
+        "optical_flow": {
+          "active": [
+            0,
+            97
+          ],
+          "anchors": [
+            0,
+            94
+          ],
+          "holdout_error_px": [
+            0.38,
+            1.52
+          ],
+          "supported": [
+            0,
+            91
+          ],
+          "validation_landmarks": 3721
+        },
+        "reflected": true,
+        "solve": "7fbb0950cb4c91ae010e0e56cfb391a885a9a6ee286bc8a94e1e761ee2c3c87e",
+        "source": "oren/story",
+        "strict": [
+          0,
+          94
+        ],
+        "supported": [
+          0,
+          91
+        ]
+      },
+      "sha256": "7fbb0950cb4c91ae010e0e56cfb391a885a9a6ee286bc8a94e1e761ee2c3c87e",
+      "reprojection_px": {
+        "front": 2.8309233818926067,
+        "front_x_only": 0.7890642820230095,
+        "side": 3.113220056631445
+      },
+      "height_gap_px": 3.1775750792379083,
+      "fk_error_mm": 0.08771
+    },
+    {
+      "cue": "OrenStretch",
+      "frames": 124,
+      "rate": 24,
+      "role": "oren",
+      "source": "Records/oren/stretch.json",
+      "fingers": {
+        "file": "Fingers/oren/stretch.npz",
+        "sha256": "c86d9bea9bafa84510b30816532764cd876e27ac156bb09bee1f514466ae4192",
+        "active": [
+          55,
+          32
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.78,
+          0.73
+        ],
+        "median_height_deviation_px": 2.01,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "973a6b2ebdf1b49e9841908b131d5c5fc4a59ed305c14d76536490f912c10bc4",
+        "optical_flow": {
+          "active": [
+            55,
+            32
+          ],
+          "anchors": [
+            41,
+            37
+          ],
+          "holdout_error_px": [
+            0.37,
+            1.72
+          ],
+          "supported": [
+            46,
+            28
+          ],
+          "validation_landmarks": 2950
+        },
+        "reflected": true,
+        "solve": "2b35666a4e67fcb665bf556c2eaec4d10f3103cd021fb07b1c1252104afe98ba",
+        "source": "oren/stretch",
+        "strict": [
+          39,
+          37
+        ],
+        "supported": [
+          46,
+          28
+        ]
+      },
+      "sha256": "2b35666a4e67fcb665bf556c2eaec4d10f3103cd021fb07b1c1252104afe98ba",
+      "reprojection_px": {
+        "front": 2.2508031967829822,
+        "front_x_only": 0.5965753494446837,
+        "side": 3.3203868784127977
+      },
+      "height_gap_px": 2.426868022697102,
+      "fk_error_mm": 0.08756
+    },
+    {
+      "cue": "OrenThanks",
+      "frames": 124,
+      "rate": 24,
+      "role": "oren",
+      "source": "Records/oren/thanks.json",
+      "fingers": {
+        "file": "Fingers/oren/thanks.npz",
+        "sha256": "8d954274663883b8508ae0ee1ea5c80595a25eba90cd6762b818ae94c26a9ccd",
+        "active": [
+          0,
+          16
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 2.01,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "edf2fe59bff0c74e8c38d3cb0dc79abea3ff2748f3a9f1f0e008cbaacc5569d5",
+        "optical_flow": {
+          "active": [
+            0,
+            16
+          ],
+          "anchors": [
+            3,
+            59
+          ],
+          "holdout_error_px": [
+            0.25,
+            1.21
+          ],
+          "supported": [
+            0,
+            15
+          ],
+          "validation_landmarks": 2440
+        },
+        "reflected": true,
+        "solve": "5d8df67d35da26e0dc875652a0621da027d16f46c1db158e6ccf80218d2b1103",
+        "source": "oren/thanks",
+        "strict": [
+          0,
+          46
+        ],
+        "supported": [
+          0,
+          15
+        ]
+      },
+      "sha256": "5d8df67d35da26e0dc875652a0621da027d16f46c1db158e6ccf80218d2b1103",
+      "reprojection_px": {
+        "front": 3.5760339270781754,
+        "front_x_only": 1.1399712548025451,
+        "side": 3.3302466467688228
+      },
+      "height_gap_px": 3.74684723154523,
+      "fk_error_mm": 0.08749
+    },
+    {
+      "cue": "PipAnxious",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/anxious.json",
+      "sha256": "d0ccca7a91ecdbb59e73551d3cf659d5dcb698b6cd106ed9cdb03f8f7821f7fe",
+      "reprojection_px": {
+        "front": 6.97347164798639,
+        "front_x_only": 1.3842103335686218,
+        "side": 3.6614887842323287
+      },
+      "height_gap_px": 6.8329576603904165,
+      "fk_error_mm": 0.03639
+    },
+    {
+      "cue": "PipAppeal",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/appeal.json",
+      "sha256": "bf4a5d8dc63daf2651b8f62030e1ff6e2770223a767c3492316625a6b6f61be8",
+      "reprojection_px": {
+        "front": 5.981103366516963,
+        "front_x_only": 2.274006861049561,
+        "side": 3.473739063799622
+      },
+      "height_gap_px": 3.9147004180761646,
+      "fk_error_mm": 0.0374
+    },
+    {
+      "cue": "PipBow",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/bow.json",
+      "sha256": "9b61ff9bc7a4c44f87268fa942066de8cfa7f7c0643a83ff44028a7804282a10",
+      "reprojection_px": {
+        "front": 10.725073144629519,
+        "front_x_only": 1.9258509603116594,
+        "side": 5.828528588415907
+      },
+      "height_gap_px": 7.440853238410054,
+      "fk_error_mm": 0.03728
+    },
+    {
+      "cue": "PipBrace",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/brace.json",
+      "sha256": "b2c013e5014791e2f2134177d60b4cf2e876e9afe98de9f64fb71a730889f561",
+      "reprojection_px": {
+        "front": 8.899519793370136,
+        "front_x_only": 2.610221677472503,
+        "side": 3.8141975901554073
+      },
+      "height_gap_px": 7.034921024150016,
+      "fk_error_mm": 0.03807
+    },
+    {
+      "cue": "PipChase",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/chase.json",
+      "sha256": "86204d6ef01b3a5a5f148d1a980dab10136ff24a2ed329f99edb30d9ccddf887",
+      "reprojection_px": {
+        "front": 5.616563990046721,
+        "front_x_only": 1.941417272526455,
+        "side": 4.311803374693739
+      },
+      "height_gap_px": 4.582643364833266,
+      "fk_error_mm": 0.03753
+    },
+    {
+      "cue": "PipGroom",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/groom.json",
+      "sha256": "0889c0fc4b73d3af0a9d3d29b5333b3363ebafa0a1e37db18c74f84937f16807",
+      "reprojection_px": {
+        "front": 6.979447853525509,
+        "front_x_only": 2.502998875807328,
+        "side": 3.9367541466949048
+      },
+      "height_gap_px": 4.704339954090595,
+      "fk_error_mm": 0.03647
+    },
+    {
+      "cue": "PipLow",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/low.json",
+      "sha256": "8d871c1bd75160ff9627cb61e3a7bbb4503dd4c797ccabd6b37e2d2ae464fb36",
+      "reprojection_px": {
+        "front": 9.500437825427138,
+        "front_x_only": 2.6307874140407193,
+        "side": 5.1464653112181855
+      },
+      "height_gap_px": 7.155010858319217,
+      "fk_error_mm": 0.03818
+    },
+    {
+      "cue": "PipNuzzle",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/nuzzle.json",
+      "sha256": "80a9fba90367eaef4de693091ed27c40e5705944339a8e3e7447784ecb6fc947",
+      "reprojection_px": {
+        "front": 7.475778074022034,
+        "front_x_only": 1.2864233442536583,
+        "side": 4.481582733684626
+      },
+      "height_gap_px": 6.085507044991697,
+      "fk_error_mm": 0.03818
+    },
+    {
+      "cue": "PipPerch",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/perch.json",
+      "sha256": "aaf7389bb79d09f029a81c3fe34a737ab410bcc859e146e5880751382aecf6b2",
+      "reprojection_px": {
+        "front": 7.606773742937622,
+        "front_x_only": 1.4036671875596693,
+        "side": 3.717277793580125
+      },
+      "height_gap_px": 6.98737553688792,
+      "fk_error_mm": 0.03724
+    },
+    {
+      "cue": "PipRuffle",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/ruffle.json",
+      "sha256": "83e8fa28c980b3772f5f466214b82977dd707ab46c435617cad22148d922cdb4",
+      "reprojection_px": {
+        "front": 8.00999535564557,
+        "front_x_only": 4.262052049730167,
+        "side": 6.414730374232798
+      },
+      "height_gap_px": 6.458359767943318,
+      "fk_error_mm": 0.03803
+    },
+    {
+      "cue": "PipScent",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/scent.json",
+      "sha256": "791d685021cd5ff8527d5c2d05805640d5865c11f938cba3339117a5b9ee6c1d",
+      "reprojection_px": {
+        "front": 10.028262816109569,
+        "front_x_only": 2.252022883221057,
+        "side": 6.109787265320902
+      },
+      "height_gap_px": 5.605060289155775,
+      "fk_error_mm": 0.03668
+    },
+    {
+      "cue": "PipSpring",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/spring.json",
+      "sha256": "afe1f28643f4b7a741f68f0b8652ef89238e9b0f7ba15693ad157dfa8b59c336",
+      "reprojection_px": {
+        "front": 10.65786940055192,
+        "front_x_only": 2.4040826644409337,
+        "side": 5.880746256504603
+      },
+      "height_gap_px": 7.974712058969449,
+      "fk_error_mm": 0.03767
+    },
+    {
+      "cue": "PipTrot",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/trot.json",
+      "sha256": "f308f570317afd4969ef33cb5ef5dcc28f21e44a848d70cd59c01425cdf42278",
+      "reprojection_px": {
+        "front": 8.573123302224662,
+        "front_x_only": 1.3515046595478892,
+        "side": 8.444959501900083
+      },
+      "height_gap_px": 8.776263950354389,
+      "fk_error_mm": 0.03676
+    },
+    {
+      "cue": "PipTuck",
+      "frames": 124,
+      "rate": 24,
+      "role": "pip",
+      "source": "Records/pip/tuck.json",
+      "sha256": "099b260e59e4e4275211ae68dc1d4189ff6151efd0445d244a9227ef91bd1203",
+      "reprojection_px": {
+        "front": 14.31218949950144,
+        "front_x_only": 3.8475152389332483,
+        "side": 4.465532047543567
+      },
+      "height_gap_px": 9.72685211605518,
+      "fk_error_mm": 0.0378
+    },
+    {
+      "cue": "RosaApron",
+      "frames": 124,
+      "rate": 24,
+      "role": "rosa",
+      "source": "Records/rosa/apron.json",
+      "fingers": {
+        "file": "Fingers/rosa/apron.npz",
+        "sha256": "070c50df39c140eeb7ba811db44366d5895ab3ffea30dcd93a111178a3f22812",
+        "active": [
+          24,
+          8
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.78,
+          0.724
+        ],
+        "median_height_deviation_px": 1.56,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "17cb9d7c911b03d2f6816de28abc995428801fbb2ba26155a9e0fcabeff3c4c3",
+        "optical_flow": {
+          "active": [
+            24,
+            8
+          ],
+          "anchors": [
+            22,
+            9
+          ],
+          "holdout_error_px": [
+            0.49,
+            2.23
+          ],
+          "supported": [
+            23,
+            7
+          ],
+          "validation_landmarks": 1158
+        },
+        "reflected": true,
+        "solve": "b2456791863f16da4db1baef17b07c4b8a04d64b28319ff79e2e26918aae8cd0",
+        "source": "rosa/apron",
+        "strict": [
+          19,
+          6
+        ],
+        "supported": [
+          23,
+          7
+        ]
+      },
+      "sha256": "b2456791863f16da4db1baef17b07c4b8a04d64b28319ff79e2e26918aae8cd0",
+      "reprojection_px": {
+        "front": 5.991520537653541,
+        "front_x_only": 2.1833197054995845,
+        "side": 7.643936020455905
+      },
+      "height_gap_px": 6.363516996335066,
+      "fk_error_mm": 0.08784
+    },
+    {
+      "cue": "RosaDear",
+      "frames": 124,
+      "rate": 24,
+      "role": "rosa",
+      "source": "Records/rosa/dear.json",
+      "sha256": "4082c4fccd0eb538bff2494c5dc23e004895e1a0b14a7c6e33c6f6ec28e5828b",
+      "reprojection_px": {
+        "front": 6.799326835183498,
+        "front_x_only": 2.0015937949003724,
+        "side": 7.740800331571598
+      },
+      "height_gap_px": 6.036851957618152,
+      "fk_error_mm": 0.0913
+    },
+    {
+      "cue": "RosaExplain",
+      "frames": 124,
+      "rate": 24,
+      "role": "rosa",
+      "source": "Records/rosa/explain.json",
+      "fingers": {
+        "file": "Fingers/rosa/explain.npz",
+        "sha256": "e997ae188cec97e0468094840e6a730dc2f4eb9705a192ef93b11d3436e4b955",
+        "active": [
+          0,
+          46
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 2.12,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "c9f6ba8742e52b2f410d583bfe6af1cc1abe9d6f90c533c48e8ad0e15ba92f79",
+        "optical_flow": {
+          "active": [
+            0,
+            46
+          ],
+          "anchors": [
+            0,
+            46
+          ],
+          "holdout_error_px": [
+            0.32,
+            1.47
+          ],
+          "supported": [
+            0,
+            46
+          ],
+          "validation_landmarks": 1845
+        },
+        "reflected": true,
+        "solve": "3df51080e32c54031456a4ba1955c9dbd584342be0a5d8fc05583cc734717ef6",
+        "source": "rosa/explain",
+        "strict": [
+          0,
+          2
+        ],
+        "supported": [
+          0,
+          46
+        ]
+      },
+      "sha256": "3df51080e32c54031456a4ba1955c9dbd584342be0a5d8fc05583cc734717ef6",
+      "reprojection_px": {
+        "front": 4.443077026922009,
+        "front_x_only": 1.4762170626610596,
+        "side": 3.1406623654328714
+      },
+      "height_gap_px": 3.884732388851864,
+      "fk_error_mm": 0.08295
+    },
+    {
+      "cue": "RosaFlour",
+      "frames": 124,
+      "rate": 24,
+      "role": "rosa",
+      "source": "Records/rosa/flour.json",
+      "fingers": {
+        "file": "Fingers/rosa/flour.npz",
+        "sha256": "8db7c9e44bf04254dd7e7777c35e64e53ddb7b76aebc0a740348c1b1bfdc9492",
+        "active": [
+          0,
+          30
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.762
+        ],
+        "median_height_deviation_px": 2.71,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "a3eba9acfecd5834d7e110f7dc975af5f597680f5bbc9114e4d4cccd44187c58",
+        "optical_flow": {
+          "active": [
+            0,
+            30
+          ],
+          "anchors": [
+            1,
+            29
+          ],
+          "holdout_error_px": [
+            0.7,
+            1.93
+          ],
+          "supported": [
+            0,
+            29
+          ],
+          "validation_landmarks": 1023
+        },
+        "reflected": true,
+        "solve": "f15064cdf9275ec3e526f389f81e82129ab03d98711b25f82e39be270fd356ce",
+        "source": "rosa/flour",
+        "strict": [
+          0,
+          30
+        ],
+        "supported": [
+          0,
+          29
+        ]
+      },
+      "sha256": "f15064cdf9275ec3e526f389f81e82129ab03d98711b25f82e39be270fd356ce",
+      "reprojection_px": {
+        "front": 3.192622221467641,
+        "front_x_only": 1.234192280617809,
+        "side": 2.359432006024328
+      },
+      "height_gap_px": 2.560885750631204,
+      "fk_error_mm": 0.08576
+    },
+    {
+      "cue": "RosaLetter",
+      "frames": 124,
+      "rate": 24,
+      "role": "rosa",
+      "source": "Records/rosa/letter.json",
+      "fingers": {
+        "file": "Fingers/rosa/letter.npz",
+        "sha256": "6e394cb91685beac95d16138df7faf4bd69b4e5b2ad90fce5106a48b67d7b04f",
+        "active": [
+          0,
+          71
+        ],
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.69,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "5055024b881949335bfa6cd316d9f0d09284a7471846fd3d2a1670f4e3501460",
+        "optical_flow": {
+          "active": [
+            0,
+            71
+          ],
+          "anchors": [
+            0,
+            71
+          ],
+          "holdout_error_px": [
+            0.33,
+            1.27
+          ],
+          "supported": [
+            0,
+            70
+          ],
+          "validation_landmarks": 2925
+        },
+        "reflected": true,
+        "solve": "82d6262c5b46b0a2f89355a606a4ffc7dc186c21358bcb878372d4a78257daa8",
+        "source": "rosa/letter",
+        "strict": [
+          0,
+          29
+        ],
+        "supported": [
+          0,
+          70
+        ]
+      },
+      "sha256": "82d6262c5b46b0a2f89355a606a4ffc7dc186c21358bcb878372d4a78257daa8",
+      "reprojection_px": {
+        "front": 4.356349862180212,
+        "front_x_only": 0.9424972296310613,
+        "side": 4.540553543473233
+      },
+      "height_gap_px": 5.0961898505989325,
+      "fk_error_mm": 0.08462
+    },
+    {
+      "cue": "RosaOffer",
+      "frames": 124,
+      "rate": 24,
+      "role": "rosa",
+      "source": "Records/rosa/offer.json",
+      "sha256": "d92d8c50e2cdcd24442e220c8706a2d8c06321233ec6954e753ee674f77a56f2",
+      "reprojection_px": {
+        "front": 2.413203688023051,
+        "front_x_only": 0.6739755310501345,
+        "side": 2.078407902101244
+      },
+      "height_gap_px": 2.5124310440199724,
+      "fk_error_mm": 0.08423
+    },
+    {
+      "cue": "TildaCount",
+      "frames": 124,
+      "rate": 24,
+      "role": "tilda",
+      "source": "Records/tilda/count.json",
+      "fingers": {
+        "file": "Fingers/tilda/count.npz",
+        "sha256": "aac34b72dd23f9287339baa80e77bcaba62ef8a706a40973a0475277b86ae71b",
+        "active": [
+          41,
+          34
+        ],
+        "crop": {
+          "bind": "TildaBind.npz",
+          "bind_sha256": "a4a0a589bea34b3c5d28865caeb34be9d8d904d8530b763cb8967eed99bff81f",
+          "choice_count": [
+            270,
+            98,
+            128
+          ],
+          "left_mm": 172.27,
+          "right_mm": 166.874,
+          "widths": [
+            80,
+            70,
+            62
+          ]
+        },
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.741,
+          0.78
+        ],
+        "median_height_deviation_px": 2.34,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "2b8cd1157dac9c7f8fdb9e7380227639a1c6b02ac6139bb4a025a2ad4bb59695",
+        "optical_flow": {
+          "active": [
+            41,
+            34
+          ],
+          "anchors": [
+            33,
+            35
+          ],
+          "holdout_error_px": [
+            0.57,
+            2.16
+          ],
+          "supported": [
+            39,
+            32
+          ],
+          "validation_landmarks": 2605
+        },
+        "reflected": true,
+        "solve": "54b65261dadfa5f2a2a07c0569e8f75fc25579a723d0601ece14539947affc8a",
+        "source": "tilda/count",
+        "strict": [
+          26,
+          3
+        ],
+        "supported": [
+          39,
+          32
+        ]
+      },
+      "sha256": "54b65261dadfa5f2a2a07c0569e8f75fc25579a723d0601ece14539947affc8a",
+      "reprojection_px": {
+        "front": 2.836309429728489,
+        "front_x_only": 0.6691155767336265,
+        "side": 1.828862089954868
+      },
+      "height_gap_px": 3.3108672754380537,
+      "fk_error_mm": 0.08857
+    },
+    {
+      "cue": "TildaGlad",
+      "frames": 124,
+      "rate": 24,
+      "role": "tilda",
+      "source": "Records/tilda/glad.json",
+      "fingers": {
+        "file": "Fingers/tilda/glad.npz",
+        "sha256": "ee8ec621ffbaf5f2886c76944bdc7b4ee56a994f48a7b35241ceee6a044441d9",
+        "active": [
+          0,
+          68
+        ],
+        "crop": {
+          "bind": "TildaBind.npz",
+          "bind_sha256": "a4a0a589bea34b3c5d28865caeb34be9d8d904d8530b763cb8967eed99bff81f",
+          "choice_count": [
+            285,
+            64,
+            147
+          ],
+          "left_mm": 172.27,
+          "right_mm": 166.874,
+          "widths": [
+            80,
+            70,
+            62
+          ]
+        },
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 2.38,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "6b43af3617bc94a8fe0e87d5a1e488bf66ba9be5112d2b561135e07c566224f8",
+        "optical_flow": {
+          "active": [
+            0,
+            68
+          ],
+          "anchors": [
+            0,
+            68
+          ],
+          "holdout_error_px": [
+            0.43,
+            1.43
+          ],
+          "supported": [
+            0,
+            84
+          ],
+          "validation_landmarks": 2553
+        },
+        "reflected": true,
+        "solve": "c9b1bcfa061ee4ff5479821af7dada1de4c90280574c32450fe133ead98d4409",
+        "source": "tilda/glad",
+        "strict": [
+          0,
+          29
+        ],
+        "supported": [
+          0,
+          84
+        ]
+      },
+      "sha256": "c9b1bcfa061ee4ff5479821af7dada1de4c90280574c32450fe133ead98d4409",
+      "reprojection_px": {
+        "front": 3.6233060231324106,
+        "front_x_only": 1.2154302192900395,
+        "side": 3.3147921356737906
+      },
+      "height_gap_px": 3.5830098298886215,
+      "fk_error_mm": 0.08772
+    },
+    {
+      "cue": "TildaSeeds",
+      "frames": 124,
+      "rate": 24,
+      "role": "tilda",
+      "source": "Records/tilda/seeds.json",
+      "fingers": {
+        "file": "Fingers/tilda/seeds.npz",
+        "sha256": "064b3de9f934218ccec173584df2b1f467314795e81ae8b3f22f65fa0eb04fa1",
+        "active": [
+          9,
+          47
+        ],
+        "crop": {
+          "bind": "TildaBind.npz",
+          "bind_sha256": "a4a0a589bea34b3c5d28865caeb34be9d8d904d8530b763cb8967eed99bff81f",
+          "choice_count": [
+            213,
+            106,
+            177
+          ],
+          "left_mm": 172.27,
+          "right_mm": 166.874,
+          "widths": [
+            80,
+            70,
+            62
+          ]
+        },
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.648,
+          0.78
+        ],
+        "median_height_deviation_px": 1.55,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "4cdc33d21a4f275d55bff09219608887660c7df393bb19ea3e4ccd9c2ee7d173",
+        "optical_flow": {
+          "active": [
+            9,
+            47
+          ],
+          "anchors": [
+            10,
+            41
+          ],
+          "holdout_error_px": [
+            1.04,
+            3.17
+          ],
+          "supported": [
+            8,
+            38
+          ],
+          "validation_landmarks": 1781
+        },
+        "reflected": true,
+        "solve": "a551d5ce9b30f490667ec178cc78fd6461d397e6f876f78e0031d516157c6f08",
+        "source": "tilda/seeds",
+        "strict": [
+          1,
+          11
+        ],
+        "supported": [
+          8,
+          38
+        ]
+      },
+      "sha256": "a551d5ce9b30f490667ec178cc78fd6461d397e6f876f78e0031d516157c6f08",
+      "reprojection_px": {
+        "front": 2.4222216615007066,
+        "front_x_only": 0.4756277099124591,
+        "side": 2.044328483627226
+      },
+      "height_gap_px": 2.51251090715166,
+      "fk_error_mm": 0.08676
+    },
+    {
+      "cue": "TildaStory",
+      "frames": 124,
+      "rate": 24,
+      "role": "tilda",
+      "source": "Records/tilda/story.json",
+      "fingers": {
+        "file": "Fingers/tilda/story.npz",
+        "sha256": "8522e0a91ba9945b8a5a4607ea4ac91ad0d474ba6dfb6d9c0eba752195964448",
+        "active": [
+          0,
+          33
+        ],
+        "crop": {
+          "bind": "TildaBind.npz",
+          "bind_sha256": "a4a0a589bea34b3c5d28865caeb34be9d8d904d8530b763cb8967eed99bff81f",
+          "choice_count": [
+            335,
+            116,
+            45
+          ],
+          "left_mm": 172.27,
+          "right_mm": 166.874,
+          "widths": [
+            80,
+            70,
+            62
+          ]
+        },
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.0,
+          0.78
+        ],
+        "median_height_deviation_px": 1.66,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "8df8a807d2ee49270f5f82426ac0db0cd6a6fc819a37cb803f144dfce92a7671",
+        "optical_flow": {
+          "active": [
+            0,
+            33
+          ],
+          "anchors": [
+            0,
+            29
+          ],
+          "holdout_error_px": [
+            0.64,
+            1.9
+          ],
+          "supported": [
+            0,
+            29
+          ],
+          "validation_landmarks": 1157
+        },
+        "reflected": true,
+        "solve": "0d32473840c0618aef06d795a995a54ef2887ed7cd7e522095dd602d233e90bf",
+        "source": "tilda/story",
+        "strict": [
+          0,
+          0
+        ],
+        "supported": [
+          0,
+          29
+        ]
+      },
+      "sha256": "0d32473840c0618aef06d795a995a54ef2887ed7cd7e522095dd602d233e90bf",
+      "reprojection_px": {
+        "front": 2.2330363447032777,
+        "front_x_only": 0.6689260082902928,
+        "side": 2.568690401398342
+      },
+      "height_gap_px": 2.4515851029404954,
+      "fk_error_mm": 0.08785
+    },
+    {
+      "cue": "TildaTalk",
+      "frames": 124,
+      "rate": 24,
+      "role": "tilda",
+      "source": "Records/tilda/talk.json",
+      "fingers": {
+        "file": "Fingers/tilda/talk.npz",
+        "sha256": "cd920f24183522470b9acb46125ea6371914dbf3985c0a4737aa91b1247e4bab",
+        "active": [
+          7,
+          89
+        ],
+        "crop": {
+          "bind": "TildaBind.npz",
+          "bind_sha256": "a4a0a589bea34b3c5d28865caeb34be9d8d904d8530b763cb8967eed99bff81f",
+          "choice_count": [
+            224,
+            89,
+            183
+          ],
+          "left_mm": 172.27,
+          "right_mm": 166.874,
+          "widths": [
+            80,
+            70,
+            62
+          ]
+        },
+        "format": "Petalwake hands v1",
+        "frames": 124,
+        "maximum": [
+          0.653,
+          0.78
+        ],
+        "median_height_deviation_px": 1.36,
+        "model": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+        "movie": "8cecf13c60f9740b0fb3f338d335469d5a9a4336ffabd21375569362cf57b452",
+        "optical_flow": {
+          "active": [
+            7,
+            89
+          ],
+          "anchors": [
+            4,
+            80
+          ],
+          "holdout_error_px": [
+            0.51,
+            1.66
+          ],
+          "supported": [
+            5,
+            81
+          ],
+          "validation_landmarks": 3287
+        },
+        "reflected": true,
+        "solve": "32b8442b8938b83d7d18ebc02cfcea1c8d0e2488cde90bab3292407358be5b65",
+        "source": "tilda/talk",
+        "strict": [
+          2,
+          69
+        ],
+        "supported": [
+          5,
+          81
+        ]
+      },
+      "sha256": "32b8442b8938b83d7d18ebc02cfcea1c8d0e2488cde90bab3292407358be5b65",
+      "reprojection_px": {
+        "front": 3.7731642790973936,
+        "front_x_only": 0.9230867140022091,
+        "side": 2.927116451844164
+      },
+      "height_gap_px": 3.8463428745859267,
+      "fk_error_mm": 0.08602
+    }
+  ]
+}

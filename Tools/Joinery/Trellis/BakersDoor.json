@@ -1,0 +1,24 @@
+{
+  "source_faces": 10587886,
+  "triangles": 55457,
+  "extents": [
+    0.6000300943851471,
+    0.9994640350341797,
+    0.15992555022239685
+  ],
+  "seconds": 149.67,
+  "peak_gib": 6.2,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "BakersDoor"
+    ],
+    "mode": "1536_cascade",
+    "seed": 694,
+    "tokens": 79500,
+    "triangles": 58000,
+    "size": 4096,
+    "remesh": false,
+    "out": "stonework"
+  }
+}

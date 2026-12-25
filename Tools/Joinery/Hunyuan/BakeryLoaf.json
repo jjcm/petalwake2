@@ -1,0 +1,19 @@
+{
+  "model": "hunyuan-3d/v3.6/image-to-3d",
+  "parameters": {
+    "generate_type": "Normal",
+    "face_count": 22500,
+    "face_strict_mode": true,
+    "enable_pbr": true,
+    "texture_resolution": "4k",
+    "texture_format": "png",
+    "seamless_texture": false,
+    "bake_lighting": false
+  },
+  "image_sha256": "6b50160c650b6243917888326d0f31704b47f78e7e71d33bc61da39067a3ff59",
+  "sha256": "33c352624e364a0284192a309c659195ec3c5ef44e5a098c3d251c7777d49784",
+  "size": 50092388,
+  "elapsed_seconds": 365,
+  "billable_units": 70.0,
+  "usd": 1.4000000000000001
+}
