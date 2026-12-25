@@ -1,0 +1,8 @@
+// Clean turned edges and pressed brass. Give the worn leather a
+// broader reflection than the two buckles and the postmark.
+float gilt=smoothstep(.311,.556,pigment.r)*smoothstep(.354,.634,pigment.g/(.018+pigment.r))*
+           (1.-smoothstep(.38,.654,pigment.b/(.028+pigment.r)));
+Glint=saturate(max(.789*gilt,Glint*.924));
+Polish=clamp(.339+.251*Polish-.185*gilt,.255,.732);
+float3 warm=pigment*float3(.869,.813,.846);
+return warm*exposure+gilt*float3(.048,.028,.008);

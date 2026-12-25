@@ -1,0 +1,30 @@
+// Keep the fine damage in the gilt and glaze. Only use the large
+// cavities in the occlusion channel so they disappear in direct sun.
+float3 base = Texture2DSample(Paint, PaintSampler, UV).rgb;
+float3 bounce = Texture2DSample(Irradiance, IrradianceSampler, UV).rgb;
+float3 detail = UnpackNormalMap(Texture2DSample(Relief, ReliefSampler, UV)).xyz;
+float trace = Texture2DSample(Fittings, FittingsSampler, UV).g;
+float cavity = saturate(1. - bounce.g);
+float foot = smoothstep(.0, woven ? .053 : (cup ? .009 : .024), Height.x);
+float surface = saturate(bounce.b);
+Shade = (.79 + .21 * foot) * saturate(.23 + .52 * bounce.r + .25 * bounce.g);
+if (woven)
+{
+    // Matt wool inside the stiffer, varnished willow rim.
+    float pillow = smoothstep(.043, .18, base.r - base.g * 2.1);
+    Polish = clamp(lerp(.473,.842,pillow) + (trace-.5)*.136 + cavity*.094,.34,.918);
+    Carving = normalize(lerp(float3(0.,0.,1.),detail, .703-pillow*.237));
+    base *= (1.13 + .085 * pillow);
+}
+else
+{
+    float gilding = smoothstep(.045,.183,base.g-base.b) * smoothstep(.04,.22,base.r-base.g);
+    Polish = clamp(.181 + .157*trace + .106*cavity - .056*gilding, .17, .453);
+    // The tea catches one unbroken reflection of the sky.
+    float tea = cup ? smoothstep(.079,.094,Height.x) * smoothstep(.925,.993,1.-Height.y)
+             * smoothstep(.012,.079,base.r-base.g) : 0.;
+    Carving = normalize(lerp(float3(0.,0.,1.), detail, lerp(.471,.041,tea)));
+    Polish = lerp(Polish,.127,tea);
+    base *= (1.161 + .209*gilding);
+}
+return saturate(base * (1.-.39*cavity) * (.937+.137*surface)*(.83+.17*foot));

@@ -1,0 +1,61 @@
+float3 dx=UnpackNormalMap(Texture2DSample(CliffN,CliffNSampler,u));
+float3 dy=UnpackNormalMap(Texture2DSample(CliffN,CliffNSampler,v));
+float3 dz=UnpackNormalMap(Texture2DSample(RockN,CliffNSampler,b));
+float3 breaks=UnpackNormalMap(Texture2DSample(FaultN,CliffNSampler,ang));
+float3 turf=UnpackNormalMap(Texture2DSample(TurfN,TurfNSampler,twist));
+float3 chip=UnpackNormalMap(Texture2DSample(ChipN,CliffNSampler,p.xy*.32));
+float3 rough=float3(0,dx.x,-dx.y)*w.x+float3(dy.x,0,-dy.y)*w.y+float3(dz.x,-dz.y,0)*w.z;
+float3 broad=p*.0081+.057*sin(p.yzx*.049)+.12*sin(p.zxy*.024);
+float2 faultUV=float2(broad.x+broad.y*.47,broad.z+.69*broad.y-.27*broad.x);
+float3 flutes=UnpackNormalMap(Texture2DSample(FaultN,CliffNSampler,faultUV));
+float interval=saturate(4.6*length(fwidth(p)));
+// Preserve the lip and larger joints of the scarp. Filter alternating
+// thin faces into a broad exposure when they approach one pixel wide.
+float rim=smoothstep(616.,851.,p.x)*(1.-smoothstep(119.,259.,p.z));
+float reach=smoothstep(.6,1.8,length(fwidth(p)));
+float3 average=normalize(lerp(norm,surfaceN,.79));
+norm=normalize(lerp(norm,average,rim*reach));
+rough*=.94-.66*interval;
+rough+=float3(-breaks.x*.54,breaks.x,-breaks.y)*.252;
+float alpineWall=smoothstep(265.,446.,p.z)*(1.-smoothstep(666.,807.,p.z))*(1.-Flex)*cliffFace;
+float2 rib=float2(.473*p.x-.808*p.y+.142*p.z,.714*p.x+.475*p.y-.193*p.z);
+float2 steepUV=float2(.016*dot(rib,float2(.86,.47)),.024*(-p.z+.27*rib.y));
+float2 flowLine=float2(.027*dot(rib,float2(-.41,.86)),.0058*(p.z+.412*rib.x));
+float3 blockA=UnpackNormalMap(Texture2DSample(FaultN,CliffNSampler,steepUV+.12*broad.xy));
+float3 runnels=UnpackNormalMap(Texture2DSample(CliffN,CliffNSampler,flowLine+.023*broad.zx));
+rough+=alpineWall*(float3(blockA.x*.713,-blockA.x*.47,-blockA.y)*.637+
+                  float3(runnels.x*.51,runnels.x*.73,runnels.y*.52)*.462);
+rough+=float3(flutes.x,flutes.x*.24,-flutes.y)*(.228+.36*interval);
+float3 joint=UnpackNormalMap(Texture2DSample(FaultN,CliffNSampler,mould));
+float3 fine=UnpackNormalMap(Texture2DSample(CliffN,CliffNSampler,narrow));
+float3 castN=float3(joint.x*.786,joint.x*.73,joint.y-joint.x*.196);
+float3 chips=float3(fine.x*-.689,fine.x*.724,fine.y+fine.x*.034);
+rough+=cliffFace*(castN*(.517+.21*interval)+chips*(.681-.296*interval));
+float3 grad=lerp(lerp(float3(turf.x,-turf.y,0)*.55,rough*.83,rocky),float3(chip.x,-chip.y,0)*.84,stony);
+float2 bedUV=(p.xy+float2(2305.,2049.))/4096.;
+float4 bedSite=Texture2DSampleLevel(Meltbeds,CliffNSampler,clamp(bedUV,.0003,.9997),0.);
+float loose=smoothstep(.073,.52,bedSite.a)*smoothstep(.39,.691,shelfPitch)*(1.-Flex);
+float root=smoothstep(.061,.604,bedSite.r)*smoothstep(.552,.883,shelfPitch)*(1.-Flex);
+grad=lerp(grad,float3(chip.x,-chip.y,0)*.787+rough*.247,loose);
+grad=lerp(grad,float3(turf.x,-turf.y,0)*.666+rough*.084,root);
+float3 granules=UnpackNormalMap(Texture2DSample(IceN,CliffNSampler,iceUV));
+float mask=Texture2DSample(SnowData,CliffNSampler,uv).r;
+mask*=lerp(.119,1.,smoothstep(.116,.523,shelfPitch+.019));
+float3 iceGrad=float3(granules.x-.518*granules.y,-granules.y-.624*granules.x,
+                      -.214*granules.x-.496*granules.y);
+mask-=erosionDepth*smoothstep(.02,.117,mask);
+float3 driftN=float3((firn.rg-.5)*.618,0.);
+float ridgeLip=(cos(lip)+.68*cos(2.*lip+.713))*cornis;
+driftN+=aeolian*(.093*ridgeLip+.023*wisps);
+driftN+=float3(flutes.x*.831,flutes.x*.556,flutes.y)*(.129+.23*firn.a);
+float3 powderN=driftN+.653*iceGrad+(.051+.236*exposureBand)*rough;
+grad=lerp(grad,powderN,lerp(smoothstep(.26,.632,mask),glaze,Flex)*.947);
+float2 dirtDx=ddx(p.xy),dirtDy=ddy(p.xy);
+[branch] if (Wear.x>.0005) {
+    float3 loam=UnpackNormalMap(Texture2DSampleGrad(EarthN,TurfNSampler,p.xy/2.1,dirtDx/2.1,dirtDy/2.1));
+    float3 verge=UnpackNormalMap(Texture2DSampleGrad(VergeN,TurfNSampler,p.xy*.283+.473,dirtDx*.283,dirtDy*.283));
+    float3 earth=lerp(verge,loam,smoothstep(.291,.923,Wear.x));
+    float relief=.826-.361*Wear.y+.168*Press.y;
+    grad=lerp(grad,float3(earth.x,-earth.y,0.)*relief,smoothstep(.033,.779,Wear.x));
+}
+return normalize(norm+grad-norm*dot(grad,norm));

@@ -1,0 +1,368 @@
+// Tileable scans share wrap/filter states so SM5 stays below 16 samplers.
+// Preserve distinct clamp sampling on the survey and the contact atlases.
+float fld=Texture2DSample(Turf,TurfSampler,twist).g;
+float grasses=Texture2DSample(Blade,TurfSampler,grass).g;
+float macro=.51+.23*sin(strata.x*.077+strata.y*.028)+.23*sin(strata.z*.14-strata.y*.034);
+float distance=length(Eye*.01-p);
+float farRock=smoothstep(87.,577.,distance);
+float vertical=Texture2DSample(Layer,LayerSampler,u).r*w.x+Texture2DSample(Layer,LayerSampler,v).r*w.y;
+float crack=Texture2DSample(Crack,LayerSampler,ang).g;
+float detail=Texture2DSample(Boulder,LayerSampler,closeUV).r;
+float top=Texture2DSample(Boulder,LayerSampler,b).r;
+float bedline=sin(strata.z*2.2+strata.y*.24-strata.x*.12+detail*1.75);
+float albedo=(vertical*3.24+top*w.z*4.7);
+albedo=lerp(albedo,crack*1.94,.34+.27*macro);
+albedo=saturate(albedo*.65+detail*.68)*1.5;
+albedo=clamp((albedo-.73)*1.12+.77,.16,1.47)*(.98+.04*bedline);
+// At valley scale take the long fractures from a different angle and
+// blend out the short courses before they group into horizontal stripes.
+float3 block=p*.0081+.057*sin(p.yzx*.049)+.12*sin(p.zxy*.024);
+float2 faultUV=float2(block.x+block.y*.47,block.z+.69*block.y-.27*block.x);
+float faultFace=Texture2DSample(Crack,LayerSampler,faultUV).r;
+float erosion=Texture2DSample(Layer,LayerSampler,faultUV.yx*.783+block.xy*.488).b;
+float eroded=clamp(.137+1.121*faultFace+1.962*erosion,.23,1.64);
+albedo=lerp(albedo,eroded,.187+.586*farRock);
+float3 limestone=Texture2DSample(Crack,LayerSampler,mould).rgb;
+float3 seams=Texture2DSample(Layer,LayerSampler,narrow).rgb;
+float joint=dot(limestone,float3(.42,.52,.06));
+float strength=clamp(.51+1.21*joint,.32,1.43);
+float crease=clamp(.16+3.11*seams.r+.852*seams.g,.34,1.6);
+float erosionLines=smoothstep(.14,.71,.372+macro*.276+.737*erosion);
+float weather=lerp(strength,crease,.347*erosionLines+.141);
+albedo*=lerp(1.,weather,cliffFace*(.844-.456*farRock));
+float3 ground=survey.rgb*float3(.873,.857,.807);
+float3 greens=ground*clamp((.64*grasses+.36*fld)*2.71+.47,.29,1.6);
+float snow=smoothstep(.47,.81,ground.b);
+float3 rock=ground*lerp(albedo,.88+.15*albedo,snow);
+float arch=1.-step(-3.5,UV.y);
+float3 stoneTint=lerp(C,float3(1.,1.,1.)*saturate(-2.-2.*arch-UV.y),castBlock);
+rock=lerp(rock,lerp(float3(.096,.088,.083),float3(.214,.218,.22),stoneTint)*albedo*(.4+stoneTint.g),Flex);
+// Weathered limestone, pockets of grayer shale, thin calcite deposits and
+// soft iron staining where the tide washes against the foot of the cliffs.
+// Wet rocks in a waterfall darken up to the spray line. Moss clings
+// to the upper facets while channel-facing fractures stay exposed.
+float cleft=castBlock*(1.-smoothstep(-21.,76.,p.x))*smoothstep(212.,265.,p.y);
+float mossSpot=smoothstep(.229,.591,.532*joint+.42*erosion+.27*detail);
+float patina=smoothstep(.29,.93,norm.z+.12*joint)*mossSpot;
+float3 mossy=lerp(float3(.026,.042,.029),float3(.177,.219,.063),saturate(1.12*grasses+.24*detail));
+rock=lerp(rock,lerp(rock*float3(.496,.617,.638),mossy,patina*.883),cleft);
+float shelfWidth=smoothstep(572.,831.,p.x)*(1.-smoothstep(1618.,1964.,p.x));
+float coastal=shelfWidth*(1.-smoothstep(112.,214.,p.z+34.*erosion-14.*faultFace));
+float outcrop=coastal*cliffFace;
+// On a nearly vertical wall the map alone stretches the colour of one
+// patch of earth over many metres. Sample the fractured planes directly
+// and retain only the broad light and shade from the survey.
+float2 rake=float2(.0091*p.x+.0137*p.y-.0037*p.z,-.0091*p.z+.00118*p.y);
+float2 twistFace=float2(.0117*p.y-.0154*p.x+.0098*p.z,-.0127*p.z-.00213*p.y);
+rake+=float2(.043*block.z,.122*block.x)+.026*sin(p.xz*.058+p.y*.0073);
+twistFace+=float2(.146*block.y,.211*block.z)+.063*sin(p.yz*.029-p.x*.024);
+float3 jointA=Texture2DSample(Crack,LayerSampler,rake).rgb;
+float3 jointB=Texture2DSample(Layer,LayerSampler,twistFace).rgb;
+float fluted=smoothstep(.32,.77,.59*jointA.r+1.96*jointB.g+.186*limestone.g);
+float washout=smoothstep(.104,.381,jointA.b+.217*crack-.061*detail);
+float relief=clamp(.477*jointA.r+1.62*jointB.r+.163*joint+.247*albedo,.213,1.318);
+float darkStone=clamp(.461+5.7*ground.g+1.81*ground.b,.417,1.281);
+float3 wallTint=lerp(float3(.045,.051,.069),float3(.101,.093,.078),washout);
+float3 chipped=wallTint*darkStone*relief*(.73+.312*fluted+.332*albedo);
+float standing=smoothstep(.164,.693,1.-abs(shelfPitch))*(1.-Flex);
+rock=lerp(rock,chipped,outcrop*(.344+.277*farRock)*standing);
+float relativeZ=drop;
+float sequence=relativeZ/8.23+.304*sin(relativeZ*.136+p.x*.021)+.129*sin(relativeZ*.236-p.y*.045);
+float reef=sin(sequence*2.183+.519*macro+.881*crack)+.52*cos(sequence*5.27+detail);
+float lightBed=smoothstep(-1.23,1.36,reef*.71+1.67*fluted+.83*jointA.g-.99);
+float seam=abs(frac(sequence*3.817+.411*erosion+.212*crack+.11*detail)-.5);
+float calcite=(1.-smoothstep(.001,.039,seam))*(1.-smoothstep(74.,193.,distance));
+float3 mineral=lerp(float3(.809,.862,.97),float3(1.211,1.143,1.084),lightBed);
+float stainLine=smoothstep(.136,.361,seams.r-seams.b)*smoothstep(.31,.61,joint);
+mineral=lerp(mineral,mineral*float3(1.27,1.038,.763),stainLine*(1.-farRock));
+mineral+=float3(.216,.212,.173)*calcite;
+float fracture=smoothstep(.083,.416,UV.x+.063*detail);
+mineral*=1.-.209*fracture;
+rock*=lerp(float3(1.,1.,1.),mineral,outcrop);
+float dampBed=1.-smoothstep(.92,3.5,p.z-.74*crack-.89*erosion);
+float oxide=smoothstep(.17,.81,.48*detail+.37*lightBed+.46*erosion);
+rock=lerp(rock,rock*lerp(float3(.463,.548,.568),float3(1.371,.863,.577),oxide),coastal*dampBed);
+float wrack=1.-smoothstep(.273,1.361,p.z+.169*detail-.391*crack-.24*seams.b);
+float pool=smoothstep(.174,.679,saturate(.71*erosion+.79*seams.g+.683*detail));
+float3 algae=lerp(float3(.024,.033,.016),float3(.122,.118,.035),pool);
+rock=lerp(rock,algae*(.91+.551*albedo),wrack*pool*coastal*(.379+.314*castBlock));
+float pocket=smoothstep(.27,.78,norm.z+.16*detail);
+// Iron bedding occurs in long courses. Plant colonies on those beds
+// collect in irregular pockets. They must not mirror the courses.
+float sheltered=smoothstep(.213,.492,.831*grasses+.59*erosion+.327*faultFace+.165*detail);
+float leafy=pocket*sheltered*smoothstep(.035,.716,abs(surfaceN.z)-.07+joint*.11);
+float3 lichen=lerp(float3(.036,.054,.014),float3(.194,.227,.033),sheltered);
+float dripping=(1.-smoothstep(.194,.296,jointA.g))*(1.-smoothstep(.18,.294,jointB.r));
+float fringe=smoothstep(.117,.42,shelfPitch+seams.r*.244+.043*crack)*dripping;
+float patinaWidth=smoothstep(.157,.462,jointA.g+.542*jointB.g+.197*detail);
+rock*=1.-.116*coastal*dripping*(1.-pocket);
+float hold=saturate(leafy*(.29+.79*patinaWidth)+.616*fringe);
+rock=lerp(rock,lichen*(.443+.54*albedo),hold*coastal*smoothstep(3.4,14.,p.z)*.894);
+// A shallow mantle of thrift and grasses survives on the rain-fed upper
+// faces of the arch. Its roof has open air, rather than soil, underneath.
+float exposure=smoothstep(.376,.81,surfaceN.z+.31*grasses+.08*detail);
+float headland=arch*exposure*smoothstep(5.,26.,p.z);
+float3 moss=lerp(float3(.041,.073,.024),float3(.264,.27,.047),saturate(.184+2.13*grasses+.391*jointA.r));
+float dry=smoothstep(.17,.564,grasses+.34*joint+.147*crack);
+rock=lerp(rock,moss*clamp(.41+.49*albedo+.81*fld,.316,1.36),headland*dry);
+rock*=1.-arch*(.13+.24*smoothstep(.634,-.31,surfaceN.z));
+// Silt-grey weathering, with darker water tracks below a joint. Project
+// the larger casts directly onto the steep faces of the valley wall.
+float scree=smoothstep(138.,345.,p.z)*rocky*(1.-Flex);
+float westFace=smoothstep(.216,.917,abs(surfaceN.x));
+float2 ramp=float2(p.x+.314*p.y+drop*.061,-p.z+.327*p.x)*float2(.00719,.00633);
+float2 spine=float2(p.y-.255*p.x+drop*.093,-p.z-.423*p.y)*float2(.00611,.00838);
+float scarA=Texture2DSample(Crack,LayerSampler,ramp+.42*block.zx).g;
+float scarB=Texture2DSample(Layer,LayerSampler,spine-.31*block.yz).r;
+float gully=lerp(scarA*2.83,scarB*4.4,westFace);
+float chalk=smoothstep(.391,1.3,gully+.216*faultFace+.198*detail);
+float cleave=smoothstep(.176,.573,gully*.274+.913*erosion+.58*joint);
+float striae=smoothstep(.087,.227,abs(erosion-.531*joint-.19*detail));
+float3 tail=lerp(float3(.783,.849,.943),float3(1.23,1.147,.992),chalk);
+float mineralLight=clamp(.416+.571*cleave+.192*striae+.143*gully,.351,1.48);
+rock*=lerp(float3(1.,1.,1.),tail*mineralLight,cliffFace*scree*(.512+.264*farRock));
+float overcast=scree*saturate(-dot(norm,float3(.545,-.733,.407))*2.58);
+rock+=float3(.0241,.0307,.0463)*overcast*(.441+.37*albedo+.26*chalk);
+float3 pebble=Texture2DSample(Pebble,LayerSampler,p.xy*.32).rgb;
+float3 beach=lerp(pebble*1.25,pebble*float3(1.3,1.1,.82)+float3(.126,.088,.037),ch.a);
+// Limestone above the conifers has a colder, darker core. Separate
+// warm, dry ridges from manganese-stained runnels. Long joints are
+// shared with the outcrop cuts and interrupted by the cross bedding.
+float upland=smoothstep(264.,481.,p.z)*(1.-Flex);
+float faultZone=smoothstep(.243,.89,rocky+.073*erosion);
+float2 rib=float2(.473*p.x-.808*p.y+.142*p.z,.714*p.x+.475*p.y-.193*p.z);
+float2 steepUV=float2(.016*dot(rib,float2(.86,.47)),.024*(-p.z+.27*rib.y));
+float2 flowLine=float2(.027*dot(rib,float2(-.41,.86)),.0058*(p.z+.412*rib.x));
+float3 slateChip=Texture2DSample(Crack,LayerSampler,steepUV+.12*block.xy+.117*erosion).rgb;
+float3 baseCourse=Texture2DSample(Layer,LayerSampler,flowLine+.023*block.zx+.062*joint).rgb;
+float ribs=smoothstep(.198,.873,.47*gully+.74*slateChip.g+.18*detail+.63*baseCourse.r);
+float tarnish=smoothstep(.17,.49,slateChip.b+.257*detail+.273*joint+.213*erosion);
+float3 formation=lerp(float3(.059,.067,.083),float3(.156,.139,.116),tarnish);
+float grit=clamp(.118+.728*ribs+.367*albedo+.283*cleave+1.37*(baseCourse.b-.14),.19,1.68);
+float3 slabShade=formation*grit*clamp(.61+1.246*ground.g+.911*baseCourse.b,.57,1.268);
+float veining=(1.-smoothstep(.021,.082,abs(baseCourse.g-.219*faultFace-.121*joint)));
+slabShade*=1.-veining*.189;
+float exposureRock=lerp(.593,.879,smoothstep(.17,.76,cliffFace+.09*joint));
+rock=lerp(rock,slabShade,exposureRock*upland*faultZone);
+float3 finalColor=lerp(lerp(greens,rock,rocky),beach,stony*.91);
+finalColor*=1.-.36*smoothstep(.432,.526,ch.g);
+// Water stains the cliff foot in ochre and green strips. A much narrower
+// wet line travels back and forth with the period of the breaking swell.
+float breakerPhase=2.173*SeaTime+.421*p.x+.169*p.y;
+float washRise=.24+.086*cos(breakerPhase)+.06*cos(.543*breakerPhase+2.1*detail);
+float scud=cos(breakerPhase);
+[branch] if(p.z<3.1 && p.x>645. && p.x<1595. && abs(p.y)<982.)
+{
+    // Use the same phase as the water lying against this rock.
+    float2 address=(p.xy-float2(608.,-1024.))/float2(1024.,2048.);
+    float4 waves=(Texture2DSampleLevel(Rollers,LayerSampler,address,0.)*255.-128.)/53.;
+    float4 phase=float4(cos(SeaTime*2.173),sin(SeaTime*2.173),cos(SeaTime*1.532),sin(SeaTime*1.532));
+    float crest=dot(waves,phase*float4(.137,.137,.106,.106));
+    float ebb=dot(waves,float4(phase.y,-phase.x,phase.w,-phase.z)*float4(.137,.137,.106,.106));
+    scud=clamp(6.87*crest,-1.,1.);
+    washRise=.217+crest*rsqrt(1.+7.9*crest*crest)+.492*smoothstep(.04,.39,crest+.63*ebb);
+}
+float saltLine=1.-smoothstep(.011,.72,p.z-washRise-.32*erosion+.167*crack);
+float stainHeight=1.-smoothstep(.84,2.84,p.z-.63*erosion-.35*detail);
+float margin=coastal*(1.-smoothstep(7.,15.,p.z));
+float mottled=smoothstep(.23,.57,.83*pebble.g+.54*detail+.39*joint);
+float3 bladder=lerp(float3(.026,.031,.009),float3(.135,.105,.052),mottled);
+finalColor=lerp(finalColor,bladder*(.713+1.37*pebble.g),margin*stainHeight*pool*stony*.59);
+finalColor*=1.-margin*(.316*saltLine+.163*stainHeight);
+float lace=(1.-smoothstep(-.014,.113,abs(p.z-.63*washRise+.117*detail-.073*erosion)));
+float microFoam=lace*mottled*margin*smoothstep(-.744,.904,scud);
+finalColor=lerp(finalColor,float3(.385,.487,.513),microFoam*.51);
+float band=sin(p.z*.82+.053*p.y+.038*p.x+.34*sin(p.y*.10));
+float bed=pow(saturate(.57+.43*band),4.);
+float damp=1.-smoothstep(3.,39.,p.z+1.8*band);
+float cliff=(1.-smoothstep(.49,.92,norm.z))*rocky;
+finalColor*=1.-.021*cliff*bed*(1.-farRock);
+finalColor*=1.-.264*damp*rocky;
+// The horizon and the nearby corollas are sown from the same colonies.
+// Single flowers dissolve into small sweeps of colour, then into the
+// pasture as they become smaller than the spacing between pixels.
+// Four channels encode grass support, the meltwater supply, bud
+// development and patches of smaller debris. The cells are shared with
+// Snowbed.h. Break the edges along tufts and open joints in the rock.
+float2 meadow=(p.xy+float2(2305.,2049.))/4096.;
+float4 bedSite=Texture2DSampleLevel(Meltbeds,TurfSampler,clamp(meadow,.0003,.9997),0.);
+float apronPitch=smoothstep(.552,.883,shelfPitch+.089*grasses)*(1.-Flex);
+float turfNoise=.27*(grasses-.152)+.192*(fld-.121)+.142*(erosion-.166);
+float alpineTurf=smoothstep(.061,.604,bedSite.r+clamp(turfNoise,-.172,.279)*saturate(5.*bedSite.r))*apronPitch;
+float dryBed=smoothstep(.242,.91,bedSite.b-.391*bedSite.g+.246*joint+.391*turfNoise);
+float3 sedge=lerp(float3(.024,.053,.021),float3(.096,.134,.027),dryBed);
+sedge=lerp(sedge,float3(.228,.166,.042),.441*smoothstep(.68,.96,dryBed+.236*macro)*smoothstep(.16,.43,fld));
+float cut=saturate(.364+.581*grasses+1.26*fld+.11*eroded);
+float undergrowth=clamp(.117+1.67*grasses+1.45*fld+.47*cut+.217*detail,.307,1.46);
+float wetEdge=smoothstep(.063,.43,bedSite.g+.103*joint);
+float3 alpineSoil=sedge*undergrowth*(.783+.239*macro+.194*cleave);
+alpineSoil*=lerp(float3(1.074,1.019,.927),float3(.776,.978,1.087),wetEdge);
+alpineSoil*=.881+.184*dryBed+.077*fluted;
+float stones=smoothstep(.073,.52,bedSite.a+clamp(.35*turfNoise,-.08,.07))*smoothstep(.39,.691,shelfPitch)*(1.-Flex);
+float3 driftstone=clamp(pebble*float3(.862,.809,.784)*(.636+.614*albedo),.026,.346);
+driftstone*=.711+.417*chalk+.167*cliffFace;
+finalColor=lerp(finalColor,driftstone,stones*.91);
+finalColor=lerp(finalColor,alpineSoil,alpineTurf);
+float4 blossoms=Texture2DSampleLevel(Blossoms,BlossomsSampler,saturate(meadow),0.);
+blossoms.a*=1.-smoothstep(.439,.497,max(abs(meadow.x-.5),abs(meadow.y-.5)));
+float scatter=Texture2DSample(Blade,TurfSampler,twist*.873).b;
+float pale=smoothstep(.44,.91,blossoms.a);
+float blades=max((1.-rocky)*(1.-stony),alpineTurf);
+float tongues=smoothstep(.016,.197,scatter+.079*fld);
+float oblique=1.-smoothstep(.087,.716,abs(dot(V,surfaceN)));
+// Intersect with a shallow, elevated flower layer. The ground below the
+// flowers is farther down the slope when viewed at a grazing angle.
+// The last folded petals lose projected area over staggered intervals
+// from 28 to 124 m. Vary the crossover with the ground cover so there
+// isn't a circular boundary following the pilot across rolling slopes.
+float stems=smoothstep(38.,114.,distance+clamp(fld*7.,-5.,5.))*(1.-smoothstep(302.,874.,distance));
+float ceiling=lerp(.431,.238,alpineTurf)/max(.28,abs(dot(V,surfaceN)));
+float2 rimPos=p.xy+V.xy*ceiling;
+// Sum two distributions of actual clusters at incommensurate scales.
+// Filter the silhouettes into a continuous meadow at long distances.
+float2 drift=.166*sin(.443*rimPos.yx+.44*sin(rimPos*.57))+.353*cos(rimPos*.163);
+float2 drifted=rimPos+drift+.035*sin(rimPos.x*.37+rimPos.y*.22-Sec*2.044);
+float2 patchA=mul(float2x2(.74,.673,-.673,.74),drifted)*.02083333;
+float2 patchB=mul(float2x2(.844,-.536,.536,.844),rimPos-drift*.511)*.024519;
+float4 bunch=Texture2DSample(Sowing,TurfSampler,patchA);
+float4 smaller=Texture2DSample(Sowing,TurfSampler,patchB);
+float patchDetail=Texture2DSample(Turf,TurfSampler,twist*.472+grass*.13).g;
+// A tap at the projected centre keeps petals bright across a boundary
+// between two species. Adjacent colonies contribute a few stray seeds.
+float2 chance=float2(smaller.r-.34,bunch.a-.41)*4.1;
+float2 tuftUV=meadow+(rimPos-p.xy+chance)/4096.;
+float3 pigment=Texture2DSampleLevel(Blossoms,BlossomsSampler,saturate(tuftUV),0.).rgb;
+float coverGain=saturate((blossoms.a-.032)*2.19);
+float cluster=smoothstep(.063,.472,patchDetail+.21*fld);
+// A solid wash of blossom colour desaturates the spaces between clumps.
+// In the richest drifts, fill those spaces with a finer, offset sowing.
+float low=lerp(.004,.034,oblique)+.019*pale;
+float skyLight=clamp(.543+.687*tongues+.13*cluster,.46,1.31);
+float ink=bunch.r*(1.17+.32*bunch.a)+smaller.g*(.689+.401*cluster);
+ink+=smaller.r*pale*(.762+.39*cluster);
+float3 stalk=float3(rimPos,p.z);
+// HARVEST
+stems*=flowering;
+float petals=stems*coverGain*saturate(low+ink*(1.16+.86*pale+.231*oblique))*.962*blades;
+float3 sprayColour=lerp(blossoms.rgb,pigment,saturate(.293+.983*smaller.g));
+petals*=1.-alpineTurf*(.141+.563*smoothstep(113.,363.,distance));
+float3 pollen=lerp(sprayColour,blossoms.rgb,smoothstep(91.,230.,distance));
+pollen=lerp(pollen,pow(max(.0001,pollen),1.47),.421)*skyLight;
+finalColor*=1.-.331*stems*coverGain*bunch.b*blades;
+float3 drySward=lerp(float3(1.204,1.051,.807),float3(.984,1.013,1.013),alpineTurf);
+float2 comb=p.xy*float2(.077,.153)-float2(.523,.372)*Sec;
+float sway=sin(comb.x+comb.y+.582*sin(.47*comb.x-.21*comb.y))+ .462*cos(comb.y*2.372+.84*comb.x);
+float breeze=lerp(1.,.951+.139*smoothstep(.227,1.43,sway+.576*cluster),smoothstep(14.,74.,distance));
+float3 tilled=lerp(float3(.917,.984,1.077),float3(1.182,1.081,.84),cluster)*breeze;
+finalColor*=lerp(float3(1.,1.,1.),tilled*lerp(float3(1.,1.,1.),drySward,pale),
+                 blades*smoothstep(.29,.55,survey.g)*(1.-smoothstep(478.,1290.,distance)));
+finalColor=lerp(finalColor,pollen,petals);
+// Winter accumulation and late spring melt from the two-metre relief.
+// A small position warp prevents a long straight isotherm. Filter the
+// layer over protruding ledges instead of cutting every face separately.
+float2 rift=float2(.748*joint+.29*detail-.364,.433*erosion+.737*faultFace-.371);
+float4 snowpack=Texture2DSampleGrad(SnowData,TurfSampler,uv+rift*(2.11/5122.),ddx(uv),ddy(uv));
+float clumps=Texture2DSample(Snow,TurfSampler,crustUV).r;
+float grains=Texture2DSample(Snow,TurfSampler,iceUV).g;
+float etch=.42*(erosion-.192)+.24*(faultFace-.313)+.19*(detail-.174);
+float strataNoise=clamp(etch,-.137,.136);
+float retreat=clamp((abs(shelfPitch)-.473)*.083,-.028,.037);
+float powder=dot(snowpack.rg,float2(.832,.168));
+// A narrow horizontal ledge can project over a whole vertical face in
+// the map. Bare walls shed unsupported snow into the pockets below.
+float catchment=smoothstep(.116,.523,shelfPitch+.048*crack+.043*erosion);
+powder*=lerp(.119,1.,catchment);
+float thaw=smoothstep(.02,.117,powder);
+float crystals=clamp(.294*(clumps-.56)+.187*(grains-.56),-.13,.063);
+float deposited=powder+thaw*(strataNoise*.717+crystals*.51+retreat);
+// Cut blown ribs into the shoulder and leave ribbons of older,
+// slightly blue firn immediately below each exposure.
+float leached=clamp(etch*1.86+.47*(crease-.763)+.71*crystals,-.329,.294);
+float windCarved=erosionDepth-saturate(firn.b+.817*firn.a)*leached;
+deposited-=thaw*(windCarved-.018*veins);
+float mantle=lerp(deposited,glaze*(.782+.417*powder)+.29*strataNoise,Flex);
+float apron=1.-.732*stony;
+float cover=smoothstep(.212,.624,mantle)*apron;
+float wet=smoothstep(.052,.273,mantle)*(1.-smoothstep(.273,.502,mantle));
+float3 oldSnow=lerp(float3(.324,.449,.572),float3(.878,.92,.984),
+                     smoothstep(.271,.842,mantle+.293*albedo));
+float dust=clamp(.814+.138*slab+.071*chalk+.21*etch-.203*snowpack.a+crystals,.59,1.03);
+float fluting=.04*veins+.11*(clumps-grains)+.31*crystals;
+float weathered=saturate(.78*firn.a+.583*exposureBand+.052*wisps);
+float3 compactIce=lerp(float3(1.,1.,1.),float3(.593,.771,.873),weathered);
+oldSnow*=dust*compactIce*(1.+fluting);
+float stain=smoothstep(488.,626.,p.z);
+// The local ortho can already contain white firn on a bare cliff. Let
+// the present melt field decide which parts remain snow covered.
+float blueRock=smoothstep(.083,.426,ground.b);
+float granite=clamp(.541+.51*albedo+.211*gully,.47,1.56);
+float3 slate=lerp(float3(.068,.083,.112),float3(.211,.205,.193),chalk)*granite;
+slate*=1.-.421*snowpack.a;
+slate*=lerp(1.,clamp(.252+1.31*joint+.479*crease+.33*etch,.219,1.64),exposureBand);
+finalColor=lerp(finalColor,slate,.813*stain*exposureBand*(1.-Flex)*(1.-alpineTurf));
+finalColor=lerp(finalColor,slate,stain*blueRock*.741*(1.-Flex)*(1.-alpineTurf));
+finalColor*=1.-scree*(.171*snowpack.b+.157*snowpack.a);
+finalColor=lerp(finalColor*(1.-wet*.198),oldSnow,cover*stain);
+finalColor+=float3(.019,.029,.048)*stain*(1.-cover)*(1.-.91*alpineTurf);
+float contact=UV.x*lerp(.297+stain*.233,.624,smoothstep(151.,265.,distance))*(1.-.75*cover);
+// The green patches follow actual roots. Contact shade continues from
+// pebbles on the exposed bar under the shallow-water material.
+float2 riverUV=(p.xy+float2(1664.,384.))/float2(2304.,1152.);
+float4 roots=Texture2DSampleLevel(Riffles,RifflesSampler,saturate(riverUV),0.);
+float meadowEdge=smoothstep(.211,.862,roots.b+.267*scatter+.14*detail-.091);
+float3 cushion=float3(.12,.151,.026)*clamp(.41+.97*grasses+1.14*pebble.g,.47,1.41);
+finalColor=lerp(finalColor,cushion,meadowEdge*(1.-Flex)*.819);
+// A thin line of capillary wetting and a second, drier band
+// of shingle mark the upper limit of fast water. Keep loose roots
+// clear of the brown bar, particularly on a steep grade.
+float waterZ=Texture2DSampleLevel(ChannelHeight,ChannelHeightSampler,saturate(p.xy/5122.+.5),0.).r*1638.375;
+float brookEdge=smoothstep(.21,1.89,waterZ)*(1.-Flex)*(1.-.86*cover);
+float shoreZ=p.z-waterZ;
+float spray=(1.-smoothstep(.014,.246,shoreZ-.179*(detail-.5)-.099*(joint-.4)))*brookEdge;
+float wash=(1.-smoothstep(.099,.821,shoreZ-.66*(scatter-.46)-.295*(joint-.4)))*brookEdge;
+float3 alluvium=pebble*lerp(float3(.572,.631,.746),float3(1.047,.919,.791),scatter);
+alluvium*=clamp(.73+.65*detail+.283*roots.g,.61,1.283);
+finalColor=lerp(finalColor,alluvium,wash*(.237+.573*stony)*(1.-.84*meadowEdge));
+finalColor*=lerp(1.,float3(.476,.541,.621),spray*(1.-.372*meadowEdge));
+finalColor*=1.-.57*roots.r*(1.-Flex);
+// Pockets of fine gravel below the stair cut at Kingfisher. Follow
+// the slope downhill, leaving a strip of darker earth beneath both
+// stringers. Recesses get a more continuous carpet of small plants.
+float2 stairPos=p.xy-float2(138.,206.);
+[branch] if(abs(stairPos.x)<21. && abs(stairPos.y-9.)<19. && distance<129.)
+{
+    float2 cutMask=1.-smoothstep(float2(9.78,8.14),float2(20.,18.37),abs(stairPos-float2(.0,9.)));
+    float footprint=cutMask.x*cutMask.y*(1.-Flex)*(1.-smoothstep(85.,128.,distance));
+    float alongBank=stairPos.x+.16*(erosion-.5)+.108*(detail-.5);
+    float worn=1.-smoothstep(.147,.832,abs(abs(alongBank)-1.086));
+    float2 facets=stairPos*float2(.813,.934)+float2(.0,.448)*p.z;
+    float3 silt=Texture2DSampleLevel(Pebble,LayerSampler,facets*.582,
+                        max(.0,log2(.532*distance+.147))).rgb;
+    float variation=saturate(.156+.56*scatter+.363*joint+.477*(detail-.35)+.621*(silt.r-.17));
+    float voids=smoothstep(.307,.711,variation+.128*(albedo-.58));
+    float3 chips=lerp(silt*float3(.773,.609,.418),pebble*float3(.787,.691,.592),variation);
+    float3 shaded=lerp(chips,cushion*(.437+2.12*grasses),voids);
+    float shadeRail=1.-smoothstep(.88,1.51,abs(alongBank));
+    float inner=shadeRail*smoothstep(-.97,.17,stairPos.y);
+    shaded=lerp(shaded,lerp(chips*.483,silt*float3(.438,.356,.222),worn),.731*inner);
+    float lowWater=1.-smoothstep(-.77,.312,shoreZ);
+    finalColor=lerp(finalColor,shaded*(.751+.643*albedo),
+                    footprint*.722*(1.-.874*lowWater));
+    finalColor*=1.-.52*footprint*inner;
+}
+// Wheel pressure, tilled earth, contact shade and the raised shoulders
+// of a furrow. All four channels are zero outside the hand-tended plots.
+float2 dirtDx=ddx(p.xy),dirtDy=ddy(p.xy);
+[branch] if (Wear.x+Press.x>.0005) {
+    float3 clay=Texture2DSampleGrad(EarthMap,TurfSampler,p.xy/2.1,dirtDx/2.1,dirtDy/2.1).rgb;
+    float3 verge=Texture2DSampleGrad(VergeMap,TurfSampler,p.xy*.283+.473,dirtDx*.283,dirtDy*.283).rgb;
+    float crushed=smoothstep(.35,.925,Wear.x+.16*Wear.y);
+    float breakup=clamp((verge.g-.21)*.91+(clay.g-.143)*1.32,-.37,.37);
+    float coverSoil=smoothstep(.027,.986,Wear.x+3.65*Wear.x*(1.-Wear.x)*breakup);
+    float3 bed=lerp(verge*float3(.736,.735,.492),clay*float3(.889,.859,.767),.18+.776*crushed);
+    bed*=lerp(float3(1.,1.,1.),float3(.51,.427,.398),Wear.y);
+    bed*=1.+.229*Press.y+.072*(detail-.5);
+    finalColor=lerp(finalColor,bed,coverSoil);
+    finalColor*=1.-Press.x;
+}
+return finalColor*(1.-contact)*lerp(shadowFoot,1.,Flex);

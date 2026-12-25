@@ -1,0 +1,28 @@
+// Inverse-transpose of the same bend that moves the brim and crown.
+// Take analytic derivatives in the original local frame so the soft
+// silhouette and the fine weave keep the sculpted vertex normals.
+float edge=saturate((radius-19.8)/14.2);
+float band=saturate((Local.z-21.5)/10.7);
+float crown=saturate((Local.z-18.)/33.4);
+float edgeSlope=(6./14.2)*edge*(1.-edge)*(1.-smoothstep(21.5,32.2,Local.z));
+float bandSlope=-(6./10.7)*band*(1.-band)*smoothstep(19.8,34.,radius);
+float3 bow=(Tip+4.*(1.-2.*along)*Crease)*((6./33.4)*crown*(1.-crown));
+float rim=clamp(lift,-3.2,3.4);
+float angular=dot(Curl.yz,float2(-d.y,d.x))
+    +2.*dot(Scallop.xy,float2(-u.y,u.x))
+    +3.*dot(float2(Scallop.z,Wave.x),float2(-v.y,v.x))
+    +4.*dot(Wave.yz,float2(-w.y,w.x));
+float2 slopeRim=rim*edgeSlope*d;
+if(lift>-3.2 && lift<3.4)
+    slopeRim+=brim*angular*float2(-d.y,d.x)/radius;
+bow.z+=rim*bandSlope;
+float3x3 frame=GetLocalToWorld3x3(Parameters);
+float3 nRest=mul(frame,N);
+float det=1.+bow.z-dot(bow.xy,slopeRim);
+float height=(nRest.z-dot(bow.xy,nRest.xy))/max(.05,det);
+float3 tilted=float3(nRest.xy-height*slopeRim,height);
+// The crown and brim use slightly different axial scales.
+// Rows of the component transform are orthogonal, not unit length.
+float3 invSq=1./max(float3(dot(frame[0],frame[0]),dot(frame[1],frame[1]),
+                             dot(frame[2],frame[2])),1.e-8);
+N=normalize(mul(tilted*invSq,frame));

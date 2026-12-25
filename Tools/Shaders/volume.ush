@@ -1,0 +1,129 @@
+// Render only the exit face of a cloud. Intersect the view ray with the
+// local slab and with the scene to keep the whole ray in visible air.
+// Surface and camera positions are centimetres, dimensions are metres.
+Thickness=0.;
+float3 direction=normalize(-V);
+float3 rel=(Eye-Center)*.01;
+float breadth=UV.x;
+float2 along=float2(cos(UV.y),sin(UV.y));
+float2 across=float2(-along.y,along.x);
+float3 toLocal=float3(.5,1.282051,rcp(max(.125,Flex)))/breadth;
+float3 o=.5+float3(dot(rel.xy,along),dot(rel.xy,across),rel.z)*toLocal;
+float3 ray=float3(dot(direction.xy,along),dot(direction.xy,across),direction.z)*toLocal;
+float3 inv=sign(ray+1.e-10)/max(abs(ray),1.e-8);
+float3 p0=-o*inv;
+float3 p1=(1.-o)*inv;
+float3 bound0=min(p0,p1),bound1=max(p0,p1);
+float entry=max(max(bound0.x,bound0.y),max(bound0.z,3.45));
+float last=min(min(bound1.x,bound1.y),bound1.z);
+float clipDist=OpaqueDepth*length(Pos-Eye)/max(1.,ExitDepth)*.01;
+last=min(last,clipDist-.33);
+[branch] if(last<entry+.12)return float3(0.,0.,0.);
+
+float3 sun=normalize(float3(.545,-.733,.407));
+float high=smoothstep(680.,1322.,Eye.z*.01);
+float forward=saturate(dot(sun,direction));
+float halo=pow(forward,8.);
+float2 anchor=floor(C.rg*float2(3.,1.)+.5)*float2(.25,.5);
+float stepSize=(last-entry)/lerp(43.,15.,smoothstep(217.,1699.,entry));
+stepSize=max(breadth*.00926,stepSize);
+float3 surface=o+ray*entry;
+float2 uv=surface.xy+surface.z*float2(.44,.794)+C.rg*.673;
+float2 curl=Texture2DSampleLevel(Waves,WavesSampler,uv*2.71+Sec*float2(.009,-.004),1.).rg-.5;
+float jitter=frac(246.752*frac(dot((Pos.xz+Pos.y*.477),float2(.0294,.0521))));
+float t=entry+stepSize*(.364+.269*jitter);
+float trans=1.;
+float3 lit=0.;
+float3 sunbeam=lerp(float3(1.571,1.326,1.115),float3(2.067,1.331,1.046),high);
+float3 rim=float3(1.,.675,.383)*(.184+halo*2.63+6.31*pow(forward,40.));
+float3 floorLight=lerp(float3(.113,.177,.339),float3(.083,.091,.253),high);
+float3 upperLight=lerp(float3(.616,.786,1.092),float3(.492,.512,.844),high);
+float direct=0.;
+float closeCloud=0.;
+float3 wakeAxis=Trail-Passing;
+float wakeLength=rcp(max(dot(wakeAxis,wakeAxis),.16));
+float pressure=saturate(length(Velocity)*.021);
+float3 airshift=float3(-1.273,-.676,.262)*Sec;
+[loop] for(int j=0;j<44;j++)
+{
+    if(t>=last||trans<.011)break;
+    float3 at=o+ray*t;
+    float3 wave=sin(at.yzx*float3(25.,46.,29.)+float3(.19,.146,-.163)*Sec);
+    at+=float3(curl*.009,.003*cos(at.x*86.+Sec*.343))+.003*wave;
+    float k=clamp(at.z*128.-.5,0.,126.999);
+    float2 slice=floor(k)+float2(0.,1.);
+    float2 row=floor(slice*.125);
+    float2 col=slice-row*8.;
+    float2 texel=anchor+clamp(at.xy*float2(256.,128.),.51,float2(255.49,127.49))/float2(8192.,4096.);
+    float2 a=texel+float2(col.x,row.x)*.03125;
+    float2 b=texel+float2(col.y,row.y)*.03125;
+    float4 sampleA=Texture2DSampleLevel(Volumes,VolumesSampler,a,0);
+    float4 sampleB=Texture2DSampleLevel(Volumes,VolumesSampler,b,0);
+    float4 data=lerp(sampleA,sampleB,frac(k));
+    [branch] if(data.a>.0018)
+    {
+        float density=data.a*rsqrt(max(.346,Flex));
+        float glow=1.;
+        [branch] if(t<669.)
+        {
+            float3 here=Eye*.01+direction*t;
+            // Small-scale billows advect across the prelit field. Sample
+            // the two adjacent slices of a periodic turbulence volume.
+            float3 p=frac((here+airshift)*.00637);
+            float2 cell=floor(p.z*128.)+float2(0.,1.);
+            float2 sy=floor(cell/16.);
+            float2 sx=cell-sy*16.;
+            sy=fmod(sy,8.);
+            float2 n=(.54+p.xy*126.92)/float2(2048.,1024.);
+            float2 f=n+float2(sx.x*.0625,sy.x*.125);
+            float2 g=n+float2(sx.y*.0625,sy.y*.125);
+            float4 e0=Texture2DSampleLevel(Turbulence,TurbulenceSampler,f,0.);
+            float4 e1=Texture2DSampleLevel(Turbulence,TurbulenceSampler,g,0.);
+            float4 eddy=lerp(e0,e1,frac(p.z*128.))-.5;
+            float nearField=1.-smoothstep(232.,669.,t);
+            float boil=dot(eddy,float4(.281,.183,.034,.85))*nearField;
+            float hull=saturate(4.*density)*(1.-.61*density);
+            density=saturate(density+hull*boil*.93);
+            glow=1.-.367*boil;
+            [branch] if(t<39.)
+            {
+                // The bow opens a narrow channel and rolls the displaced
+                // air up on either side. Keep its centre tied to the broom.
+                float3 delta=here-Passing;
+                float h=clamp(dot(delta,wakeAxis)*wakeLength,-.295,1.);
+                float r=length(delta-wakeAxis*h+eddy.rgb*.39)/max(.64,1.57+1.2*h);
+                float core=1.-smoothstep(.27,1.31,r);
+                float roll=1.-smoothstep(.0,.496,abs(r-1.244));
+                density*=1.+pressure*(.283*roll-.897*core);
+                glow+=.145*roll*pressure;
+            }
+        }
+        density*=C.b*smoothstep(3.45,18.7,t);
+        float alpha=1.-exp(-density*stepSize*31.76/breadth);
+        float3 shade=lerp(floorLight,upperLight,sqrt(data.g)*(.524+.476*data.g));
+        float3 cloud=(shade+data.r*sunbeam+data.b*rim)*glow;
+        direct+=trans*alpha*data.r;
+        closeCloud+=trans*alpha*(1.-smoothstep(31.,171.,t));
+        lit+=trans*alpha*cloud;
+        trans*=1.-alpha;
+    }
+    t+=stepSize;
+}
+Thickness=saturate(1.-trans);
+float3 sky=lit/max(.003,Thickness);
+// A glory forms around the anti-solar point when the viewer is
+// above sunlit droplets. Red is the outermost of the three rings.
+float backlight=dot(direction,-sun);
+[branch] if(backlight>.961 && Thickness>.002)
+{
+    float radius=sqrt(max(0.,2.-2.*backlight));
+    float3 r=radius/float3(.111,.093,.076);
+    float3 first=r-1.,second=r-1.72;
+    float3 ring=exp2(-first*first*24.)+.342*exp2(-second*second*27.);
+    float illuminated=saturate(1.63*direct/max(.013,Thickness));
+    float focus=illuminated*(1.-smoothstep(429.,1174.,entry));
+    sky+=focus*(.33*exp(-r*r*6.8)+ring*float3(.626,.503,.663));
+}
+Thickness*=1.-.287*smoothstep(.16,.84,closeCloud);
+float3 haze=lerp(float3(.512,.659,.869),float3(.319,.467,.841),saturate(Eye.z*.000007));
+return lerp(haze,sky,exp(-entry*.000263));

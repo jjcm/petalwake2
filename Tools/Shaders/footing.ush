@@ -1,0 +1,17 @@
+// The settlements and the balcony workshop share one small occlusion map.
+// Mask coordinates before the lookup so no neighbouring tile ever bleeds in.
+float3 atlasWorld=Pos*.01;
+float3 addresses[7]={Home0,Home1,Home2,Home3,Home4,Home5,Balcony-float3(0.,0.,3.35)};
+float2 atlasUV=float2(.0003,.0006);
+float above=0.;
+[unroll] for(int tile=0;tile<7;tile++)
+{
+    float3 q=atlasWorld-addresses[tile];
+    if(max(abs(q.x),abs(q.y))<31.6)
+    {
+        atlasUV=(float2(tile%4,tile/4)+.5+q.xy/64.)*float2(.25,.5);
+        above=q.z;
+    }
+}
+float imprint=Texture2DSampleLevel(Footing,FootingSampler,atlasUV,0).r;
+float shadowFoot=daylight*(1.-.792*imprint*(1.-smoothstep(2.3,5.42,above)));

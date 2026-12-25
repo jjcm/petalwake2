@@ -1,0 +1,34 @@
+{
+  "seed": 99737,
+  "source_faces": 3917002,
+  "triangles": 75382,
+  "extents": [
+    0.9991232752799988,
+    0.2017923817038536,
+    0.20197421312332153
+  ],
+  "seconds": 41.3,
+  "peak_gib": 3.24,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Sawcut",
+      "Spire",
+      "Snag",
+      "Birch",
+      "Driftwood",
+      "Riven",
+      "Strata",
+      "Bonnets"
+    ],
+    "mode": "1536_cascade",
+    "seed": 99737,
+    "tokens": 104000,
+    "triangles": 75500,
+    "size": 4096,
+    "remesh": false,
+    "master": "Relief4",
+    "facade": 0,
+    "out": "Stone4"
+  }
+}

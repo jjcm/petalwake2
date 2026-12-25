@@ -1,0 +1,33 @@
+// The four sides of one reconstructed cask share a single 4k image.
+// Angular blending excludes the outside 15% of each view, where a
+// projection would stretch over the far silhouette of a stave.
+float sx=localMark.x, sy=Ambient.y*2.-1., h=localMark.y;
+float2 extent=float2(sx,sy);
+float r=length(extent);
+float4 weights=saturate(float4(-sy,sx,sy,-sx)/max(r,.018));
+weights=weights*weights*weights;
+weights=weights*weights;
+weights/=max(.0001,dot(weights,float4(1.,1.,1.,1.)));
+float4 offsets=float4(sx,sy,-sx,-sy)/1.92;
+float2 centre[4]={float2(.25,.25),float2(.75,.25),float2(.25,.75),float2(.75,.75)};
+float3 ratio=0.;
+float dl=0.;
+[unroll] for(int side=0;side<4;side++)
+{
+    float2 address=centre[side]+float2(offsets[side],(.4105-h)/1.92);
+    float2 gx=ddx(address),gy=ddy(address);
+    dl+=weights[side]*max(length(gx),length(gy));
+    float3 crisp=Texture2DSampleGrad(Grain,GrainSampler,address,gx,gy).rgb;
+    float3 soft=Texture2DSampleLevel(Grain,GrainSampler,address,4.3).rgb;
+    ratio+=weights[side]*clamp((crisp+.018)/(soft+.018),.51,1.677);
+}
+float blendGrain=smoothstep(.224,.323,r)*smoothstep(.011,.055,h)*(1.-smoothstep(.77,.802,h));
+blendGrain*=1.-smoothstep(.0021,.0064,dl);
+float3 extra=lerp(1.,ratio,blendGrain*GrainStrength.r);
+float brass=smoothstep(.381,.779,pigment.g/(.019+pigment.r));
+float hoop=saturate(max(Glint,brass*smoothstep(.036,.125,pigment.r)));
+float dry=smoothstep(.011,.196,h);
+Polish=lerp(.68,.482,hoop)-.056*(1.-dry);
+Glint=max(Glint,.594*hoop);
+float3 aging=lerp(float3(.444,.471,.544),float3(.698,.721,.781),dry);
+float3 substrate=pigment*aging*exposure;

@@ -1,0 +1,33 @@
+// The fractured faces and gravel have independent scale and strike. A
+// darker low edge grades into moss mottling above the high-water mark.
+float3 p=Pos*.01;
+float2 s=float2(p.x-.312*p.y-.26*p.z,p.y+p.z*.679);
+float3 fissure=Texture2DSample(Cast,CastSampler,s*.326).rgb;
+float3 chip=Texture2DSample(Spall,SpallSampler,s*.843).rgb;
+float3 rough=Texture2DSample(Ledge,LedgeSampler,(s.yx+.74*UV)*.44).rgb;
+float facet=.183+.631*fissure.g+2.07*rough.r+.97*chip.g;
+float seam=1.-smoothstep(.006,.037,abs(frac(p.z*4.+p.y*.48-.327*p.x+.41*fissure.r)-.5));
+float3 stone=C*clamp(facet,.369,1.74)*lerp(float3(.927,1.,1.094),float3(1.36,1.073,.934),Variant);
+stone=stone*(.796+.38*Variant)+float3(.113,.103,.098)*seam*(.19+.81*Variant);
+float shade=Flex+.39*(chip.g-.23)+.183*(fissure.g-.35);
+float moss=smoothstep(.73,1.08,shade)*smoothstep(.221,.704,Variant);
+stone=lerp(stone,float3(.116,.148,.02)*(.63+.73*chip.g+.59*rough.r),moss);
+// The fractured talus above the tree line has a lighter silica vein
+// and a darker broken face. The wet fringe along the coast and in the
+// river uses the same shader but has a smoother, more rounded outline.
+float alpine=step(2.,UV.x);
+float fleck=smoothstep(.234,.488,chip.g+.24*fissure.b+.19*rough.g);
+float divide=abs(frac(p.z*2.41+.37*p.y-.33*p.x+.237*fissure.r)-.5);
+float seamLine=1.-smoothstep(.009,.049,divide);
+float3 fresh=stone*lerp(float3(.706,.709,.691),float3(1.019,.956,.811),fleck);
+fresh+=float3(.094,.107,.128)*seamLine*fleck;
+fresh=lerp(fresh,float3(.136,.152,.071),moss*fleck*.417);
+stone=lerp(stone,fresh,alpine);
+float beach=smoothstep(641.,718.,p.x)*(1.-alpine*smoothstep(16.,24.,p.z));
+float intertidal=beach*(1.-smoothstep(.21,1.17,p.z-.378*chip.g));
+float ash=dot(stone,float3(.24,.57,.19));
+float3 grey=ash*lerp(float3(.36,.386,.437),float3(.419,.393,.352),Variant);
+stone=lerp(stone,grey,beach*.93);
+stone=lerp(stone,float3(.016,.029,.009)*(.896+1.726*rough.g),intertidal*moss*.64);
+stone*=1.-intertidal*.317;
+return stone*lerp(float3(.31,.409,.513),float3(1.,1.,1.),smoothstep(.221,.776,shade));

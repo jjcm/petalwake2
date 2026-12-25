@@ -1,0 +1,32 @@
+{
+  "seed": 513542,
+  "source_faces": 16978844,
+  "triangles": 69593,
+  "extents": [
+    0.9785490334033966,
+    0.4970603585243225,
+    0.9939407706260681
+  ],
+  "seconds": 111.57,
+  "peak_gib": 9.39,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Wash",
+      "Stacked",
+      "Cyclamen",
+      "Gneiss",
+      "Schist",
+      "BrookBed"
+    ],
+    "mode": "1536_cascade",
+    "seed": 513542,
+    "tokens": 104000,
+    "triangles": 73100,
+    "size": 4096,
+    "remesh": false,
+    "master": "Relief6",
+    "facade": 0,
+    "out": "Stone6"
+  }
+}

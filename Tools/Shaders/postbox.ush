@@ -1,0 +1,7 @@
+// Worn vermilion enamel with brass edges, scuffed where parcels enter.
+float brass=smoothstep(.19,.47,pigment.g/(.005+pigment.r))*smoothstep(.096,.316,pigment.r);
+float3 lacquer=pigment*float3(.848,.654,.678);
+float3 raised=pigment*float3(1.106,1.,.864);
+Glint=max(.782*brass,Glint*.904);
+Polish=clamp(.29+.183*fittings.g+.073*(1.-grainAO)-.06*brass,.24,.57);
+return lerp(lacquer,raised,brass)*exposure;

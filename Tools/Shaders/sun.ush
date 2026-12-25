@@ -1,0 +1,13 @@
+// Narrow sun core and short diffraction spikes on the unobstructed
+// disc. The cloud alpha from both banks also attenuates the spikes.
+float sun=dot(sunDir,dir);
+float angle2=max(0.,2.-2.*sun);
+float2 foot=float2(dot(dir,float3(.802817,.596225,0)),dot(dir,float3(-.242507,.326535,.913545)));
+float2 blade=abs(mul(float2x2(.982,-.189,.189,.982),foot));
+float spread=min(min(blade.x,blade.y),.707107*abs(blade.x-blade.y));
+float star=exp2(-spread*361.-angle2*201.)*3.49;
+float disk=52.*(1.-smoothstep(.000043,.000107,angle2));
+float core=2.43*pow(halo,372.)+7.1*pow(halo,4890.)+disk;
+float3 gold=lerp(float3(1.,.743,.453),float3(1.,.582,.308),high);
+dome+=gold*clearSun*(core+star*clearSun);
+return lerp(haze,dome,smoothstep(-.021,.096,dir.z+.000022*altitude));

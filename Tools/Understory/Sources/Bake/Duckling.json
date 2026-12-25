@@ -1,0 +1,27 @@
+{
+  "seed": 871,
+  "source_faces": 11263044,
+  "triangles": 43573,
+  "extents": [
+    0.5787699222564697,
+    0.7276227176189423,
+    0.9972190260887146
+  ],
+  "seconds": 80.3,
+  "peak_gib": 6.65,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Peep"
+    ],
+    "mode": "1536_cascade",
+    "seed": 871,
+    "tokens": 78300,
+    "triangles": 43700,
+    "size": 4096,
+    "remesh": false,
+    "master": "Relief19",
+    "facade": 0,
+    "out": "Stone19"
+  }
+}

@@ -1,0 +1,19 @@
+// World-space half-metre cells. A stamp stores two halves of a clock,
+// height of passage and a zone tag. A trail below the arch cannot
+// remove flowers on top, or mark a hillside a kilometre away.
+float flowering=1.;
+[branch] if(Regrowth.z>.5)
+{
+    float2 address=floor(stalk.xy*2.);
+    float2 district=floor(address/2048.);
+    float zone=1.+(8.+district.x)+32.*(8.+district.y);
+    float2 cellUV=(address-2048.*district+.5)/2048.;
+    float4 passage=Texture2DSampleLevel(Harvest,HarvestSampler,cellUV,0.);
+    float hit=passage.r*16.+passage.g;
+    float age=Regrowth.x-hit;
+    float hasPassed=step(abs(zone-passage.a),.125)*step(abs(passage.b-stalk.z),4.69)*step(Regrowth.y,hit);
+    float stagger=frac(dot(address,float2(.294517,.718453)));
+    float returnAt=10.64+stagger*3.39;
+    float stripped=smoothstep(-.004,.087,age)*(1.-smoothstep(returnAt,returnAt+3.19,age));
+    flowering=1.-hasPassed*stripped;
+}

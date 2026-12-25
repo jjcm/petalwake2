@@ -1,0 +1,68 @@
+// Coordinates in metres. Triplanar projections share the same warped geological
+// axes, with a less distorted fine detail layer for up-close low passes.
+float3 p=Pos*.01;
+float2 uv=.5+p.xy/5122.;
+float4 survey=Texture2DSample(Survey,SurveySampler,uv);
+float4 ch=Texture2DSample(Channel,ChannelSampler,uv);
+float3 faceN=normalize(cross(ddy(p),ddx(p)));
+faceN *= dot(faceN,V)<0 ? -1. : 1.;
+// Shore blocks carry the area-weighted fractured normal in vertex colour,
+// with their pigment and fracture depth in the second and first UV axes.
+float castBlock=1.-step(-1.,UV.y);
+float3 surfaceN=normalize(lerp(C*2.-1.,faceN,Flex*(1.-castBlock)));
+surfaceN*=dot(surfaceN,faceN)<0.?-1.:1.;
+// Preserve the planes newly exposed on the high walls. Let grazed slopes
+// keep their smooth vertex lighting between samples.
+float cliffFace=1.-smoothstep(.37,.894,abs(surfaceN.z));
+float3 norm=normalize(lerp(surfaceN,faceN,max(Flex*(1.-.69*castBlock),survey.a*(.134+.096*cliffFace))));
+float3 w=pow(abs(norm),5.);
+w/=max(.0001,w.x+w.y+w.z);
+float rocky=max(Flex,saturate(survey.a+(.77-abs(norm.z))*.52));
+float3 strata=p+3.8*sin(p.yzx*.062+sin(p.zxy*.088))+1.52*sin(p.zxy*.066+p*.035)+.23*sin(p*.39+p.yzx*.19);
+float2 u=float2(strata.y*.051,strata.z*.114+strata.y*.008);
+float2 v=float2(strata.x*.051,strata.z*.114+strata.x*.009);
+float2 b=strata.xy*.082;
+float2 grass=p.xy*.214+.035*sin(p.yx*.67);
+float2 twist=mul(float2x2(.64,.768,-.768,.64),grass)*.361;
+float2 ang=float2(strata.y+.52*strata.x, strata.z-.32*strata.x+.17*strata.y)*.034;
+float2 closeUV=float2(p.x-.4*p.y,p.z+.6*p.y)*.21;
+// Two measured casts cut across the warped bedding at opposing angles.
+// Match the larger field displaced into the wall in RockSections.
+float drop=p.z+.087*p.y-.056*p.x+.77*sin(.064*p.y)+1.9*sin(.024*p.x+.021*p.y);
+float curl=.059*sin(p.z*.379+p.y*.113)+.106*cos(.108*p.x+.047*p.y);
+float2 mould=float2((.786*p.x+.73*p.y-.196*p.z)*.023+curl*.376,-drop*.029+.002*p.x);
+float2 narrow=float2((.724*p.y-.689*p.x+.034*p.z)*.109+.142*curl,-drop*.116+curl*.214);
+float stony=saturate(ch.b+ch.a)*(1.-Flex)*(1.-.944*cliffFace);
+// Snow survives on shaded ledges and collects at the base of gullies.
+// The shelter behind the pass keeps a deeper tongue well into spring.
+float2 pass=(p.xy-float2(-684.,-876.))*float2(.0121,.0071);
+float basin=1.-smoothstep(.24,1.23,length(pass));
+float3 slopeN=normalize(lerp(surfaceN,faceN,Flex));
+float north=saturate(-.547*slopeN.x+.733*slopeN.y);
+float isotherm=p.z+basin*115.+north*53.-712.;
+float chill=smoothstep(-96.,43.,isotherm);
+// An inset face may be almost horizontal even on the side of a cliff.
+// The uncut normal controls how much snow the surrounding ridge can hold.
+float shelfPitch=lerp(saturate(UV.y),abs(slopeN.z),Flex);
+float slab=smoothstep(.282,.942,shelfPitch+.056*basin);
+float glaze=chill*slab;
+// Snow grains stretch slightly down the prevailing fall line. Keep
+// their density independent of the thickness of the rock strata.
+float2 iceUV=float2(p.x-.624*p.y-.214*p.z,p.y+.518*p.x+.496*p.z)*.196;
+float2 crustUV=float2(.713*p.x+.824*p.y,-.26*p.x+.192*p.y+.68*p.z)*.047;
+norm=normalize(lerp(norm,slopeN,.978*chill));
+
+// The drift atlas shares Crust's ground registration. Furrows follow
+// local melt paths. Smaller wind lips cross them from the southwest.
+float4 firn=Texture2DSample(Drift,SurveySampler,uv);
+float indent=smoothstep(.518,.978,firn.b+.124*firn.a);
+float exposureBand=smoothstep(.142,.836,firn.b+.172*firn.a);
+float erosionDepth=.427*indent+.159*exposureBand+.173*firn.a;
+float3 aeolian=float3(-.556,.831,.129);
+float3 acrossWind=float3(.831,.556,-.228);
+float2 flakePos=float2(dot(p,aeolian),dot(p,acrossWind));
+float tongue=flakePos.x*.946+.31*sin(flakePos.y*.68+.53*sin(.35*flakePos.x));
+float wisps=sin(tongue*.434+sin(.165*flakePos.y)*.781);
+float lip=tongue*3.25+2.16*wisps+.327*sin(.31*flakePos.y+1.48*tongue);
+float cornis=(1.-smoothstep(.46,2.9,length(fwidth(flakePos))))*(.61+.38*wisps);
+float veins=(sin(lip)+.34*sin(2.*lip+.713))*cornis;

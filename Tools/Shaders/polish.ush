@@ -1,0 +1,16 @@
+// Frequency separation in the calibrated front view of the oak. Retain
+// the original colour and all the hardware, glass and silhouette edges.
+// Angle confidence and mip levels prevent streaks on the sides.
+float2 d0=ddx(Elevation),d1=ddy(Elevation);
+float3 tex=Texture2DSampleGrad(Grain,GrainSampler,Elevation,d0,d1).rgb;
+float3 low=Texture2DSampleLevel(Grain,GrainSampler,Elevation,3.6).rgb;
+float3 detail=clamp((tex+.016)/(low+.016),.5,1.73);
+float projection=abs(d0.x*d1.y-d0.y*d1.x)*6.2208;
+float3 p=Pos*.01;
+float area=max(1.e-11,length(cross(ddx(p),ddy(p))));
+float face=smoothstep(.57,.936,projection/area);
+float arch=smoothstep(2.23,2.39,localMark.y);
+float beam=smoothstep(.499,.573,abs(localMark.x))*smoothstep(.197,.259,localMark.y);
+float mask=max(arch,beam)*face*(1.-smoothstep(.467,.50,Ambient.y));
+mask*=1.-smoothstep(.0016,.007,max(length(d0),length(d1)));
+float3 extra=lerp(1.,detail,mask*.925*GrainStrength.r);

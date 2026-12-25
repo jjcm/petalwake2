@@ -1,0 +1,20 @@
+// Glass follows the arch. The warmed image is still the original
+// reconstructed bakery interior, with a view-dependent sky glint.
+float q=abs(localMark.x), h=localMark.y;
+float eq=length(float2(q/.336,max(0.,h-1.984)/.226));
+float pane=(1.-smoothstep(.95,1.04,eq))*smoothstep(1.414,1.475,h);
+float lattice=smoothstep(.012,.025,abs(q-.109))*smoothstep(.012,.026,abs(h-1.797));
+pane*=lattice*(1.-smoothstep(.514,.546,Ambient.y));
+float red=smoothstep(2.62,4.79,pigment.r/(.008+pigment.g))*(1.-pane);
+float3 stained=HousePaint*dot(pigment,float3(.821,.53,.18));
+float3 wood=lerp(pigment,stained,red*.894);
+float lintel=saturate(max(smoothstep(.445,.472,q),smoothstep(2.28,2.354,h)));
+float foot=1.-smoothstep(.208,.399,h);
+wood*=lerp(float3(.846,.823,.868),float3(.571,.618,.672),lintel*(1.-foot));
+wood*=extra*(1.-.282*foot);
+float3 warm=hasBump?pigment*float3(1.32,1.24,1.05)+float3(.07,.027,.006):float3(.627,.293,.086)*(.352+pigment.g);
+float fres=pow(1.-abs(dot(V,normalize(Parameters.TangentToWorld[2]))),3.);
+Glow=pane*(warm*1.26+float3(.117,.174,.234)*fres);
+Glint=Glint*(1.-pane)*.83;
+Polish=lerp(.66*Polish+.222,.147,pane);
+return lerp(wood,pigment*.284,pane)*exposure;

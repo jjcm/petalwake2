@@ -1,0 +1,58 @@
+// Integrate direct sun over the visible portion of the view ray.
+// Far blue haze comes from the height fog. This pass only accounts
+// for light transmitted between the mountains and the camera.
+Thickness=0.;
+float3 origin=Eye*.01;
+float3 ray=normalize(-V);
+float3 sunDir=float3(.5446785263,-.7334102578,.4067366431);
+float mu=dot(ray,sunDir);
+float phase=smoothstep(-.23,.87,mu);
+float clipDist=OpaqueDepth*length(Pos-Eye)/max(1.,ExitDepth)*.01;
+float total=min(2280.,clipDist);
+[branch] if(total<17. || phase<.013 || (ray.z>.0 && origin.z>1542.))return float3(0.,0.,0.);
+float3 side=float3(.8028174752,.5962248750,0.);
+float3 elevation=float3(-.2425065042,.3265352849,.9135454576);
+float2 offset=float2(dot(origin,side),dot(origin,elevation));
+float2 slope=float2(dot(ray,side),dot(ray,elevation));
+float2 scale=1./float2(7424.,3712.);
+float2 projected=(offset+float2(3712.,1536.))*scale;
+float2 travel=slope*scale;
+float first=dot(origin,sunDir)+4096.;
+float2 cloudFoot=(origin.xy-AirShift.xy-float2(1.339143,-1.803158)*origin.z+float2(5900.,4100.))/10240.;
+float2 highFoot=cloudFoot+(AirShift.xy-Cirrus.xy)/10240.;
+float2 along=(ray.xy-float2(1.339143,-1.803158)*ray.z)/10240.;
+// Interleaved samples soften a transition at a fin of rock. Keep the
+// middle of the ray stable through rapid head motion.
+float seed=frac(52.982*frac(dot(Parameters.SvPosition.xy,float2(.06711,.005837))));
+float path=0.,lit=0.;
+int steps=mu>.771?19:11;
+float pitch=(total-13.)/steps;
+float start=13.+pitch*(.19+.62*seed);
+[loop] for(int i=0;i<steps;i++)
+{
+    float s=start+pitch*i;
+    float z=origin.z+ray.z*s;
+    float2 uv=projected+travel*s;
+    float horizon=Texture2DSampleLevel(RidgeDepth,RidgeDepthSampler,saturate(uv),0.).r*8191.875;
+    float shadow=smoothstep(-2.,26.+.038*s,horizon-(first+mu*s));
+    if(any(abs(uv-.5)>.499))shadow=0.;
+    float4 cover=Texture2DSampleLevel(CloudCover,CloudCoverSampler,saturate(cloudFoot+s*along),0.);
+    float blocked=lerp(cover.r,cover.g,smoothstep(438.,792.,z));
+    blocked=lerp(blocked,cover.b,smoothstep(792.,1032.,z));
+    blocked=lerp(blocked,cover.a,smoothstep(1032.,1281.,z));
+    blocked*=AirShift.z*(1.-smoothstep(1281.,1542.,z));
+    float2 highUv=highFoot+s*along;
+    float2 bank=Texture2DSampleLevel(Penumbra,CloudCoverSampler,saturate(highUv),0.).rg;
+    float shadowHigh=lerp(bank.x,bank.y,smoothstep(38.,121.,pitch));
+    shadowHigh*=1.-smoothstep(.442,.498,max(abs(highUv.x-.5),abs(highUv.y-.5)));
+    float mist=(1.-smoothstep(423.,1473.,z))*exp2(-.000416*s);
+    path+=mist;
+    lit+=mist*(1.-.995*shadow)*(1.-.937*blocked)*(1.-.87*shadowHigh);
+}
+float direct=lit/max(.002,path);
+// Henyey-Greenstein forward lobe and a warm, broader aureole.
+float forward=rsqrt(max(.014,1.640-1.600*mu));
+float light=.116*forward*forward*forward+.274*phase;
+float haze=saturate(path*pitch*.000063)*phase;
+Thickness=haze;
+return float3(.062,.103,.177)+direct*(float3(.26,.323,.417)+light*float3(1.087,.834,.482));

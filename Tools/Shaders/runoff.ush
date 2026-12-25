@@ -1,0 +1,71 @@
+// v runs in flight time. A droplet at constant v-speed accelerates as
+// the surface bends away from a ledge. Use different exit velocities in
+// adjacent courses and let sections of clear water show between them.
+// Close to a plunge, several overlapping ribbons can hide the rider
+// entirely. Thin only the intervening spray in a soft, frayed column.
+// Keep the water on the far side and the broad silhouette at distance.
+float3 toPilot=Courier-Eye*.01;
+float3 delta=(Pos-Eye)*.01;
+float reach2=dot(toPilot,toPilot);
+float along=saturate(dot(delta,toPilot)/max(.0001,reach2));
+float radial=length(delta-toPilot*along);
+float parallax=(1.-smoothstep(144.,361.,reach2))*(1.-smoothstep(.0,1.22,dot(delta-toPilot,toPilot)*rsqrt(max(.01,reach2))));
+float lane=round(C.r*255.);
+float u=saturate(UV.x);
+float v=saturate(UV.y);
+float core=step(93.5,lane);
+float ledge=step(94.5,lane);
+float low=step(63.5,lane)-core+ledge;
+float phase=frac(lane*.61803399);
+float speed=lerp(.261,lerp(.635,.938,frac(lane*.08481)),low)*(.911+.183*phase);
+float iv=UV.y-speed*Sec;
+float span=lerp(.169,1.226,core)-ledge*.388;
+float2 sheetCoord=float2(u*span+lane*.221,iv*lerp(2.16,.971,low)+phase);
+float4 skein=Texture2DSample(Airy,AirySampler,sheetCoord*float2(.653,.773));
+float4 jet=Texture2DSample(Airy,AirySampler,sheetCoord+float2(.031*(skein.b-.5),.07*(skein.g-.5)));
+float2 turn=float2(.093*(jet.b-.5),.105*(skein.r-.5));
+float2 roll=sheetCoord*float2(2.19,1.337)+turn-float2(.019,.089)*Sec;
+float4 spume=Texture2DSample(Airy,AirySampler,roll);
+float4 spray=Texture2DSample(Airy,AirySampler,roll*float2(1.94,2.142)+.11*spume.br);
+float flecks=saturate(.39*jet.r+.372*jet.a+.28*spray.a+.38*spume.r+.23*spume.a);
+float2 wind=Texture2DSample(Waves,WavesSampler,sheetCoord*.48+turn*.59).rg-.5;
+float shred=smoothstep(.162,.831,v+wind.x*.172);
+float ribs=.262*skein.r+.374*jet.g+.238*spume.g+.162*spray.g;
+float boil=smoothstep(.364,.789,.61*ribs+.39*flecks+.11*wind.y);
+float shoal=smoothstep(-.183,.01,UV.y+.136*(skein.b-.52)+.082*(jet.g-.55));
+float pool=smoothstep(.746,1.,v);
+float entrain=.037+.963*smoothstep(.041,.831,v);
+float fringeNoise=.712*(ribs-.5)+.528*(flecks-.5)+.32*wind.y;
+float thin=1.-smoothstep(.42,2.94,radial+fringeNoise);
+float opacity=Flex*(1.-.855*parallax*thin);
+float3 clear=lerp(float3(.064,.398,.353),float3(.007,.187,.219),core);
+float3 milky=lerp(float3(.716,.862,.913),float3(.516,.768,.739),core);
+float3 water=lerp(clear,milky,C.g)*C.b*1.443*(.431+.627*ribs+.147*jet.r);
+float3 airy=float3(.713,.945,1.053)*(.653+.428*flecks+.15*ribs);
+if(core>.5)
+{
+    // Central sheet starts under the river. The spreading plume splits
+    // into plaits with dark, partly transparent gutters down in the gorge.
+    float waviness=lerp(.083,.233,shred);
+    float spread=.917-.248*smoothstep(.0,.314,v)+.076*pool;
+    float fringe=abs(u*2.-1.)+waviness*(skein.b-.47)+.083*(jet.g-.5);
+    float envelope=1.-smoothstep(spread,1.023,fringe);
+    float x=u+v*(.021*(skein.b-.5)+.012*(jet.b-.5));
+    float tear=(1.-smoothstep(.016,.103,abs(x-.298-.039*sin(v*4.57))))+
+                .83*(1.-smoothstep(.012,.073,abs(x-.687-.048*v)));
+    tear*=1.-.813*ledge;
+    tear*=smoothstep(.036,.622,v);
+    float ragged=smoothstep(.141,.803,.47*ribs+.49*flecks+.14*spray.a-.283*tear);
+    float body=lerp(.967,.242+.721*ragged,shred);
+    Thickness=opacity*envelope*lerp(.058,1.,shoal)*body*(1.-.617*tear);
+    float froth=saturate(.079+.453*boil+.288*entrain+.174*flecks-.083*ledge);
+    return lerp(water,airy,froth*shoal);
+}
+float edge=abs(u*2.-1.)+.49*(jet.b-.5)+.24*(skein.r-.5)+.226*wind.x;
+float rim=1.-smoothstep(.173,.964,edge);
+float tail=1.-smoothstep(.894,1.042,v+.143*(jet.b-.5));
+float foam=smoothstep(.052,.823,.591*flecks+.436*ribs-.128*pool);
+float spiral=.333+.65*foam-.227*shred+.376*shred*spray.a;
+Thickness=opacity*rim*tail*saturate(spiral)*(.92+.149*jet.g);
+float3 stream=lerp(water,airy,saturate(.147+.472*entrain+.291*boil+.143*spume.a));
+return stream*(.79+.21*skein.r+.196*jet.g+.212*spray.a);

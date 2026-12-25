@@ -1,0 +1,150 @@
+// The first 256 rows are a table of four-metre squares. A lookup at
+// its exact texel centre locates the measured river section, including
+// a one-pixel gutter. The rest of the atlas can then filter normally.
+struct WaterSections
+{
+    float4 sampleBank(Texture2D atlas, SamplerState state, float3 packing, float2 xy)
+    {
+        float2 page = xy * .25 + 512.;
+        float2 key = floor(page);
+        if (any(key < .0) || any(key >= 1024.)) return 0.;
+        float2 row = float2(key.x + fmod(key.y,4.)*1024., floor(key.y*.25));
+        float3 bank = Texture2DSampleLevel(atlas,state,(row+.5)*packing.xy,0.).rgb;
+        if (bank.b < .5) return 0.;
+        float2 start = floor(bank.rg*255.+.5)*(packing.z+2.)+float2(0.,256.);
+        return Texture2DSampleLevel(atlas,state,(start+1.+frac(page)*packing.z)*packing.xy,0.);
+    }
+};
+WaterSections readBank;
+// Only sample the detailed edge on approach. The coarse river mask and
+// the offshore wave solution take over in the distance.
+float shoreDetail = 1.-smoothstep(31.,88.,rangeToEye);
+[branch] if (Sections.z > .5 && shoreDetail > .0)
+{
+    // Follow the same downstream axes as the fast and slow water UVs.
+    float2 way = normalize(lerp(float2(1.,0.),float2(0.,-1.),Flex));
+    way = lerp(way,float2(-.799,.6),sea);
+    float2 against = float2(way.y,-way.x);
+    float runSpeed = lerp(1.-still*.848,.72,sea);
+    float2 tread = p.xy + .057*(c.rg-.5) + .031*(flume.ga-.5);
+    float4 seam = readBank.sampleBank(Waterline,WavesSampler,Sections,tread);
+    float4 breast = readBank.sampleBank(Waterline,WavesSampler,Sections,
+        tread - way*(.33 + .263*flume.a) + against*((b.r-.5)*.214));
+    float4 lee = readBank.sampleBank(Waterline,WavesSampler,Sections,
+        tread - way*(.77 + .468*flume.r) + against*((c.g-.5)*.476));
+    float rim = seam.r * seam.a;
+    float upwash = saturate(.42 - dot(way,seam.gb*2.-1.)*.672);
+    float runout = saturate(dot(way,breast.gb*2.-1.)+.27)*breast.a*breast.r;
+    runout += .47*saturate(dot(way,lee.gb*2.-1.)+.17)*lee.a*lee.r;
+    // A thin broken line at the meniscus. Wavelets tighten on the
+    // upstream face. Their crests separate into bubbles in the eddy.
+    float moving = .44*flume.b + .33*c.a + .23*b.b;
+    float riseLine = smoothstep(.533,.894,seam.r+.191*(moving-.5));
+    float fringeLine = smoothstep(.386,.949,seam.r)*smoothstep(.342,.712,moving);
+    float pulse = sin((1.-seam.r)*17.87 + Sec*(5.106*runSpeed) + 3.8*flume.r);
+    float bow = (.087+.163*upwash)*smoothstep(.14,.83,pulse)*rim*(.28+.72*net);
+    float thick = .62*riseLine + .456*fringeLine;
+    float edgeFoam = thick * (.284+.72*upwash) * (.68+.58*net) * seam.a;
+    float braid = smoothstep(.21,.75,streaks+.24*(current.a-.5));
+    edgeFoam += bow + runout * (.036+.542*braid)*(.32+.77*net);
+    // Split the pillow of foam into a contact line, a dark trough
+    // and advected specks. The animation runs in stream coordinates
+    // so that individual bubbles peel away from the solid even if
+    // the camera is stationary. Fade out the high frequencies first.
+    float closeBand = 1.-smoothstep(9.,32.,rangeToEye);
+    float ink = (.38+.21*(1.-upwash)) * rim;
+    float white = 0.;
+    [branch] if (closeBand>0. && rim+runout>.003)
+    {
+        float2 site = p.xy - (1.58+1.4*Flex)*Sec*way*runSpeed;
+        float level = max(0.,log2(.318*rangeToEye+.56));
+        float4 speck = Texture2DSampleLevel(Waves,WavesSampler,
+                .83*site+.128*flume.rg+.044*c.ga,level);
+        float lint = smoothstep(.324,.716,dot(speck.abg,float3(.438,.345,.217)));
+        float edge = 1.-seam.r + .077*(lint-.5) + .218*(flume.a-.5);
+        float ridge = 1.-smoothstep(.011,.146,abs(edge-.125));
+        float curl = .216+.064*sin(Sec*4.17*runSpeed+5.7*c.r);
+        float trough = smoothstep(.068,.23,edge)*(1.-smoothstep(.346,.782,edge));
+        float rings = 1.-smoothstep(.0,.099,abs(edge-curl-.173));
+        float scallop = (.36+.75*lint)*seam.a;
+        ink += closeBand * trough * scallop * (.361+.21*(1.-upwash));
+        white = (ridge*(.31+.652*upwash)+rings*(.092+.285*upwash)*braid)*scallop;
+        white += runout*pow(saturate(lint),3.)*(.117+.37*net+.21*braid);
+        edgeFoam *= lerp(1.,.26+.496*lint,closeBand);
+        white *= .408+.241*lint;
+    }
+    col *= 1.-saturate(shoreDetail*ink);
+    col += shoreDetail*(bow + .062*runout*braid)*float3(.148,.506,.486);
+    foam = saturate(foam+(1.-foam)*runSpeed*shoreDetail*(edgeFoam*lerp(.575,.761,closeBand)+white*closeBand));
+}
+
+// The water is unlit. Project the quay, piles and the moving hull onto
+// its surface here so they don't appear suspended over a bright sky.
+// Keel is the live xy centre and heading of the boat in radians.
+float2 jetty = p.xy - float2(138.,206.);
+[branch] if (abs(jetty.x)<11. && abs(jetty.y+10.)<13. && rangeToEye<123.)
+{
+    struct Mooring
+    {
+        // Measured from the waterline of the skiff, in metres. The
+        // bow is pointed, the stern terminates in a square transom.
+        float hull(float2 local)
+        {
+            float x = local.x;
+            float back = saturate(.5*x);
+            float broad = .744 - .123*back - .136*back*back;
+            float width = x < -.94 ? .61+.493*(x+.94) : min(broad,.744-.146*min(x,0.)*min(x,0.));
+            return max(max(abs(local.y)-width,-2.157-x),x-2.326);
+        }
+        float deck(float2 xy)
+        {
+            float walk = max(abs(xy.x)-1.53,abs(xy.y+6.113)-6.11);
+            float head = max(abs(xy.x)-5.094,abs(xy.y+14.2)-2.19);
+            return min(walk,head);
+        }
+    };
+    Mooring skiff;
+    float2 longitudinal = float2(cos(Keel.z),sin(Keel.z));
+    float2 sideward = float2(-longitudinal.y,longitudinal.x);
+    float2x2 axes = float2x2(longitudinal,sideward);
+    float2 offsetXY = p.xy-Keel.xy;
+    float2 localXY = mul(axes,offsetXY);
+    float2 washXY = .042*(b.ga-.5) + .031*(c.rb-.5);
+    float hullRange = skiff.hull(localXY);
+    float wharfRange = skiff.deck(jetty);
+    float postIndex = (-jetty.y-.81)/2.49;
+    float2 postNorm = float2(abs(jetty.x),jetty.y+.81);
+    float pileRange = min(
+        length(postNorm - float2(1.311,-2.49*clamp(round(postIndex),0.,6.))),
+        length(postNorm - float2(4.736,-2.49*clamp(round(postIndex),5.,6.))))-.177;
+    float distanceToWood = min(pileRange,hullRange);
+    float jettyLight = 1.-smoothstep(74.,123.,rangeToEye);
+    float shadeDeck = 1.-smoothstep(-.12,.82,wharfRange);
+    float shadeBoat = 1.-smoothstep(-.062,.541,hullRange);
+    float closeWet = 1.-smoothstep(-.038,.209,distanceToWood);
+    // Break up the reflection of the painted sheer and the oak planks
+    // using the same wave slope that carries the reflected mountains.
+    float2 riseRay = reflection.xy/max(.16,reflection.z);
+    float hullRay = skiff.hull(localXY+mul(axes,.25*riseRay+washXY));
+    float gunwale = skiff.hull(localXY+mul(axes,.411*riseRay+washXY*1.4));
+    float reflectedPlank = skiff.deck(jetty+.483*riseRay+washXY*1.62);
+    float backlit = smoothstep(.015,.211,reflection.z)*jettyLight*(1.-.782*weights);
+    float paint = 1.-smoothstep(-.082,.166,hullRay);
+    float lip = (1.-paint)*(1.-smoothstep(-.08,.186,gunwale));
+    float deckLight = 1.-smoothstep(-.067,.243,reflectedPlank);
+    float haze = .18+.71*c.b+.57*net;
+    col = lerp(col,float3(.059,.047,.035)*haze,.79*backlit*deckLight);
+    col = lerp(col,float3(.214,.056,.023)*haze,.54*backlit*lip);
+    col = lerp(col,float3(.008,.067,.061)*haze,.81*backlit*paint);
+    col *= 1.-jettyLight*saturate(max(.518*shadeDeck,.37*shadeBoat)+.29*closeWet);
+    // Lapping rings at the piles and a separate train of capillary
+    // crests following the boat. Leave much of the line in shadow.
+    float nearHull = min(pileRange,skiff.hull(localXY+washXY));
+    float crest = sin(nearHull*23.8-3.31*Sec+flume.r*4.1+c.b);
+    float spread = (1.-smoothstep(.07,.824,nearHull))*(.36+.644*net);
+    float sheen = smoothstep(.51,.997,crest)*spread;
+    col += float3(.018,.043,.045)*sheen*jettyLight;
+    float lace = .027+(.13+.16*net)*smoothstep(.371,.853,flume.b+.46*(c.a-.5));
+    float bubblesBoat = (1.-smoothstep(.015,.087,nearHull))*lace+.087*sheen;
+    foam = saturate(foam+(1.-foam)*bubblesBoat*jettyLight*(1.-.81*shadeDeck));
+}

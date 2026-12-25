@@ -1,0 +1,18 @@
+// Tip weights are vertex colours. Broad gusts lead short ripples, then a
+// passing broom opens a transient shear in the same field and bends stems away.
+float3 p=Pos*.01;
+float t=Sec;
+float flutter=sin(dot(p.xy,float2(1.163,-.712))-t*5.69+.951*Plant);
+float flick=sin(.715*p.x+1.27*p.y+1.13*p.z-8.33*t+3.73*Plant);
+float2 wind=float2(windX,windY);
+float2 swing=wind*(1.68+.38*pulse+.33*Plant)+float2(-wind.y,wind.x)*(.36*flutter+.21*flick);
+float3 breeze=float3(swing,-.0114*dot(swing,swing)+1.61*flick*squall);
+float3 shaft=Trail-Passing;
+float phase=saturate(dot(p-Passing,shaft)/max(.1,dot(shaft,shaft)));
+float3 delta=p-lerp(Passing,Trail,phase);
+float2 lateral=delta.xy*rsqrt(.49+dot(delta.xy,delta.xy));
+float power=saturate(length(Velocity)*.046)*saturate(1.-phase*.92);
+power*=saturate(1.-dot(delta,delta)*.037);
+float2 slip=Velocity.xy*rsqrt(.25+dot(Velocity.xy,Velocity.xy));
+float3 rush=float3((lateral*1.55+slip*.41)*20.,-21.)*power*power;
+return (breeze+rush)*localScale*Flex;

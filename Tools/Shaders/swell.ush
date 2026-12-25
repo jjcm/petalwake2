@@ -1,0 +1,30 @@
+// Use the same displacement at both sides of the 2 to 8 m mesh joins.
+float2 p=Pos.xy*.01;
+float2 cell=floor(p*.125)*8.;
+float2 f=frac(p*.125);
+float wave=0.;
+[unroll] for(int j=0;j<4;j++)
+{
+    float2 edge=float2(j%2,j/2);
+    float2 x=cell+8.*edge;
+    float2 weight=lerp(1.-f,f,edge);
+    float broad=sin(dot(x,float2(.19,.123))-Sec*1.48)+.42*cos(dot(x,float2(.137,-.261))+Sec*1.93);
+    float ripple=sin(dot(x,float2(.35,.175))-Sec*2.43);
+    wave+=(17.1*broad+4.37*ripple)*weight.x*weight.y;
+}
+float sea=1.-C.g;
+// The half-metre solver is filtered to a one-metre lattice. It fades
+// onto the long offshore waves before the first lower-detail mesh tile.
+float2 span=float2(1024.,2048.);
+float2 coast=p-float2(608.,-1024.);
+float2 edgeWeight=smoothstep(float2(36.,36.),float2(93.,93.),min(coast,span-coast));
+float strength=edgeWeight.x*edgeWeight.y;
+[branch] if(strength>.0001 && sea>.001)
+{
+    float4 q=(Texture2DSampleLevel(Rollers,RollersSampler,coast/span,0.)*255.-128.)/53.;
+    float local=dot(q,float4(.137*cos(2.173*Sec),.137*sin(2.173*Sec),.106*cos(1.532*Sec),.106*sin(1.532*Sec)));
+    wave=lerp(wave,wave*.346+local*100.*rsqrt(1.+7.9*local*local),strength);
+}
+float limit=1.-smoothstep(2310.,2550.,max(abs(p.x),abs(p.y)));
+float capillary=sin(dot(p,float2(.63,.54))-Sec*3.4)*2.9*C.g;
+return float3(0,0,(limit*sea*wave+capillary)*smoothstep(.115,.57,C.r));

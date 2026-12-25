@@ -1,0 +1,109 @@
+// Plane and Height were measured in metres before instancing. FBX flips V.
+// Use these continuous coordinates for the close-up mineral and bark grain.
+// The coloured scan, relief and light traces all share the original atlas.
+float3 p = float3(Plane.x, 1. - Plane.y, Height.x);
+float3 weights = abs(float3(Slope.x, 1. - Slope.y, 1. - Height.y));
+weights *= weights;
+weights *= weights;
+weights /= max(.0001, dot(weights, 1.));
+float3 q = p * (isMoss ? 3.82 : isWood ? 1.78 : 1.23) + Seed * float3(2.27, 4.76, 1.78);
+float3 grain = Texture2DSample(Grain, GrainSampler, q.yz).rgb * weights.x
+             + Texture2DSample(Grain, GrainSampler, q.xz).rgb * weights.y
+             + Texture2DSample(Grain, GrainSampler, q.xy).rgb * weights.z;
+float3 pigment = Texture2DSample(Paint, PaintSampler, UV).rgb;
+float3 light = Texture2DSample(Irradiance, IrradianceSampler, UV).rgb;
+float3 reliefN = UnpackNormalMap(Texture2DSample(Relief, ReliefSampler, UV)).xyz;
+float rough = Texture2DSample(Fittings, FittingsSampler, UV).g;
+
+// Broad sky visibility and much shorter, close-contact traces are separate.
+// Only the fine cavities should be dark in direct sunlight.
+float fissure = saturate(1. - light.g);
+float high = saturate((p.z / tall + (light.b - .5) * .16 - .055) * 3.1);
+float luma = dot(pigment, float3(.27, .62, .11));
+float moss = isMoss ? 1. : smoothstep(.04, .39, (pigment.g - pigment.b) / (.015 + luma))
+                           * smoothstep(-.14, .18, (pigment.g - pigment.r) / (.015 + luma));
+float damp = (1. - high) * (streamStone ? .76 : .28) * (1. - .69 * moss);
+float mottling = dot(grain, float3(.27, .62, .11));
+float accent = clamp((mottling - (isWood ? .087 : .152)) * (isWood ? 1.75 : 1.24), -.2, .26);
+accent += (light.b - .5) * .36;
+float3 tint = lerp(float3(.899, .944, 1.013), float3(1.118, 1.053, .943), Seed);
+float3 foliose = lerp(float3(.89, 1.08, 1.16), float3(1.21, 1.11, .93), frac(Seed * 7.727));
+tint = lerp(tint, foliose, moss);
+Carving = normalize(lerp(float3(0., 0., 1.), reliefN, isMoss ? .53 : .68));
+Polish = clamp(rough * .82 + .045 + .09 * moss + .10 * fissure - damp * .34 - .17 * accent, .28, .94);
+Shade = saturate(.29 + .53 * light.r + .18 * light.g) * (.74 + .26 * high);
+float3 base = pigment * tint * (1. + accent) * (isWood && !silver ? 1.315 : 1.07);
+// Break the log ends into early wood, a much thinner dark late
+// growth ring and a band of pale sapwood, using the actual cut plane.
+// Minification removes the rings well before they can shimmer in flight.
+if (sawn)
+{
+    float seed = frac(Seed*51.78);
+    float2 st = p.yz - float2(.0,.5*tall);
+    float r = length(st);
+    float cut = smoothstep(.828,.882,abs(p.x)) * smoothstep(.24,.81,weights.x)
+               * (1. - smoothstep(.142,.155,r + .014*(light.b-.5) + .015*accent));
+    st += .017 * float2(cos(17.15*Seed+p.x), sin(87.14*Seed+p.x));
+    float theta = atan2(st.y,st.x+.00001);
+    float radial = length(st);
+    float run = radial * (1. + .059*sin(theta*2.+seed) + .028*cos(theta*5. - Seed));
+    run += .0015 * sin(7.*theta+17.*radial) + .00057 * sin(21.*theta-43.*radial);
+    float age = run*lerp(84.,145.,seed) + .52*sin(run*31.) + .11*sin(run*173.+theta);
+    float width = fwidth(age);
+    float ring = pow(.5+.5*sin(age*6.283185),3.4);
+    ring = lerp(ring,.306,smoothstep(.181,.491,width));
+    float checkAngle=theta+2.35*seed+3.87*Seed+.13*sin(radial*49.+seed)+.028*sin(radial*447.);
+    float dist = abs(sin(checkAngle))*radial;
+    float hairline = (1.-smoothstep(.00008,.00046 + .44*fwidth(dist),dist)) *
+                     smoothstep(.04+.036*seed,.133,radial) * (1.-smoothstep(.001,.009,fwidth(dist)));
+    float trail = dot(st,float2(sin(42.*seed),cos(42.*seed)));
+    float tooth = sin(trail*2651.) * (1.-smoothstep(.00015,.0011,fwidth(trail)));
+    float3 honey = lerp(float3(.238,.086,.035),float3(.591,.316,.119),seed);
+    float sap = smoothstep(.093,.136,r+.013*sin(8.*theta+1.2*seed));
+    honey = lerp(honey,float3(.714,.453,.232),.52*sap);
+    honey *= (1.14 - .379*ring - .79*hairline + .069*tooth + accent*1.57)
+          * (.78 + .238*smoothstep(.005,.021,radial));
+    float3 timber = base * lerp(float3(.751,.788,.81),float3(1.12,1.01,.994),seed);
+    base = lerp(timber, honey*.734 + base*.44, cut);
+    Polish = lerp(Polish,.69+.091*ring,cut);
+}
+if (split)
+{
+    // The wood is drying on the ground beside the seasoning stack.
+    // Leave soft colour in the fine crevices in the sheared bark.
+    base = (base*.714 + float3(.064,.035,.017)*light.r) * float3(.926,1.019,1.094);
+    Carving = normalize(lerp(Carving,float3(0.,0.,1.),.31));
+}
+if (fallen)
+{
+    float cone = smoothstep(.2,.79,(pigment.r-pigment.g)/(.019+pigment.r));
+    base = base * lerp(1.483,1.08,cone) + float3(.021,.016,.009) * light.g;
+}
+if (snowy)
+{
+    float frost = smoothstep(.23,.56,luma);
+    Carving = normalize(lerp(Carving,float3(0.,0.,1.),.831*frost));
+    base = lerp(base, float3(.873,.937,1.)*(.89+.159*light.g),.83*frost);
+    Polish=lerp(Polish,.749,frost);
+}
+if (leaf)
+{
+    float veins = smoothstep(.01, .16, pigment.g - pigment.r);
+    // Emerald in the shaded crown, warm olive near the frond tips. Keep
+    // bright midribs clear of the upper shoulder of the film curve.
+    float mid = dot(base,float3(.26,.615,.125));
+    float3 leafInk = lerp(float3(.324,.546,.236),float3(.694,.818,.283),high);
+    float3 green = lerp(base * float3(.819,.485,.921),leafInk * mid,.553);
+    float3 warm = base * float3(1.11,1.03,1.027);
+    base = lerp(warm,green,veins);
+    Polish = lerp(Polish,.584 + .11 * fissure,high);
+    Carving = normalize(lerp(Carving,float3(0.,0.,1.),.31));
+}
+if (fungi)
+{
+    float cap = smoothstep(.27, .87, (pigment.r - pigment.g) / (.02 + pigment.r));
+    base *= lerp(float3(1.38, 1.42, 1.48), float3(1.39, .89, .935), cap);
+    Polish = lerp(Polish, .453 + .06 * fissure, cap);
+}
+/* WATER MARK */
+return saturate(base * (1. - .31 * fissure) * (1. - .29 * damp) * (.84 + .16 * high));

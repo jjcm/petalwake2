@@ -1,0 +1,32 @@
+// Neck and tail skin weights use the same coordinates as the measured
+// sections on the source model. Rotate on the bill and tail axes in
+// bind space. The body already rides the surface in component space.
+float3 rest = float3(Plane.x,1.-Plane.y,Height.x);
+float3 fraction = rest/dims;
+float head = smoothstep(young?.003:.092,young?.127:.211,fraction.x)*
+             smoothstep(young?.427:.361,young?.641:.617,fraction.z);
+float tail = (1.-smoothstep(-.461,-.209,fraction.x))*smoothstep(.18,.46,fraction.z);
+float3 pivot = float3(young?.201:.275,.0,young?.57:.495)*dims;
+float3 delta = rest-pivot;
+float3 aim = delta;
+float sy, cy, sp, cp;
+sincos(Look.x,sy,cy);
+sincos(Look.y,sp,cp);
+aim.xz = float2(delta.x*cp-delta.z*sp,delta.x*sp+delta.z*cp);
+aim.xy = float2(aim.x*cy-delta.y*sy,aim.x*sy+delta.y*cy);
+float3 fold = rest + float3(.191*dims.x,0.,-.39*dims.z);
+float st,ct;
+sincos(Look.z,st,ct);
+float3 wag = float3((ct-1.)*fold.x-st*fold.y,st*fold.x+(ct-1.)*fold.y,.056*abs(st)*dims.z);
+float3 localMove = (aim-delta)*head+wag*tail;
+// Pitch and roll follow the hull of the body when the bill skims
+// the water. All angles use the same sense as the component rotator.
+float sr,cr;
+sincos(Glide.y,sr,cr);
+sincos(Glide.x,sp,cp);
+localMove.yz=float2(localMove.y*cr+localMove.z*sr,localMove.z*cr-localMove.y*sr);
+localMove.xz=float2(localMove.x*cp-localMove.z*sp,localMove.x*sp+localMove.z*cp);
+// Facing contains yaw basis times size. Previous frame values feed the
+// velocity pass, including the small, quick glances of the ducklings.
+return 100.*float3(localMove.x*Facing.x-localMove.y*Facing.y,
+                   localMove.x*Facing.y+localMove.y*Facing.x,localMove.z*Facing.z);

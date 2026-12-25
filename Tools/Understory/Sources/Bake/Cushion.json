@@ -1,0 +1,30 @@
+{
+  "seed": 67218,
+  "source_faces": 12769814,
+  "triangles": 71366,
+  "extents": [
+    0.9935017824172974,
+    0.23405423760414124,
+    0.9409989416599274
+  ],
+  "seconds": 84.08,
+  "peak_gib": 7.25,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Splitwood",
+      "NursePine",
+      "Cushion",
+      "Bolts"
+    ],
+    "mode": "1536_cascade",
+    "seed": 67218,
+    "tokens": 104000,
+    "triangles": 74300,
+    "size": 4096,
+    "remesh": false,
+    "master": "Relief3",
+    "facade": 0,
+    "out": "Stone3"
+  }
+}

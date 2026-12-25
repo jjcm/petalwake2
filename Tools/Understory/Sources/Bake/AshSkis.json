@@ -1,0 +1,28 @@
+{
+  "seed": 5469,
+  "source_faces": 2773622,
+  "triangles": 80139,
+  "extents": [
+    0.14117246121168137,
+    0.99979367852211,
+    0.07840916514396667
+  ],
+  "seconds": 81.16,
+  "peak_gib": 3.2,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Toboggan",
+      "AshSkis"
+    ],
+    "mode": "1536_cascade",
+    "seed": 5469,
+    "tokens": 101000,
+    "triangles": 84900,
+    "size": 4096,
+    "remesh": false,
+    "master": "Relief20",
+    "facade": 0,
+    "out": "Stone20"
+  }
+}

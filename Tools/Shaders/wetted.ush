@@ -1,0 +1,16 @@
+// A wet tide mark is level even when the long axis of the stone
+// runs steeply uphill. Porous veins retain moisture above the sheen.
+float3 stoneSite = Pos*.01;
+float2 streamUV = saturate(.5+stoneSite.xy/5122.);
+float lineZ = Texture2DSampleLevel(ChannelHeight,ChannelHeightSampler,streamUV,0.).r * 1638.375;
+float tidal = 1.-smoothstep(.1,1.3,lineZ);
+float freeboard = stoneSite.z - lineZ;
+float tideMark = .066 + .102*tidal + .063*accent + .018*(light.b-.5);
+float pore = (1.-smoothstep(tideMark-.037,tideMark+.146+.078*tidal,freeboard-.088*fissure));
+float gloss = 1.-smoothstep(tideMark-.074,tideMark+.039,freeboard+.061*fissure);
+float sand = smoothstep(.008,.047,freeboard-tideMark)*(1.-smoothstep(.05,.113,freeboard-tideMark));
+float wet = saturate(.566*pore+.434*gloss);
+base *= lerp(1.,float3(.428,.478,.536),wet*(1.-.37*moss));
+base += float3(.019,.014,.008)*sand*(.15+.85*fissure);
+Polish = lerp(Polish,.186+.117*rough+.182*moss,.926*wet);
+Carving = normalize(lerp(Carving,float3(0.,0.,1.),.22*gloss));

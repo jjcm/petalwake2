@@ -1,0 +1,24 @@
+float3 paint=C*float3(1.+variant*.081,1.+variant*.049,1.-variant*.12);
+// A blush ranges from almost ivory to deep rose within an anemone patch.
+float rose=smoothstep(.52,.93,C.r)*smoothstep(.21,.37,C.b)*(1.-smoothstep(.37,.67,C.g));
+paint=lerp(paint,lerp(float3(.938,.103,.19),float3(.99,.656,.738),Plant),rose*.78);
+// Preserve petal folds in the brightest buttercups on the south slope.
+float amber=smoothstep(.58,.9,C.r)*smoothstep(.312,.501,C.g)*(1.-smoothstep(.041,.19,C.b));
+paint*=1.-amber*float3(.173,.268,.053);
+if(mapped<.5)return paint;
+float edge=smoothstep(.371,.469,abs(a.x-.5));
+float pigment=veins.b-.486;
+float translucent=.531-veins.a;
+if(leaf>.5)
+{
+    float greens=.937+detail*(1.172*pigment+.192*translucent+.044*edge);
+    return paint*greens;
+}
+float tip=smoothstep(.6,.972,a.y);
+float throat=1.-smoothstep(.067,.47,a.y);
+float blush=(1.-smoothstep(.21,.901,a.y))*rose;
+float3 dyed=paint*float3(1.-.084*blush,1.-.416*blush,1.-.193*blush);
+dyed=lerp(dyed,dyed*float3(.946,.832,.721),throat);
+float thin=tip*(.29+.711*edge);
+float3 rim=float3(.097,.086,.054)*thin;
+return lerp(paint,dyed*(.976+pigment*1.131+.204*translucent+.033*edge)+rim,detail);

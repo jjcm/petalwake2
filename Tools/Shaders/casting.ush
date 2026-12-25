@@ -1,0 +1,11 @@
+// Imported objects. UV0 belongs to the reconstruction. UV1 and UV2
+// carry the calibrated elevation, sky exposure and position in depth.
+float3 pigment=Texture2DSample(Paint,PaintSampler,UV).rgb;
+float3 fittings=Texture2DSample(Fittings,FittingsSampler,UV).rgb;
+float grainAO=saturate(Ambient.x);
+float exposure=.566+.434*grainAO;
+Shade=.365+.635*grainAO;
+Glint=saturate(fittings.b);
+Polish=clamp(.767*fittings.g+.152,.246,.897);
+Glow=0.;
+float2 localMark=(Elevation-.5)*float2(2.16,-2.88)+float2(0.,1.325);

@@ -1,0 +1,27 @@
+float3 p=Pos*.01;
+float3 n=normalize(cross(ddy(p),ddx(p)));
+float3 f=pow(abs(n),2.93);
+f/=max(1.e-6,f.x+f.y+f.z);
+float3 q=p*.0037+.084*sin(p.yzx*.013+sin(p.zxy*.028))+.019*sin(p.zxy*.083);
+float front=Texture2DSample(Layer,LayerSampler,q.yz).r;
+float side=Texture2DSample(Layer,LayerSampler,q.xz).r;
+float floorCol=Texture2DSample(Layer,LayerSampler,q.xy).r;
+float fault=Texture2DSample(Crack,CrackSampler,(q.xz+q.yx*.46)*2.357).r;
+float shelf=dot(float3(front,side,floorCol),f)*2.46+fault*.94;
+float snow=smoothstep(.32,.79,C.b);
+float seam=smoothstep(2581.,2970.,max(abs(p.x),abs(p.y)));
+float moss=smoothstep(.008,.047,C.g-.918*C.r);
+float tilt=p.z+.34*p.x-.117*p.y+11.*sin(p.y*.015+.31*p.x*.017);
+float2 plate=float2(.00681*(p.x+.71*p.y),-.00693*tilt)+.09*sin(q.xy*3.63);
+float3 section=Texture2DSample(Crack,CrackSampler,plate).rgb;
+float iron=clamp(.62+.536*section.g+.413*section.r,.54,1.27);
+float density=clamp(.184+shelf*.72+.639*section.r,.29,1.53);
+float3 rock=lerp(float3(.816,.887,.969),float3(1.231,1.14,1.02),saturate(2.*iron-1.249));
+float3 bed=C*lerp(density,clamp(.64+.26*shelf,.77,1.1),snow);
+float3 surface=bed*lerp(float3(1.,1.,1.),rock*(.73+.38*iron),(1.-snow)*(1.-moss));
+// Long shadows from the ridge on the far side of a valley. Combined
+// with diffuse sky light, these suppress false highlights behind a peak.
+float3 ambient=lerp(float3(.583,.694,.819),float3(1.,1.,1.),smoothstep(.1,.91,Flex));
+float3 fill=float3(.014,.0203,.0275)*(.33+.77*density)*(1.-snow);
+float3 shade=surface*ambient+fill*(1.-Flex);
+return lerp(C*clamp(shelf,.45,1.21),shade,seam);

@@ -1,0 +1,52 @@
+
+// A short disturbed meniscus following each bird. Work in bird lengths
+// here, so a hatchling never produces the same wake as its mother.
+[branch] if (Hen.z>.5 && rangeToEye<54. && all(abs(p.xy-float2(138.,182.))<float2(14.,12.)))
+{
+    float3 birds[5]={Hen,Chick1,Chick2,Chick3,Chick4};
+    float3 velocities[5]={HenFlow,Young1,Young2,Young3,Young4};
+    float clarity=1.-smoothstep(23.,54.,rangeToEye);
+    float brokenLight=saturate(.19+.446*c.a+.51*b.b+.362*net);
+    float2 incidence=reflection.xy/max(.124,reflection.z);
+    [unroll] for (int chick=0;chick<5;chick++)
+    {
+        float span=birds[chick].z*(chick==0?.623:.189);
+        float2 shift=(p.xy-birds[chick].xy)/max(.1,span);
+        [branch] if(dot(shift,shift)<11.)
+        {
+            float2 axis=velocities[chick].xy;
+            float2 tangent=float2(-axis.y,axis.x);
+            float2x2 basis=float2x2(axis,tangent);
+            float2 cp=mul(basis,shift);
+            float speed=velocities[chick].z;
+            float headway=smoothstep(.108,1.254,speed);
+            float2 jolt=(c.rg-.5)*.062 + (b.ga-.5)*.032;
+            float2 xy=cp+jolt;
+            float breadth=chick==0?.184:.248;
+            float body=length((xy+float2(.026,.0))*float2(.521,1.))-breadth;
+            float hem=1.-smoothstep(-.018,.167,body);
+            float ripple=sin(body*46.-3.61*Sec+flume.a*2.891+chick*3.131);
+            float outer=1.-smoothstep(.09,.368,body);
+            float run=clamp(.029-cp.x,.0,3.4);
+            float drift=abs(xy.y)-(.89*breadth+run*(.216+.118*headway));
+            float train=1.-smoothstep(.376,1.472+headway*1.51,run);
+            float flare=(1.-smoothstep(.047,.096+.081*run,abs(drift)))*
+                         (1.-smoothstep(.0,.271,xy.x))*train;
+            float forks=saturate(.43+.61*sin(51.16*drift+.872*Sec+flume.a*3.147));
+            float frothBird=(.018+.067*brokenLight)*hem+
+                   (.037+.173*headway)*flare*forks*headway*brokenLight+
+                   .091*outer*smoothstep(.61,.987,ripple)*brokenLight;
+            // A small reflection, warmer than the water, in the broken
+            // area between the two crests. Fade by travel up the ray.
+            float2 reflected=cp+mul(basis,.137*incidence)+jolt*1.38;
+            float shape=length((reflected+float2(.05,0.))*float2(.51,1.));
+            float2 neck=cp+mul(basis,.264*incidence)+jolt*1.59;
+            float crown=length(neck-float2(.251,0.));
+            float smudge=1.-smoothstep(.49*breadth,1.36*breadth,min(shape,crown*1.196));
+            float3 feathers=chick==0?float3(.103,.063,.034):float3(.273,.163,.043);
+            col=lerp(col,feathers*(.59+.535*brokenLight),.61*smudge*clarity);
+            col*=1.-clarity*(.69*hem+.123*outer+.13*flare);
+            foam=saturate(foam+(1.-foam)*frothBird*clarity);
+        }
+    }
+}

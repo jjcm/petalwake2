@@ -1,0 +1,94 @@
+float3 p=Pos*.01;
+float sea=1.-C.g;
+float tarn=smoothstep(460.,512.,p.z)*smoothstep(842.,1003.,-p.y);
+// Below the western wall and above the falls the wind has little
+// fetch. In the lower lake the main current still ruffles the surface.
+float pool=(1.-smoothstep(.041,.28,abs(p.z-312.5)))*smoothstep(668.,689.,p.y);
+float reach=(1.-smoothstep(.051,.197,abs(p.z+.024*p.x-42.16)))*
+            (1.-smoothstep(115.,206.,abs(p.x-164.)));
+float still=max(tarn,max(pool*.928,reach*.819));
+float t=Sec;
+float2 drift=lerp(float2(-1.48,-.32),float2(.43,-.48),sea);
+float2 macroUV=mul(float2x2(.35,.937,-.937,.35),p.xy)*.00269+t*float2(.00043,-.000126);
+float4 windBand=Texture2DSample(Waves,WavesSampler,macroUV);
+float rangeToEye=length(Eye-Pos)*.01;
+float longWave=smoothstep(127.,681.,rangeToEye);
+float2 sw=float2(sin(dot(p.xy,float2(.23,.17))-t*1.46),cos(dot(p.xy,float2(.13,-.35))+t*1.93));
+sw*=1.-longWave;
+// In the gorge follow gravity over the vertical lip. UVs are unwrapped in
+// channel metres so foam slides downhill, including around the main bends.
+float2 stream=float2(UV.x,-p.x+.32*p.z)+float2(.087+.031*t,t*2.098);
+float2 chute=float2(UV.y,p.y+.263*p.z)+float2(.074-.024*t,t*3.693);
+float2 q=p.xy+t*drift+float2(3.4,-2.8)*sin(p.yx*.025)+.92*(windBand.rg-.5);
+float2 wind=mul(float2x2(.87,-.49,.49,.87),p.xy);
+float fresh=saturate((1.-sea)*1.1);
+float4 a=Texture2DSample(Waves,WavesSampler,q*.033+sw*.014);
+float4 b=Texture2DSample(Waves,WavesSampler,wind*.076-t*float2(.038,.009)+a.rg*.051);
+float4 c=Texture2DSample(Waves,WavesSampler,p.xy*.242+float2(.013,-.071)*t+sw*.038);
+// Blend the *samples* from the two channels around the confluence and
+// cirque. Mixing the chart coordinates creates artificial high gradients.
+[branch] if(fresh>.001 && still<.999){
+    float4 mainB=Texture2DSample(Waves,WavesSampler,stream*float2(.138,.076)+a.rg*.109);
+    float4 mainC=Texture2DSample(Waves,WavesSampler,(stream+float2(.02,.73)*t)*float2(.318,.233)+sw*.038);
+    float4 upperB=Texture2DSample(Waves,WavesSampler,chute*float2(.15,.067)+a.rg*.106);
+    float4 upperC=Texture2DSample(Waves,WavesSampler,chute*float2(.353,.218)+sw*.041);
+    b=lerp(b,lerp(mainB,upperB,Flex),fresh*.86*(1.-still));
+    c=lerp(c,lerp(mainC,upperC,Flex),fresh*.8*(1.-still));
+}
+float2 slope=sw*.017*sea+(windBand.rg-.5)*.097+(a.rg-.5)*.248+(b.rg-.5)*.168+(c.rg-.5)*.081;
+// Short wind rows travel across the long swell. Two dispersive trains
+// travel at different phase speeds, meeting the coast at a shallow angle.
+float2 broadUV=mul(float2x2(.965,-.262,.262,.965),p.xy);
+float2 shortUV=mul(float2x2(.912,.41,-.41,.912),p.xy);
+float2 bend=(windBand.rg-.5)*1.17+(a.rg-.5)*.138+sw*.106;
+float4 broad=Texture2DSample(Train,TrainSampler,(broadUV+bend+t*float2(1.68,.074))*.0281);
+float4 teeth=Texture2DSample(Train,TrainSampler,(shortUV+bend*.392+t*float2(.912,-.036))*.0821+(broad.rg-.5)*.012);
+float4 cap=Texture2DSample(Train,TrainSampler,(broadUV+float2(.578,.14)*t-bend*.085)*.192);
+float2 dominant=mul(float2x2(.965,.262,-.262,.965),broad.rg-.5);
+float2 crossChop=mul(float2x2(.912,-.41,.41,.912),teeth.rg-.5);
+float2 chop=dominant*.247+crossChop*.159+(cap.rg-.5)*.073;
+float broken=smoothstep(.189,.773,windBand.b*.33+a.b*.43+.24*b.b);
+float inner=1.-smoothstep(67.,427.,rangeToEye);
+slope=lerp(slope,slope*.692+chop*(.496+.461*broken),(.44+.56*inner)*sea);
+float rind=dot(float3(broad.a,teeth.a,cap.b),float3(.48,.317,.203));
+float2 wash=mul(float2x2(.732,.681,-.681,.732),p.xy)*float2(.00062,.00123);
+float4 swell=Texture2DSample(Waves,WavesSampler,wash+.027*windBand.gr+t*float2(.00064,.0002));
+slope+=(swell.rg-.5)*.097*longWave;
+slope*=.76+C.b*.75+.37*windBand.b;
+// Eight-second dispersion loop. The two neighbouring slices carry slope,
+// transmitted sunlight on the bed and local compression of the surface.
+// Each has an eight-texel periodic gutter for trilinear filtering.
+float2 oceanUV=(p.xy+4.53*(windBand.rg-.5)+.64*(a.rg-.5))/28.;
+float footprint=240.*max(length(ddx(oceanUV)),length(ddy(oceanUV)));
+float oceanMip=clamp(log2(max(1.,.632*footprint)),0.,2.93);
+float weight=(1.-smoothstep(4.8,16.,footprint))*(1.-smoothstep(102.,487.,rangeToEye));
+float4 spectrum=float4(.5,.5,.46,.33);
+[branch] if(weight>.001)
+{
+    float tick=frac(Sec*.125)*128.;
+    float low=floor(tick);
+    float high=low>=127.?0.:low+1.;
+    float2 local=(frac(oceanUV)*240.+8.)/256.;
+    float2 top=(float2(fmod(low,16.),floor(low/16.))+local)/float2(16.,8.);
+    float2 next=(float2(fmod(high,16.),floor(high/16.))+local)/float2(16.,8.);
+    spectrum=lerp(Texture2DSampleLevel(CrossSea,WavesSampler,top,oceanMip),
+                  Texture2DSampleLevel(CrossSea,WavesSampler,next,oceanMip),frac(tick));
+}
+float2 spectrumSlope=(spectrum.rg-.5)/1.44;
+float fetch=weight*sea*(.51+.413*broken+.197*windBand.b);
+slope=lerp(slope,slope*.662+spectrumSlope*.865,fetch);
+float2 bankMap=(p.xy+float2(1664.,384.)+.22*(a.gr-.5)+.23*(c.rg-.5))/float2(2304.,1152.);
+float4 riffle=Texture2DSampleLevel(Riffles,RifflesSampler,saturate(bankMap),0.);
+riffle*=1.-tarn;
+float eddy=saturate(riffle.a+riffle.g);
+slope+=fresh*(.094*(cap.rg-.5)+.082*(teeth.rg-.5));
+slope+=fresh*(.387*(c.rg-.5)+.381*(cap.rg-.5))*eddy;
+// Swell dies out in the mountain basin. Wind still crosses the
+// surface in moving bands, breaking up the image of the far bank.
+float pocketWind=sin(.0871*p.x+.062*p.y-.751*t+.932*(windBand.b-.45));
+float breeze=smoothstep(-.29,.913,.716*pocketWind+1.24*(a.b-.456)+.34*(b.a-.31));
+slope=lerp(slope,slope*(.048+.178*breeze)+.015*(c.gr-.5),still);
+float3 face=normalize(cross(ddy(p),ddx(p)));
+face*=face.z<0?-1.:1.;
+float3 n=normalize(lerp(float3(0,0,1),face,.83*fresh));
+float3 normal=normalize(n+float3(slope,0));

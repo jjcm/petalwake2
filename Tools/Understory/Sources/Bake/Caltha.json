@@ -1,0 +1,30 @@
+{
+  "seed": 1713,
+  "source_faces": 22505282,
+  "triangles": 59922,
+  "extents": [
+    0.9863621294498444,
+    0.3110215961933136,
+    0.9337266087532043
+  ],
+  "seconds": 117.48,
+  "peak_gib": 12.07,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Flag",
+      "Caltha",
+      "Butterbur",
+      "Gravel"
+    ],
+    "mode": "1536_cascade",
+    "seed": 1713,
+    "tokens": 104000,
+    "triangles": 61800,
+    "size": 4096,
+    "remesh": false,
+    "master": "Relief10",
+    "facade": 0,
+    "out": "Stone10"
+  }
+}

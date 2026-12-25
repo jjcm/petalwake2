@@ -1,0 +1,28 @@
+{
+  "seed": 1873,
+  "source_faces": 20156412,
+  "triangles": 66051,
+  "extents": [
+    0.8383402824401855,
+    0.17645134031772614,
+    0.9735657274723053
+  ],
+  "seconds": 94.45,
+  "peak_gib": 10.83,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "BogMoss",
+      "Willowherb"
+    ],
+    "mode": "1536_cascade",
+    "seed": 1873,
+    "tokens": 104000,
+    "triangles": 67500,
+    "size": 4096,
+    "remesh": false,
+    "master": "Relief13",
+    "facade": 0,
+    "out": "Stone13"
+  }
+}

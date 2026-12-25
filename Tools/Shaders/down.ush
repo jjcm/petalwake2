@@ -1,0 +1,15 @@
+float3 loc = float3(Plane.x,1.-Plane.y,Height.x)/dims;
+float3 ink = Texture2DSample(Paint,PaintSampler,UV).rgb;
+float variance = Texture2DSample(Fittings,FittingsSampler,UV).g;
+float3 lit = Texture2DSample(Irradiance,IrradianceSampler,UV).rgb;
+float eye = smoothstep(.613,.792,loc.z)*smoothstep(.135,.18,loc.x)*
+            (1.-smoothstep(.014,.049,ink.g));
+float damp = 1.-smoothstep(.239,.319,loc.z+.072*(lit.b-.5));
+float light = saturate(.713+.274*lit.g+.21*(lit.b-.45));
+float3 normal = UnpackNormalMap(Texture2DSample(Relief,ReliefSampler,UV)).xyz;
+Shade = clamp(.46+.457*lit.r+.217*lit.g,.416,1.);
+Carving = normalize(lerp(normal,float3(0.,0.,1.),.24+.44*eye));
+Polish = lerp(.57+.211*variance,.319,.697*damp);
+Polish = lerp(Polish,.202,eye);
+float brightness = young?1.46:1.37;
+return ink*DownTint*light*brightness*(1.-.287*damp);

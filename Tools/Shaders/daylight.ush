@@ -1,0 +1,19 @@
+// Back-project onto the same horizontal plane for every point on a
+// sun ray. Each channel stores the optical depth above an altitude band.
+float3 location=Pos*.01;
+float3 sunPoint=location;
+/* PROJECTION */
+float2 hit=location.xy-AirShift.xy-float2(1.339143,-1.803158)*location.z;
+float2 skyUV=(hit+float2(5900.,4100.))/10240.;
+float4 depth=Texture2DSampleLevel(CloudCover,CloudCoverSampler,saturate(skyUV),0.);
+float visibility=lerp(depth.r,depth.g,smoothstep(438.,792.,location.z));
+visibility=lerp(visibility,depth.b,smoothstep(792.,1032.,location.z));
+visibility=lerp(visibility,depth.a,smoothstep(1032.,1281.,location.z));
+visibility*=1.-smoothstep(1281.,1542.,location.z);
+float transmission=1.-.637*visibility*AirShift.z;
+float2 upper=skyUV+(AirShift.xy-Cirrus.xy)/10240.;
+float penumbra=Texture2DSampleLevel(Penumbra,CloudCoverSampler,saturate(upper),0.).r;
+penumbra*=1.-smoothstep(.442,.498,max(abs(upper.x-.5),abs(upper.y-.5)));
+transmission*=1.-.291*penumbra;
+transmission*=1.-.944*mountain;
+return float3(transmission,transmission,transmission);

@@ -1,0 +1,11 @@
+// Knock back the orange sapwood. Leave the raised rims and fitted
+// rivets cool. Ash and damp collect on the lower part of the wheels.
+float polish=smoothstep(.02,.43,pigment.g);
+float darkRim=1.-smoothstep(.015,.081,pigment.r-pigment.b);
+float strap=max(Glint,darkRim*smoothstep(.022,.143,pigment.r));
+float damp=1.-smoothstep(.04,.324,localMark.y);
+float3 oak=lerp(pigment,pigment.ggg,.162)*float3(.706,.735,.731);
+float3 iron=pigment*float3(.693,.78,.836);
+Glint=max(.826*strap,.7*Glint);
+Polish=lerp(.683+.161*(fittings.g-.5)-.092*polish,.482-.123*polish,strap)-damp*.104;
+return lerp(oak,iron,strap)*exposure*(1.-.248*damp);

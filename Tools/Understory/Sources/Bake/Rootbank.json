@@ -1,0 +1,27 @@
+{
+  "seed": 1853,
+  "source_faces": 8384438,
+  "triangles": 76442,
+  "extents": [
+    0.9520626962184906,
+    0.36096078157424927,
+    0.9949678182601929
+  ],
+  "seconds": 69.43,
+  "peak_gib": 6.48,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Rootbank"
+    ],
+    "mode": "1536_cascade",
+    "seed": 1853,
+    "tokens": 104000,
+    "triangles": 81950,
+    "size": 4096,
+    "remesh": true,
+    "master": "Relief14",
+    "facade": 0,
+    "out": "Stone14"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "seed": 39682,
+  "source_faces": 13478088,
+  "triangles": 78666,
+  "extents": [
+    0.9877340197563171,
+    0.3154383897781372,
+    0.49333103001117706
+  ],
+  "seconds": 61.03,
+  "peak_gib": 7.04,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "SnowBreak",
+      "WinterRose"
+    ],
+    "mode": "1536_cascade",
+    "seed": 39682,
+    "tokens": 78600,
+    "triangles": 86900,
+    "size": 4096,
+    "remesh": false,
+    "master": "Relief22",
+    "facade": 0,
+    "out": "Stone22"
+  }
+}

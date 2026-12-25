@@ -1,0 +1,28 @@
+float2 d=UV*2.-1.;
+float4 soft=Texture2DSample(Waves,WavesSampler,UV*.58+float2(-Sec*.054,Sec*.089));
+float4 filament=Texture2DSample(Waves,WavesSampler,UV*1.4+soft.rg*.14-Sec*float2(.052,.16));
+if(UV.y>1.5){
+    // Tear a thinning sheet into fine filaments. Feather both edges so
+    // the straight sides of a polygon never outline the spray.
+    float h=UV.y-2.;
+    float2 uv=float2(UV.x*1.34,h*.453-Sec*.763);
+    float4 jets=Texture2DSample(Waves,WavesSampler,uv+.16*soft.gr);
+    float comb=.46*jets.b+.29*filament.b+.52*jets.a+.17*soft.b;
+    float holes=smoothstep(.279+.19*h,.791,comb);
+    float rise=smoothstep(.0,.256,h+.064*(filament.b-.436));
+    float edge=1.-smoothstep(.483,.97,h);
+    return Flex*rise*edge*holes*(.59+.47*jets.a+.23*soft.b);
+}
+if(UV.x>1.5){
+    float2 stream=float2(UV.x*1.79,UV.y*.38-Sec*.476);
+    float4 tendril=Texture2DSample(Waves,WavesSampler,stream+.097*soft.rg);
+    float comb=smoothstep(.24,.741,.57*tendril.b+.316*soft.b+.371*filament.a);
+    float4 spray=Texture2DSample(Waves,WavesSampler,stream*float2(2.13,1.74)+.041*soft.gr);
+    float tear=smoothstep(.212,.56,.291*soft.b+.403*spray.a+.272*spray.b+.277*tendril.a);
+    float taper=1.-smoothstep(.169,.868,UV.y+.31*soft.r-.18*comb-.32*tear);
+    float film=lerp(.697,.051,UV.y)+comb*.74;
+    float edge=1.-smoothstep(.637,1.,UV.y);
+    return Flex*saturate(film*taper)*edge*lerp(1.,.094+.977*tear,smoothstep(.17,.62,UV.y));
+}
+float cloud=saturate(1.-dot(d,d));
+return Flex*cloud*cloud*saturate(soft.b+.53*filament.b-.08);

@@ -1,0 +1,19 @@
+// Diffuse sky occlusion tightens to a short contact at each sole.
+// Using world height as well as distance avoids footprints on nearby
+// walls, the floor below a balcony and a raised foot's previous step.
+float3 passing=Pos*.01;
+float3 footA=passing-BootL, footB=passing-BootR;
+float3 hostA=passing-HostL, hostB=passing-HostR;
+float3 cat=passing-Paws;
+float footDist=min(dot(footA,footA),dot(footB,footB));
+float hostDist=min(dot(hostA,hostA),dot(hostB,hostB));
+float pawsDist=dot(cat,cat);
+float contactD=min(footDist,hostDist);
+float daylight=1.;
+[branch] if(min(contactD,pawsDist)<1.2)
+{
+    float soft=.282*exp2(-5.41*contactD);
+    float tight=.63*exp2(-44.7*contactD);
+    float paw=.675*exp2(-16.9*pawsDist);
+    daylight=1.-max(soft+tight,paw);
+}

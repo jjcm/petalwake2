@@ -1,0 +1,19 @@
+// The binding carries the root along with the hazel shaft. Above it a
+// pressure wave travels out along each springy, tapering bunch of broom.
+float along=saturate(UV.x);
+float bend=smoothstep(.095,1.,along);
+float a=UV.y;
+float2 radial=float2(cos(a),sin(a));
+float2 around=float2(-radial.y,radial.x);
+float wave=Sec*12.317-along*(2.618+Motion.y*1.73);
+float stir=cos(a*3.+wave*1.582)+.496*sin(a*5.-wave*.527);
+float ripple=sin((Sec*16.32-5.69*along)+2.89*a+stir);
+float sway=cos(Sec*8.475+6.02*a-along*4.81)+.476*cos(a*8.49-along*5.+wave);
+float amplitude=.362+.984*Motion.y+.734*Motion.z;
+float radius=length(Local.yz+float2(0.,8.72*along));
+float outer=smoothstep(4.,14.1,radius);
+float2 wriggle=around*(stir*1.186+ripple*.97)+radial*(sway*1.238+stir*.731);
+float2 spread=radial*(Motion.x*radius)+wriggle*(.352+.648*outer)*amplitude;
+float3 offset=float3(Bend.x*along,Bend.yz*(.743+.257*along)+spread);
+offset.x+=.74*amplitude*(ripple+.412*sway)*outer;
+return TransformLocalVectorToWorld(Parameters,offset*bend);

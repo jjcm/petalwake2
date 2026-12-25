@@ -1,0 +1,17 @@
+// Fourier reconstruction of the felt surface in head-local centimetres.
+// Stitching shares the same coefficients. All modes have their own
+// previous-frame values for velocity, including the feather and band.
+// Shared by displacement and the normal transform in felt_normal.ush.
+float2 brimXY=Local.xy+float2(1.6,0.);
+float radius=max(length(brimXY),.0001);
+float2 d=brimXY/radius;
+float2 u=float2(d.x*d.x-d.y*d.y,2.*d.x*d.y);
+float2 v=float2(d.x*u.x-d.y*u.y,d.y*u.x+d.x*u.y);
+float2 w=float2(u.x*u.x-u.y*u.y,2.*u.x*u.y);
+float lift=Curl.x+dot(Curl.yz,d)+dot(Scallop.xy,u)+dot(float2(Scallop.z,Wave.x),v)+dot(Wave.yz,w);
+// Start fading above the highest piping. A shorter vertical mask
+// can invert the cloth thickness under a strong gust.
+float brim=smoothstep(19.8,34.,radius)*(1.-smoothstep(21.5,32.2,Local.z));
+float along=smoothstep(18.,51.4,Local.z);
+float3 offset=Tip*along+Crease*(4.*along*(1.-along));
+offset.z+=brim*clamp(lift,-3.2,3.4);

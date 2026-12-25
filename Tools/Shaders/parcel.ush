@@ -1,0 +1,20 @@
+// Small packages must read in a moving hand and survive the toss.
+Glint*=.589;
+Polish=clamp(Polish+(wool?.204:.094),.35,.948);
+if(crust)
+{
+    // Preserve the contrast between the baked scoring and pale flour
+    // when the top of the loaf catches full sun over the headland.
+    float top=smoothstep(.201,.331,localMark.y);
+    pigment*=lerp(float3(.872,.83,.817),float3(.541,.476,.446),top);
+    Polish=lerp(Polish,.883,top);
+    Glint*=1.-top;
+}
+if(honey)
+{
+    float syrup=(1.-smoothstep(.245,.314,localMark.y))*smoothstep(.084,.23,pigment.r)*
+                (1.-smoothstep(.032,.082,pigment.b));
+    Glow=syrup*pigment*float3(.214,.129,.09);
+    Polish=lerp(Polish,.221,syrup);
+}
+return pigment*exposure*float3(1.041,1.007,.989);

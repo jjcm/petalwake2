@@ -1,0 +1,11 @@
+// Carry the edges of foam down the bend as short, discontinuous patches.
+// A faster second wave erodes small holes in the slower-moving layers.
+float2 p=float2(UV.x*.182,UV.y*.311);
+float4 f=Texture2DSample(Waves,WavesSampler,p+float2(.267*Sec,.018*Sec));
+float4 b=Texture2DSample(Waves,WavesSampler,p*float2(2.67,1.64)+.097*f.gr+float2(.742*Sec,.01));
+float4 jet=Texture2DSample(Airy,AirySampler,float2(p.y*.56,p.x*.717+.225*Sec)+.133*b.rg);
+float jitter=.34*(b.g-.5)+.481*(jet.b-.5)+.237*(f.b-.5);
+float edge=abs(UV.y*2.-1.+jitter);
+float lobe=1.-smoothstep(.024,.961,edge);
+float broken=smoothstep(.19,.73,.314*jet.r+.293*b.b+.421*jet.a+.226*f.a+.213*b.a);
+return Flex*lobe*(.047+.783*broken+.31*jet.a);

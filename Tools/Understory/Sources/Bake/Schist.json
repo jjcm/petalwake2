@@ -1,0 +1,31 @@
+{
+  "seed": 641759,
+  "source_faces": 12984390,
+  "triangles": 57124,
+  "extents": [
+    0.9943838715553284,
+    0.33160918951034546,
+    0.9039685726165771
+  ],
+  "seconds": 75.62,
+  "peak_gib": 7.1,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Coping",
+      "Fieldwall",
+      "Marble",
+      "Schist",
+      "Sawcut"
+    ],
+    "mode": "1536_cascade",
+    "seed": 641759,
+    "tokens": 104000,
+    "triangles": 59628,
+    "size": 4096,
+    "remesh": false,
+    "master": "Relief8",
+    "facade": 0,
+    "out": "Stone8"
+  }
+}

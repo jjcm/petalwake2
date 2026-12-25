@@ -1,0 +1,453 @@
+float4 shore=Texture2DSample(WaterMap,WaterMapSampler,saturate(p.xy/5122.+.5));
+float extent=max(abs(p.x),abs(p.y));
+float offshore=smoothstep(2190.,2530.,extent);
+float4 shelf=Texture2DSample(Isles,IslesSampler,saturate(p.xy/16384.+.5));
+float distantEdge=smoothstep(2580.,2820.,extent);
+float beachDistance=lerp(67.,max(0.,shelf.g*255.-3.),distantEdge);
+float d=lerp(max(0.,(shore.g-.5)*72.),beachDistance*.52,offshore);
+// The mean water line is sampled at half-metre pitch around the islands.
+// Read lighting without any distortion. Ripple just the edge of the foam,
+// in world units, so a rising swell never moves the shadow of a boulder.
+float2 coastCoord=p.xy-float2(608.,-1024.);
+float2 shoreSize=float2(1024.,2048.);
+float2 shoreFade=smoothstep(float2(1.,1.),float2(31.,31.),min(coastCoord,shoreSize-coastCoord));
+float inlet=sea*shoreFade.x*shoreFade.y;
+float4 beachLight=Texture2DSampleLevel(Reefs,ReefsSampler,saturate(coastCoord/shoreSize),0.);
+float rockReach=beachLight.g*24.;
+d=lerp(d,rockReach,inlet*(1.-smoothstep(14.,22.,rockReach)));
+float depth=lerp((shore.r-.5)*44.,C.r*24.-3.,.42);
+// Propagate two oblique incident swells over the surveyed sea bed.
+// Their complex amplitudes carry the lee of each island and diffraction
+// under the arch. Keep the height, normal and phase of the backwash
+// related even when a crossing wave cancels out the main one.
+float strike=0.,flood=0.,boil=0.,roller=0.,powerIn=0.;
+float2 surge=0.;
+float2 fieldFade=smoothstep(float2(36.,36.),float2(93.,93.),min(coastCoord,shoreSize-coastCoord));
+float harbours=fieldFade.x*fieldFade.y*inlet;
+[branch] if(harbours>.001)
+{
+    float2 uvCoast=coastCoord/shoreSize;
+    float4 q=(Texture2DSampleLevel(Rollers,WavesSampler,uvCoast,0.)*255.-128.)/53.;
+    float4 oscillator=float4(cos(Sec*2.173),sin(Sec*2.173),cos(Sec*1.532),sin(Sec*1.532));
+    float4 elevation=oscillator*float4(.137,.137,.106,.106);
+    float rise=dot(q,elevation);
+    float change=dot(q,float4(-oscillator.y,oscillator.x,-oscillator.w,oscillator.z)
+                         *float4(.2977,.2977,.1624,.1624));
+    powerIn=length(q.xy)+.774*length(q.zw);
+    // Foam is deposited on the leading edge. It keeps a memory of
+    // each crest as the water begins to drain away from the rock.
+    strike=rise*6.37;
+    roller=smoothstep(-.011,.216,rise+change*.173);
+    flood=smoothstep(-.196,.137,rise-change*.492);
+    boil=smoothstep(.013,.373,powerIn)*(.27+.733*saturate(powerIn*.617));
+    float settle=1.-smoothstep(81.,373.,rangeToEye);
+    [branch] if(settle>.001)
+    {
+        float2 u=float2(1./1024.,0.),v=float2(0.,1./2048.);
+        float4 qx=Texture2DSampleLevel(Rollers,WavesSampler,uvCoast+u,0.)-
+                  Texture2DSampleLevel(Rollers,WavesSampler,uvCoast-u,0.);
+        float4 qy=Texture2DSampleLevel(Rollers,WavesSampler,uvCoast+v,0.)-
+                  Texture2DSampleLevel(Rollers,WavesSampler,uvCoast-v,0.);
+        float2 tilt=float2(dot(qx,elevation),dot(qy,elevation))*(.5*255./53.);
+        float limiter=rsqrt(1.+7.9*rise*rise);
+        tilt*=limiter*limiter*limiter;
+        surge=tilt*(6.18+2.96*flood);
+        normal=normalize(normal-float3(tilt,0.)*(harbours*settle*1.312));
+    }
+}
+// The 16-bit bed keeps a precise contact at the low beach, including
+// steep stacks where a compressed colour map can lose the first metre.
+float floorLevel=Texture2DSampleLevel(DepthGrid,DepthGridSampler,saturate(p.xy/5122.+.5),0).r*1638.375-96.;
+depth=lerp(depth,p.z-floorLevel,(1.-offshore)*(1.-smoothstep(6.,17.,d))*.936);
+float shelfDepth=lerp(36.,clamp(.127*beachDistance+.146*(64.-shelf.r*1632.),.93,61.),distantEdge);
+depth=lerp(depth,shelfDepth,offshore);
+float shallow=exp(-.25*max(0.,depth))*.92+.08*exp(-d*.071);
+float3 bottom=lerp(float3(.006,.069,.066),float3(.0014,.039,.073),sea);
+float3 clear=lerp(float3(.071,.273,.196),float3(.039,.329,.291),sea);
+float3 base=lerp(bottom,clear,saturate(shallow*(.81+.36*a.b)));
+float3 glacial=lerp(float3(.006,.074,.092),float3(.058,.341,.287),shallow);
+base=lerp(base,glacial,tarn);
+float shoal=1.-smoothstep(-.23,2.39+.79*a.b,depth);
+float2 caustic=p.xy*.39+slope*.26;
+float3 gravel=Texture2DSample(Shingle,ShingleSampler,caustic).rgb;
+float lace=.21+.54*c.a+.29*a.b+.21*b.a;
+float3 refracted=gravel*float3(.84,1.21,1.09)*(.75+lace)+float3(.012,.056,.06);
+base=lerp(base,refracted,shoal*(1.-.44*sea)*.74);
+base*=.81+.29*a.b+.05*b.b+.073*rind;
+float focal=weight*(1.-smoothstep(1.89,5.84,depth))*smoothstep(.07,.59,depth);
+float radiance=min(3.67,spectrum.b/max(.014,1.-spectrum.b));
+base*=1.+focal*.526*(radiance-1.);
+base+=float3(.002,.021,.027)*fetch*smoothstep(.31,.95,spectrum.a);
+// Read the wake before reflecting the landscape. The lateral wave and
+// its turbulent patch disturb the mirror even where bubbles have faded.
+float2 duv=(p.xy-WakeGrid.xy)*WakeGrid.z;
+float wakeRadius=max(abs(duv.x),abs(duv.y));
+float clipGrid=(1.-smoothstep(1.51,1.98,wakeRadius))*step(.001,WakeGrid.z);
+float4 track=0.;
+[branch] if(clipGrid>.001)
+{
+    float2 ripple=(b.rg-.5)*.0032+(c.rg-.5)*.0033+(teeth.rg-.5)*.0024+spectrumSlope*.004;
+    float2 closeUV=float2(.25,.5)+(duv+ripple)*float2(.5,1.);
+    float2 farUV=float2(.75,.5)+(duv+2.23*ripple)*float2(.125,.25);
+    float4 shoulder=Texture2DSampleLevel(Tracks,TracksSampler,farUV,0);
+    track=shoulder;
+    [branch] if(wakeRadius<.485)
+    {
+        float blend=smoothstep(.344,.485,wakeRadius);
+        float4 nearWash=Texture2DSampleLevel(Tracks,TracksSampler,closeUV,0);
+        track=lerp(nearWash,shoulder,blend);
+        // Change the reflection along the two flanks of the trough.
+        // A foamy patch and a deflected wave are different phenomena.
+        float2 unit=float2(1./1024.,1./512.);
+        float4 gx=Texture2DSampleLevel(Tracks,TracksSampler,closeUV+float2(unit.x,0.),0)
+                -Texture2DSampleLevel(Tracks,TracksSampler,closeUV-float2(unit.x,0.),0);
+        float4 gy=Texture2DSampleLevel(Tracks,TracksSampler,closeUV+float2(0.,unit.y),0)
+                -Texture2DSampleLevel(Tracks,TracksSampler,closeUV-float2(0.,unit.y),0);
+        float4 crest=float4(-.221,-.051,-.318,.244);
+        normal.xy+=(1.-blend)*float2(dot(gx,crest),dot(gy,crest));
+    }
+    float disruption=clipGrid*(track.b+track.g+.37*track.r);
+    normal=normalize(normal+float3((b.gr-.5)*.317+(teeth.rg-.5)*.523,0)*disruption);
+}
+float3 reflection=reflect(-V,normal);
+float2 coord=mul(float2x2(.74,.673,-.673,.74),reflection.xy);
+float3 light=TextureCubeSample(Env,EnvSampler,float3(coord,max(.05,.15+reflection.z*1.3))).rgb;
+float3 sky=min(light*float3(.859,1.033,1.127),2.92);
+sky=lerp(sky,dot(sky,float3(.222,.688,.09))*float3(.898,1.,1.149),.563*sea);
+float sun=saturate(dot(reflection,normalize(float3(.545,-.733,.407))));
+float fresnel=pow(1.-saturate(dot(V,normal)),4.86);
+// A mirrored camera supplies the needles, moving courier, cloud edges
+// and the actual contours of each waterway. Project by direction so even the
+// outer part of a bank remains correct in the ripples during a turn.
+float weights=0.;
+float3 reflectedView=0.;
+float deviation=abs(p.z+MirrorPlane.z*p.x-MirrorPlane.y);
+[branch] if(MirrorPlane.x>.0001 && deviation<.635)
+{
+    // Beyond a few wavelengths each pixel covers several normals.
+    // Filter towards the mean slope and keep waves that point into
+    // the next crest from sampling the underside of the sky dome.
+    float3 axis=normalize(float3(MirrorPlane.z,0.,1.));
+    float3 meanRay=reflect(-V,axis);
+    float roughness=lerp(.83,.706,sea)*(1.-smoothstep(7.,86.,rangeToEye));
+    roughness=lerp(roughness,.921,still*(1.-smoothstep(25.,114.,rangeToEye)));
+    float3 projected=lerp(meanRay,reflection,roughness);
+    float vertical=dot(projected,axis);
+    projected+=axis*max(.007-vertical,0.);
+    float front=dot(projected,MirrorForward);
+    float2 offset=float2(dot(projected,MirrorRight),dot(projected,MirrorUp))/max(.001,front);
+    float edge=max(abs(offset.x),abs(offset.y));
+    // A swell is still part of the same surface at its crest.
+    float aligned=1.-smoothstep(.052+.251*sea,.292+.343*sea,deviation);
+    weights=aligned*MirrorPlane.x*smoothstep(.1,.32,front)*(1.-smoothstep(.426,.498,edge));
+    weights*=1.-smoothstep(63.,181.,rangeToEye);
+    weights*=.39+.61*smoothstep(-.064,.005,vertical);
+    float2 sampleUV=clamp(.5+offset,.002,.998);
+    float3 scene=Texture2DSampleLevel(Reflection,WavesSampler,sampleUV,0.).rgb;
+    reflectedView=min(scene,4.6)*lerp(float3(.782,.889,.96),float3(.53,.716,.876),sea);
+}
+// Off the edge of the reflected view fall back to the survey. A ray
+// is still needed when a summit might be hiding a specular highlight.
+bool probe=weights<.998 || sun>.923;
+// Use the same angular cloud atlas, drift and sunlight as the visible
+// sky. Filter at a coarser level to account for the ripples in each pixel.
+float3 dir=reflection;
+float3 sunDir=normalize(float3(.545,-.733,.407));
+float halo=sun;
+float altitude=max(0.,p.z);
+float high=smoothstep(610.,1270.,altitude);
+float3 haze=float3(.39,.604,.884);
+float3 dome=lerp(float3(.183,.417,.81),sky,.41);
+float2 cloudOrigin=p.xy;
+float mip=3.37+.84*longWave;
+float clearSun=1.;
+[branch] if(probe && dir.z<.667 && fresnel>.012)
+{
+/* REFLECTED_BANKS */
+}
+sky=lerp(sky,dome,.891*smoothstep(.012,.097,fresnel));
+// A reflection probe that follows the contours. Exponentially spaced steps
+// cover both banks at low altitude and the skyline hundreds of metres away.
+// Diffuse lighting and distant shadows come from the same map as the valley.
+float2 ray=normalize(reflection.xy+.00001);
+float grade=max(.003,reflection.z)/max(.02,length(reflection.xy));
+float2 hitUV=float2(.5,.5);
+float range=2.5;
+float hit=0.;
+float farHit=0.;
+[branch] if(probe && grade<2.28 && extent<2920.)
+{
+    [loop] for(int l=0;l<17;++l)
+    {
+        float2 at=(p.xy+ray*range)/5122.+.5;
+        if(any(abs(at-.5)>.499)) break;
+        float z=Texture2DSampleLevel(DepthGrid,DepthGridSampler,at,0).r*1638.375-96.;
+        float dy=z-p.z-.17-grade*range;
+        float blocked=smoothstep(-.31,.31,dy/(1.+.024*range));
+        if(blocked>hit)
+        {
+            hitUV=at;
+            farHit=range;
+            hit=blocked;
+            if(hit>.96)break;
+        }
+        range=range*1.441+1.6;
+    }
+}
+float4 rock=Texture2DSampleLevel(Land,LandSampler,hitUV,2.3+.0017*farHit);
+float3 mirror=lerp(rock.rgb*float3(.28,.412,.516)+float3(.002,.015,.031),
+                  float3(.188,.344,.591),1.-exp(-.000524*farHit));
+// The height survey cannot see through the span. Intersect the reflected
+// ray with its distance volume only when the ray enters the local box.
+// Each texel carries two adjacent slices of that volume.
+float2 gateDelta=p.xy-GateOrigin.xy;
+[branch] if(probe && dot(gateDelta,gateDelta)<731.*731. && p.z<71. && sea>.6)
+{
+    float2 tangent=float2(cos(GateOrigin.z),sin(GateOrigin.z));
+    float2 across=float2(-tangent.y,tangent.x);
+    float3 o=float3(dot(gateDelta,across),dot(gateDelta,tangent),p.z);
+    float3 look=float3(dot(dir.xy,across),dot(dir.xy,tangent),max(.0007,dir.z));
+    float3 inv=(2.*step(0.,look)-1.)/max(.000021,abs(look));
+    float3 entry=(float3(-84.,-43.,-.57)-o)*inv;
+    float3 leave=(float3(84.,43.,73.)-o)*inv;
+    float3 lower=min(entry,leave),upper=max(entry,leave);
+    float at=max(.29,max(lower.x,max(lower.y,lower.z)));
+    float stop=min(upper.x,min(upper.y,upper.z));
+    if(hit>.73)stop=min(stop,farHit/max(.003,length(dir.xy)));
+    [loop] for(int k=0;k<25 && at<stop;++k)
+    {
+        float3 where=o+look*at;
+        float layer=max(0.,(where.z+.6)/1.2);
+        float slice=floor(layer);
+        float2 ij=float2(frac(slice*.125)*8.,floor(slice*.125));
+        float2 cells=where.xy/float2(.75,.825)+float2(128.5,64.5);
+        float2 atlasUV=ij*.125+cells/float2(2048.,1024.);
+        float4 bedrock=Texture2DSampleLevel(Gate,IslesSampler,atlasUV,0.);
+        float dist=(lerp(bedrock.r,bedrock.g,frac(layer))*255.-128.)*.125;
+        if(dist<.477)
+        {
+            float canopy=smoothstep(.65,.88,bedrock.a)*smoothstep(8.,28.,where.z);
+            float3 tint=lerp(float3(.066,.076,.087),float3(.133,.183,.071),canopy);
+            float3 reflected=tint*(.341+.889*bedrock.b)+float3(.001,.008,.018);
+            mirror=lerp(reflected,float3(.156,.31,.541),1.-exp(-.00073*at));
+            hit=1.;
+            break;
+        }
+        at+=max(.369,dist*.797);
+    }
+}
+// Continue the same ray on the survey of the outer ranges. Stop where
+// the ray would clear the highest peak. Keep it out of open sky.
+[branch] if(probe && hit<.96 && grade<1.61 && extent<8240.)
+{
+    float rayRange=extent<2550.?max(range,2330.-extent):12.;
+    [loop] for(int t2=0;t2<16;t2++)
+    {
+        float2 at=(p.xy+ray*rayRange)/16384.+.5;
+        if(any(abs(at-.5)>.4993)||rayRange*grade>1500.)break;
+        float4 target=Texture2DSampleLevel(Isles,IslesSampler,at,0);
+        float gap=target.r*1632.-64.-p.z-grade*rayRange;
+        float blocked=smoothstep(-2.7,3.1,gap/(1.+.016*rayRange));
+        if(blocked>hit)
+        {
+            hit=blocked;
+            float3 stone=float3(.029,.043,.078)+float3(.093,.143,.201)*target.a;
+            mirror=lerp(stone,float3(.218,.379,.61),1.-exp(-.000416*rayRange));
+            if(hit>.961)break;
+        }
+        rayRange=rayRange*1.464+5.612;
+    }
+}
+// Polarised blue sky reflections over the offshore channel. Let the
+// distant wave field merge with the haze, preserving brilliant sun glints.
+float3 sheen=sky*lerp(float3(1.,1.,1.),float3(.484,.728,.867),sea);
+float3 surface=lerp(sheen,mirror,hit);
+surface=lerp(surface,reflectedView,weights);
+float amount=lerp(.041+.713*fresnel+.129*fresh*(.37+.63*shallow),
+                   .172+.758*pow(1.-saturate(dot(V,normal)),2.67),still);
+float3 col=lerp(base,surface,amount);
+float occlusion=0.;
+[branch] if(extent<2360. && inlet<.9999)
+{
+    float metres=6.;
+    [unroll] for(int s=0;s<4;s++)
+    {
+        float2 at=(p.xy+float2(.596,-.803)*metres)/5122.+.5;
+        float hill=Texture2DSampleLevel(DepthGrid,DepthGridSampler,at,0).r*1638.375-96.;
+        occlusion=max(occlusion,smoothstep(.36,.543,(hill-p.z)/metres));
+        metres*=3.24;
+    }
+}
+float3 sunPoint=p;
+/* PROJECTION */
+occlusion=lerp(max(mountain,lerp(occlusion,beachLight.a,inlet)),shelf.b,distantEdge);
+float sunGlitter=lerp(16.2,7.87,longWave)*pow(sun,lerp(1520.,753.,longWave));
+float sprayLight=smoothstep(.607,.854,rind+.127*b.b)*smoothstep(.42,.73,teeth.b);
+float stria=pow(sun,22.)*broken;
+float flashes=(.037+.734*stria)*sprayLight*(.29+.71*inner);
+col+=float3(1.,.872,.704)*(.236*pow(sun,64.)+sunGlitter+flashes)*(1.-hit)*(.354+.646*clearSun);
+// A set rolls in, steepens, breaks, then drains away as a ragged,
+// aerated sheet. Warped distance to shore follows the headlands.
+float2 washOffset=.742*(a.rg-.5)+.431*(c.gr-.5)+.183*(cap.gr-.5);
+float margin=max(0.,d+.847*(a.b-.466)+.518*(c.a-.39)+.243*(teeth.a-.36));
+float reachWater=1.-smoothstep(.278,11.04,margin);
+// Coherent two-dimensional currents squeeze bubbles towards their
+// converging edges. The four channels hold density, aged filaments,
+// recent births and broad variation across the moving surface.
+float whiteZone=max(clipGrid*max(track.r,max(track.g,track.b)),harbours*reachWater);
+float4 rafts=float4(.46,.48,.44,.53);
+float2 driftUv=(mul(float2x2(.957,.29,-.29,.957),p.xy-surge)+
+    .59*(windBand.gr-.5)+.252*(a.gr-.5)+float2(.468,-.379)*Sec)*.125;
+float extentUV=max(length(ddx(driftUv)),length(ddy(driftUv)))*240.;
+float foamMip=clamp(log2(max(.83,extentUV*.78)),0.,2.86);
+[branch] if(whiteZone>.003 && rangeToEye<368.)
+{
+    float tick=frac(Sec*.25)*64.;
+    float f=floor(tick);
+    float g=f>=63.?0.:f+1.;
+    float2 inset=(8.+240.*frac(driftUv))/256.;
+    float2 now=(float2(fmod(f,8.),floor(f*.125))+inset)*.125;
+    float2 latter=(float2(fmod(g,8.),floor(g*.125))+inset)*.125;
+    float4 film=lerp(Texture2DSampleLevel(Bubbles,WavesSampler,now,foamMip),
+                     Texture2DSampleLevel(Bubbles,WavesSampler,latter,foamMip),frac(tick));
+    rafts=lerp(rafts,film,(1.-smoothstep(8.,29.,extentUV))*(1.-smoothstep(142.,368.,rangeToEye)));
+}
+float coastTime=margin*1.572+Sec*2.173+2.117*a.b+.856*b.r+.61*broad.r;
+float phaseIn=sin(coastTime);
+float runUp=.54+.46*cos(.533*coastTime+.973*a.r+1.046*windBand.b);
+float breaker=smoothstep(.21,.926,phaseIn)*reachWater*sea*(.57+.597*runUp);
+float net=smoothstep(.162,.85,.512*a.a+.541*b.a+.493*c.a);
+float dryEdge=saturate((.924+1.384*runUp-margin)*.714);
+float cloudFoam=smoothstep(.24,.75,.47*a.b+.32*b.b+.26*teeth.a+.19*net-.146);
+float surf=saturate(dryEdge*(.43+.45*cloudFoam)+breaker*(.086+.742*cloudFoam)+
+                     reachWater*reachWater*cloudFoam*(.28+.64*net));
+surf*=1.-smoothstep(2.33,10.4,margin);
+// Rafts of small bubbles drift away from the swash. A thin front
+// overtakes the broken edge of the previous train. Break up the sheet
+// with the short cross chop, keeping gaps of clear water between jets.
+float disorder=.331*cap.b+.487*teeth.a+.343*b.b+.373*c.a-.681;
+float seal=smoothstep(.219,.832,.68*rafts.g+.304*rafts.r+.19*rafts.b+.272*net-.179);
+float toeWater=margin+disorder*.61+.949*(rafts.a-.51)+.64*(rafts.r-.47);
+float breakLine=1.-smoothstep(.67,10.83+.923*disorder,toeWater);
+float neck=1.-smoothstep(.13,1.31+1.614*flood+disorder,toeWater);
+float ravel=smoothstep(.124,.794,.557*c.a+.417*teeth.b+.381*cap.a+.241*b.b-.319);
+float holes=smoothstep(.083,.631,.43*c.a+.57*cap.b+.319*net+.236*teeth.a-.34);
+float fringe=smoothstep(.127,.673,roller+.214*disorder)*breakLine;
+float spent=breakLine*breakLine*flood*seal;
+float foamLine=(.21+.56*boil)*neck*(.47+.59*ravel+.29*seal)+.43*spent;
+float raft=saturate(.093+.77*rafts.r+.328*seal+.37*holes+.114*disorder-.224);
+foamLine+=breakLine*(.583*boil*net*raft+.46*seal*holes*(1.-flood));
+foamLine+=fringe*(.151+.82*boil)*(.039+.822*raft+.494*rafts.b);
+foamLine+=breakLine*rafts.b*seal*.743*(.48+.52*flood);
+foamLine*=1.-.697*smoothstep(.37,.891,1.-rafts.r)*smoothstep(.17,2.37,margin);
+surf=lerp(surf,saturate(foamLine),harbours);
+breaker=lerp(breaker,fringe*(.387+.68*boil),harbours);
+// Shallow rock shoes deflect incoming rollers. The high-resolution mask
+// comes from the same blocks as collision, spray and the visible outcrops.
+float2 reefUV=(coastCoord+washOffset)/shoreSize;
+float reef=Texture2DSampleLevel(Reefs,ReefsSampler,saturate(reefUV),0.).r;
+float impact=sin(2.173*Sec+.421*p.x+.169*p.y+1.134*reef);
+impact=lerp(impact,clamp(strike,-1.,1.),harbours);
+float energy=reef*(.16+.437*smoothstep(-.93,.986,impact)+.343*cloudFoam);
+energy*=lerp(1.,.62+.617*boil,harbours);
+surf=max(surf,saturate(energy+.287*net*reef));
+col=lerp(col,float3(.012,.149,.159),.687*reef);
+col+=sea*(.44*breaker+.19*reachWater*cloudFoam)*float3(.032,.143,.129);
+col+=harbours*breakLine*(.139+.491*roller+.49*boil)*(.489+.37*holes+.27*raft)*float3(.019,.163,.148);
+float shoreWash=saturate(1.-d*.396+.526*(a.b-.57));
+float riverLace=shoreWash*shoreWash*(.016+.224*b.a+.133*b.b)*(.28+.64*net);
+float froth=lerp(riverLace,surf,sea);
+// Pressure pillows at stones feed a longer wake, advected downhill. Let
+// submerged gravel show through clear gaps between the ribbons of bubbles.
+float2 lateral=float2(.83,.32);
+float4 flume=lerp(Texture2DSample(Waves,WavesSampler,stream*lateral+.337*c.rg),
+                  Texture2DSample(Waves,WavesSampler,chute*lateral+.337*c.rg),Flex);
+float streaks=smoothstep(.218,.932,.27*b.b+.46*flume.b+.352*c.b+.293*flume.a);
+float crests=riffle.g*(.16+.79*streaks)+riffle.a*streaks*.666;
+froth+=fresh*crests;
+float gravelLight=2.17*gravel.g+.483*streaks+.169;
+float transparentEdge=shallow*(1.-smoothstep(.014,3.86,depth));
+float3 shingles=gravel*float3(.611,.957,.911)*(.51+.379*gravelLight)+float3(.004,.048,.041);
+shingles*=1.+.74*focal*(radiance-1.);
+float refraction=lerp(.647,.135,saturate(fresnel*2.36));
+col=lerp(col,shingles,transparentEdge*fresh*refraction);
+col*=1.-fresh*(.49*riffle.r+.16*riffle.b);
+float jets=smoothstep(.024,.936,.39*b.b+.418*c.a+.31*a.b);
+// The aerated skin pulls into separate, faster ribbons above the pools.
+// A deeper green sheet remains visible between the streams of white water.
+float2 downhill=float2(chute.x*.193,(chute.y+Sec*2.717)*.019);
+float4 current=Texture2DSample(Waves,WavesSampler,downhill+.037*a.rg);
+float rush=smoothstep(.273,.791,current.b*.75+a.b*.25);
+float pocket=smoothstep(.231,.738,.537*current.r+.47*current.a+.269*a.b);
+float cascade=C.b*(.029+jets*.119+.176*c.b+.297*rush)*(.641+.39*pocket);
+col=lerp(col,float3(.021,.125,.153)*(.316+.776*current.b+.467*pocket),C.b*.767);
+float peak=smoothstep(.742,.954,rind+.144*b.b)*smoothstep(.41,.673,c.b)*(.14+.263*broken);
+peak+=fetch*smoothstep(.868,.994,spectrum.a)*smoothstep(.38,.79,rind)*.427;
+float bubbles=saturate(.196+.29*b.a+.53*c.a+.54*c.b+.176*teeth.a);
+float foam=saturate(froth+peak+cascade)*bubbles*(1.-.932*still);
+// In shadow do not let an unlit foam sheet cut a bright hard line
+// against the stone. The receding tongue exposes teal water at the foot.
+float drained=smoothstep(.624,.997,reef)*(.49+.221*net-.274*impact);
+float toe=(1.-smoothstep(-.06,.62,d+.143*(teeth.b-.5)));
+float undercut=sea*max(toe,1.-smoothstep(-.19,.842,depth));
+foam*=1.-saturate(.831*drained+.649*undercut);
+foam*=1.-.21*reachWater*(1.-smoothstep(.053,.516,c.a+.37*b.a+.15*net));
+foam=max(foam,distantEdge*(1.-smoothstep(1.,11.,beachDistance))*(.49+.31*windBand.g));
+/* ROCK_SECTIONS */
+col=lerp(col,float3(.714,.963,1.08),foam);
+float3 coolShade=lerp(float3(.334,.527,.688),float3(.189,.326,.477),inlet);
+float skyCut=saturate(beachLight.b*1.463)*inlet;
+float3 visibility=lerp(float3(1.,1.,1.),coolShade,occlusion);
+visibility*=1.-skyCut*(.26+.558*occlusion);
+// A patch of shaded water can still see sky in the opening of the
+// arch. Only the transmitted light and foam get the full local shade.
+col=col*visibility+weights*(1.-saturate(foam))*(1.-visibility)*amount*reflectedView*
+    lerp(float3(.48,.439,.382),float3(.284,.27,.224),sea);
+col+=harbours*occlusion*(1.-.674*skyCut)*(.047+.402*foam)*float3(.131,.218,.297);
+col*=1.-saturate(.281*reef+.391*undercut);
+// In shallow passes the sun casts a moving shadow. The darker body and
+// bright hat break up into tiny facets in the short-wave reflections.
+float3 courier=Skimmer-p;
+[branch] if(dot(courier,courier)<154. && courier.z>.083 && courier.z<10.)
+{
+    float3 chest=courier+float3(0.,0.,.374);
+    float2 shadow=chest.xy-sunDir.xy*chest.z/sunDir.z;
+    float2 forward=normalize(FlightAxis.xy+float2(.001,0.));
+    float2 side=float2(-forward.y,forward.x);
+    float softness=.137*chest.z;
+    float2 coordSun=float2(dot(shadow,forward),dot(shadow,side));
+    float body=1.-smoothstep(.181,.491+softness,length(coordSun*float2(.57,1.)));
+    float tail=1.-smoothstep(.082,.232+softness,length((coordSun-float2(1.39,0.))*float2(.41,1.)));
+    col*=1.-(.512*body+.286*tail)*exp(-.202*chest.z)*(1.-occlusion);
+    float3 hat=chest+float3(.321*forward,.346);
+    float mirrorBody=1.-smoothstep(.196,.412,length(chest-reflection*dot(reflection,chest)));
+    float mirrorHat=1.-smoothstep(.131,.286,length(hat-reflection*dot(reflection,hat)));
+    float3 suit=lerp(float3(.014,.041,.053),float3(.49,.182,.032),mirrorHat);
+    col=lerp(col,suit,(1.-weights)*.52*saturate(mirrorBody+mirrorHat)*smoothstep(-.016,.238,reflection.z));
+}
+// Unlit water sees the same direct-light mask as the hills around it.
+float2 sunFoot=p.xy-AirShift.xy-float2(1.339143,-1.803158)*p.z;
+float2 shadowMap=(sunFoot+float2(5900.,4100.))/10240.;
+float grey=Texture2DSampleLevel(CloudCover,WavesSampler,saturate(shadowMap),0.).r;
+col*=1.-grey*AirShift.z*(.28+.156*pow(sun,43.));
+float2 upper=shadowMap+(AirShift.xy-Cirrus.xy)/10240.;
+float cloudSoft=Texture2DSampleLevel(Penumbra,WavesSampler,saturate(upper),0.).r;
+cloudSoft*=1.-smoothstep(.442,.498,max(abs(upper.x-.5),abs(upper.y-.5)));
+col*=1.-cloudSoft*(.181+.26*pow(sun,43.));
+// The ocean closes on the same haze as the sky. Distance is radial from
+// the eye so a corner of the mesh cannot appear on the horizon.
+float3 farTint=lerp(float3(.35,.557,.805),float3(.258,.414,.682),smoothstep(650.,1300.,Eye.z*.01));
+float farHaze=smoothstep(2840.,14720.,length(p.xy-Eye.xy*.01));
+col=lerp(col,farTint,farHaze);
+// Broom wash is painted *on* the moving surface. This remains aligned at any
+// angle, including a turn at sea level, and never hovers above the waves.
+float torn=smoothstep(.17,.97,.439*b.b+.371*c.b+.28*cap.a+.43*teeth.a+.315*net-.206);
+float pockets=smoothstep(.19,.82,.48*c.a+.31*b.b+.421*flume.a+.211*teeth.b);
+float churn=track.g*(.347+.394*torn+.254*net+.213*pockets);
+float wings=track.b*saturate(.077+.26*b.a+.218*c.b+.271*pockets);
+float brokenRim=track.r*(.536+.578*torn+.189*bubbles+.311*pockets);
+float frosted=brokenRim*(.77+.226*rafts.g+.269*rafts.r)+track.g*(.051+.214*pockets+.113*net+.169*seal);
+float3 wakeLight=lerp(float3(1.,1.,1.),visibility,.729);
+col=lerp(col,float3(.129,.558,.672)*wakeLight,saturate(churn+wings)*clipGrid);
+float scatter=smoothstep(.139,.937,frosted)+.134*wings;
+return lerp(col,float3(.817,1.091,1.27)*wakeLight*(.793+.281*bubbles),saturate(scatter)*clipGrid);

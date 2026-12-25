@@ -1,0 +1,29 @@
+{
+  "seed": 3061,
+  "source_faces": 14115026,
+  "triangles": 51775,
+  "extents": [
+    0.9422809779644012,
+    0.44926711916923523,
+    0.9960501194000244
+  ],
+  "seconds": 104.48,
+  "peak_gib": 11.3,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Skerry",
+      "Torrent",
+      "Quartzite"
+    ],
+    "mode": "1536_cascade",
+    "seed": 3061,
+    "tokens": 104000,
+    "triangles": 53400,
+    "size": 4096,
+    "remesh": true,
+    "master": "Relief1",
+    "facade": 0,
+    "out": "Stone1"
+  }
+}

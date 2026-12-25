@@ -1,0 +1,15 @@
+// Near plants have their own tapered blade geometry. At longer ranges
+// use colour and coverage from the corresponding patch in the atlas.
+float4 bunch=Texture2DSample(Frond,FrondSampler,UV);
+float3 shade=lerp(float3(.646,.798,.811),float3(1.196,1.122,.783),Plant);
+float3 hues=C*shade;
+float2 p=Pos.xy*.01;
+float light=sin(p.x*.597+p.y*.281)+.6*sin(p.y*1.76-p.x*1.494);
+float3 swath=1.+float3(.129,.072,-.037)*light;
+float width=abs(UV.x-.5)*2.;
+float ridge=(1.-smoothstep(.043,.12,width))*.136+smoothstep(.85,.98,width)*.123;
+float strand=cos(UV.x*37.21+1.54*Plant);
+float clear=1.-smoothstep(.119,.728,fwidth(UV.x));
+float3 naturalColour=hues*swath*(.911+clear*(ridge+.049*strand));
+float3 image=hues*bunch.rgb*swath*float3(.862,.802,.748);
+return UV.y>.5?image:naturalColour;

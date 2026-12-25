@@ -1,0 +1,55 @@
+// Landmarks are on the bind surface. They move with the cheeks, jaw and
+// brows even when a feature crosses several different islands of UV0.
+float3 paint = Albedo;
+float2 q = Portrait * 360.;
+float edge = saturate(Facing.x);
+[branch] if (edge > .01 && max(abs(q.x - 180.), abs(q.y - 180.)) < 180.)
+{
+    // Carry the lash on the lower edge of the upper lid. Both lids move
+    // towards a curved seam. The lower lid has a shorter excursion.
+    bool other = q.x > 180.;
+    float3 eye = other ? EyeB : EyeA;
+    float2 sampleAt = q - eye.xy;
+    float x = sampleAt.x / eye.z;
+    float h = Shape.r;
+    float y = (sampleAt.y + x * (other ? Shape.g : -Shape.g)) / h;
+    float blink = saturate(Feeling.x);
+    [branch] if (blink > .004 && abs(x) < 1.52 && abs(y) < 1.64)
+    {
+        float c = saturate(1. - x*x);
+        float arc = sqrt(c);
+        float span = .33 + .966 * arc;
+        float closure = Shape.b < .5 ? .26 - .371 * c : .196 + .192 * c;
+        float top = lerp(-span, closure, blink);
+        float low = lerp(span, closure, blink);
+        float corner = smoothstep(1.40, 1.064, abs(x));
+        float hood = smoothstep(1.426, 1.03, abs(y)) * corner;
+        float over = max(smoothstep(top + .095, top - .09, y), smoothstep(low - .082, low + .061, y));
+        over = lerp(over, 1., smoothstep(.934, .998, blink));
+        float3 tone = other ? CoverB : CoverA;
+        float3 shade = tone * (.77 + .143 * c + .081 * saturate(y + .62));
+        float roll = y - top;
+        shade += tone * .068 * exp2(-21. * (roll + .354)*(roll + .354));
+        float crease = exp2(-17. * (roll + .138) * (roll + .138));
+        shade *= 1. - .133 * crease;
+        float opacity = smoothstep(0., .363, blink);
+        paint = lerp(paint, shade, edge * hood * opacity * over);
+        float lashes = smoothstep(.146 + .036 * arc, .035, abs(roll)) * smoothstep(1.178, .89, abs(x));
+        paint = lerp(paint, tone * float3(.082, .054, .057), lashes * opacity * edge);
+    }
+    // The lower lip and the corners are articulated joints. Only the
+    // sliver of shadow between them needs drawing as the mouth opens.
+    float openMouth = saturate(Feeling.y);
+    [branch] if (openMouth > .005 && Shape.b > .5 && abs(q.y - Lip.y) < 47.)
+    {
+        float u = (q.x - Lip.x) / Lip.z;
+        float mid = Lip.y - u*u * Shape.b;
+        float amount = saturate(1. - u*u*1.36);
+        float halfGap = amount * (.96 + openMouth * (5.47 - 1.32 * Feeling.z));
+        float shadow = smoothstep(halfGap + 1.08, halfGap - .6, abs(q.y - mid));
+        shadow *= amount * smoothstep(.0, .243, openMouth) * edge;
+        float3 inside = lerp(float3(.056,.005,.007), float3(.133,.018,.012), smoothstep(1., 5., q.y-mid));
+        paint = lerp(paint, inside, shadow);
+    }
+}
+return paint;

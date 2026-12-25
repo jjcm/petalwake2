@@ -1,0 +1,32 @@
+{
+  "seed": 2482,
+  "source_faces": 41851504,
+  "triangles": 61168,
+  "extents": [
+    0.2851734459400177,
+    0.2533966898918152,
+    0.999866247177124
+  ],
+  "seconds": 97.08,
+  "peak_gib": 14.09,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Schist",
+      "Sawcut",
+      "Splitwood",
+      "Bolts",
+      "Pinecone",
+      "BrookBed"
+    ],
+    "mode": "1536_cascade",
+    "seed": 2482,
+    "tokens": 118000,
+    "triangles": 63000,
+    "size": 4096,
+    "remesh": true,
+    "master": "Cache2",
+    "facade": 0,
+    "out": "Tryouts"
+  }
+}

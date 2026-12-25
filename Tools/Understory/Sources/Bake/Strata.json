@@ -1,0 +1,31 @@
+{
+  "seed": 1511,
+  "source_faces": 22183982,
+  "triangles": 60315,
+  "extents": [
+    0.8122479021549225,
+    0.8094501197338104,
+    0.9956481158733368
+  ],
+  "seconds": 145.68,
+  "peak_gib": 11.89,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Birch",
+      "Bonnets",
+      "Spire",
+      "Strata",
+      "Riven"
+    ],
+    "mode": "1536_cascade",
+    "seed": 1511,
+    "tokens": 104000,
+    "triangles": 61000,
+    "size": 4096,
+    "remesh": false,
+    "master": "Cache",
+    "facade": 0,
+    "out": "Bake"
+  }
+}

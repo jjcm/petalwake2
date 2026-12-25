@@ -1,0 +1,27 @@
+{
+  "seed": 122376,
+  "source_faces": 46052172,
+  "triangles": 155224,
+  "extents": [
+    0.9633824229240417,
+    0.4204753488302231,
+    0.8463903367519379
+  ],
+  "seconds": 100.53,
+  "peak_gib": 18.83,
+  "voxel": 0.0009765625,
+  "options": {
+    "names": [
+      "StonePine"
+    ],
+    "mode": "1024_cascade",
+    "seed": 122376,
+    "tokens": 44800,
+    "triangles": 157200,
+    "size": 4096,
+    "remesh": true,
+    "master": "Relief24",
+    "facade": 0,
+    "out": "Stone24"
+  }
+}

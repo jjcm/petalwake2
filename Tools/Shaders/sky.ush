@@ -1,0 +1,29 @@
+float3 dir=normalize(-V);
+float3 sunDir=normalize(float3(.545,-.733,.407));
+float altitude=max(0.,Eye.z*.01);
+float high=smoothstep(610.,1270.,altitude);
+float2 ray=mul(float2x2(.74,.673,-.673,.74),dir.xy);
+float3 s=float3(ray+Sec*.000054*float2(.32,.11),max(.018,.151+dir.z*1.24));
+float3 measured=TextureCubeSample(Env,EnvSampler,s).rgb;
+float3 haze=lerp(float3(.39,.604,.884),float3(.374,.572,.834),high);
+float3 scattered=lerp(float3(.23,.515,1.08),float3(.042,.155,.435),pow(saturate(dir.z*1.38),.71));
+float3 dome=lerp(scattered,min(measured*float3(.69,.991,1.51),5.3),.261-.146*high);
+dome*=lerp(float3(.933,.939,.982),float3(.422,.357,.719),high);
+float halo=saturate(dot(sunDir,dir));
+dome+=float3(1.,.563,.345)*(.328*pow(halo,12.)+1.043*pow(halo,122.));
+float2 cloudOrigin=Eye.xy*.01;
+float mip=max(0.,log2(max(.0001,length(ddx(dir))+length(ddy(dir)))*863.));
+// Thin, wind-sheared cirrus are at a much greater altitude than the banks.
+// The two noise scales bend together along the high altitude wind.
+float2 highRay=cloudOrigin+dir.xy*max(1330.,3092.-altitude)/max(.047,dir.z+.018);
+float2 swept=mul(float2x2(.637,-.771,.771,.637),highRay-float2(11.31,-4.94)*Sec);
+float2 weather=swept*.000116;
+float4 icePatch=Texture2DSample(Waves,WavesSampler,weather*.319);
+float4 veil=Texture2DSample(Waves,WavesSampler,weather*float2(.37,1.03)+.146*(icePatch.gb-.5));
+float2 ice=weather*float2(.57,3.94)+.136*veil.rg;
+ice.y+=.201*sin(weather.x*4.3+weather.y*1.91)+.527*(icePatch.r-.5);
+float4 fibre=Texture2DSample(Waves,WavesSampler,ice);
+float wisps=smoothstep(.414,.714,.37*veil.b+.224*fibre.g+.146*fibre.b+.26*icePatch.b);
+wisps*=smoothstep(.034,.283,dir.z)*(.169+.299*high);
+dome=lerp(dome,float3(.587,.702,1.1)+float3(2.17,1.609,.913)*pow(halo,14.),wisps);
+float clearSun=1.;

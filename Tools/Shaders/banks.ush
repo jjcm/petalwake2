@@ -1,0 +1,37 @@
+// Bake two continuous rings into one panorama. Reproject the current eye
+// onto each cylindrical band so that the closer sky has more parallax.
+// The reflected ray in Tide uses the same calculation at its water sample.
+float horizontal=max(.0001,length(dir.xy));
+float2 radial=dir.xy/horizontal;
+float tangent=dir.z/horizontal;
+float2 windShift=Cirrus.xy;
+float2 source=cloudOrigin-windShift;
+float intoSky=dot(source,radial);
+float sideways=max(0.,dot(source,source)-intoSky*intoSky);
+[unroll] for(int layer=0;layer<2;layer++)
+{
+    float farLayer=1.-float(layer);
+    float radius=layer==0?14700.:6130.;
+    float limit=layer==0?.641:1.11;
+    float travel=sqrt(max(.01,radius*radius-sideways))-intoSky;
+    float2 anchor=source+radial*travel;
+    float above=atan2(altitude+tangent*travel,radius);
+    float y=(limit-above)/(limit+.037);
+    float u=atan2(anchor.y,anchor.x)*.159154943+.5;
+    float2 uv=float2(u,.5*(float(layer)+clamp(y,.016,.984)));
+    float4 cloud=Texture2DSampleLevel(Banks,BanksSampler,uv,clamp(mip+.32*farLayer,0.,5.));
+    float alpha=cloud.a*smoothstep(.001,.027,y)*(1.-smoothstep(.965,.997,y));
+    float3 floorLight=lerp(float3(.107,.186,.347),float3(.082,.109,.305),high);
+    float3 upperLight=lerp(float3(.632,.776,1.024),float3(.532,.511,.864),high);
+    float3 shade=lerp(floorLight,upperLight,sqrt(cloud.g)*(.481+.519*cloud.g));
+    float3 direct=lerp(float3(1.621,1.346,1.115),float3(2.139,1.361,1.04),high);
+    float forward=pow(halo,6.);
+    float core=pow(halo,40.);
+    float3 scatter=float3(1.,.722,.481)*(.287+forward*2.43+core*6.76);
+    float3 illumination=shade+cloud.r*direct+cloud.b*scatter;
+    float atmospheric=lerp(.069,.312,farLayer)+.143*(1.-smoothstep(.006,.236,dir.z));
+    illumination=lerp(illumination,haze,atmospheric);
+    illumination+=float3(1.,.739,.604)*core*(.081+.48*cloud.g);
+    dome=lerp(dome,illumination,alpha);
+    clearSun*=1.-.975*alpha;
+}

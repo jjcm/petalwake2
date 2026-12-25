@@ -1,0 +1,14 @@
+// Metric bark is wrapped around the branch with negative V. Other
+// untextured faces are small strokes of geometry such as fern leaves.
+float stem=1.-step(-.5,UV.y);
+float blade=step(.0025,UV.y);
+float3 grain=Texture2DSample(Bark,BarkSampler,UV+float2(Plant,Plant*.27)).rgb;
+float3 trunk=C*clamp(grain*float3(4.01,5.81,9.21)+.103,.14,2.02);
+float3 needle=C*b.rgb*float3(.86,.78,.67);
+float3 tint=lerp(float3(.688,.778,.922),float3(1.22,1.127,.88),Plant);
+needle*=lerp(float3(1.,1.,1.),tint,.7*blade);
+float3 p=Pos*.01;
+float clump=sin(dot(p,float3(1.84,2.18,1.17))+.8*sin(p.x*3.281))+.62*cos(p.y*4.27-p.x*2.14);
+float snow=smoothstep(615.,667.,p.z)*smoothstep(.11,.89,clump*.39+b.g*.87+Plant*.35);
+float3 frost=lerp(float3(.42,.56,.68),float3(.942,.964,.99),saturate(b.g*2.12));
+return lerp(lerp(needle,frost,snow*blade),trunk,stem);

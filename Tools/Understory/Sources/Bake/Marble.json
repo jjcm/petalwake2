@@ -1,0 +1,28 @@
+{
+  "seed": 326480,
+  "source_faces": 10170620,
+  "triangles": 61690,
+  "extents": [
+    0.766395777463913,
+    0.36422422528266907,
+    0.9998462498188019
+  ],
+  "seconds": 118.33,
+  "peak_gib": 8.05,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Marble",
+      "Sawcut"
+    ],
+    "mode": "1536_cascade",
+    "seed": 326480,
+    "tokens": 104000,
+    "triangles": 62660,
+    "size": 4096,
+    "remesh": true,
+    "master": "Relief9",
+    "facade": 0,
+    "out": "Stone9"
+  }
+}

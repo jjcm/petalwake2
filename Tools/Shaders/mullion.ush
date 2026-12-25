@@ -1,0 +1,53 @@
+// Front elevation of the recovered shutter assembly. The latch, iron
+// and glass keep their reconstructed silhouettes and original colours.
+float2 loc=localMark;
+float2 uv=.5+float2(loc.x/2.56,(.802-loc.y)/1.92);
+float2 dx=ddx(uv),dy=ddy(uv);
+float3 restored=Texture2DSampleGrad(Grain,GrainSampler,uv,dx,dy).rgb;
+float3 low=Texture2DSampleLevel(Grain,GrainSampler,uv,3.8).rgb;
+float3 WS=Pos*.01;
+float area=max(1.e-11,length(cross(ddx(WS),ddy(WS))));
+float projected=abs(dx.x*dy.y-dx.y*dy.x)*4.9152;
+float face=smoothstep(.414,.863,projected/area);
+float mask=face*(1.-smoothstep(.0011,.0065,max(length(dx),length(dy))));
+float2 rel=loc-float2(-.039,.805);
+float red=smoothstep(1.93,3.21,pigment.r/(.003+pigment.g))*smoothstep(.505,.63,abs(rel.x));
+float3 wood=lerp(pigment,HousePaint*dot(pigment,float3(.726,.52,.21)),red*.94);
+float3 ratio=clamp((restored+.024)/(low+.024),.49,1.738);
+// The recovered panes have unequal heights. Keep the old irregular lead
+// lines, including the small lip where each pane meets its muntin.
+float2 margin=float2(.413,.431)-abs(rel);
+float fromBar=min(abs(rel.x),min(abs(rel.y-.166),abs(rel.y+.131)));
+float dist=min(min(margin.x,margin.y),fromBar-.013);
+float glass=smoothstep(-.009,.013,dist)*face*smoothstep(.012,.065,pigment.g);
+float3 normal=normalize(Parameters.TangentToWorld[2]);
+float3 outward=normalize(cross(ddy(WS),ddx(WS))+normal*1.e-10);
+outward*=dot(outward,V)<0.?-1.:1.;
+// View through two separate planes. Broad folds fall in front of the
+// lamp further inside. Small deviations in the glass bend reflected sky
+// without letting a single scanned triangle tilt the entire room.
+float3 n=normalize(lerp(outward,normal*sign(dot(normal,V)),.61));
+float facing=saturate(dot(n,V));
+float2 angle=float2(-dot(V,cross(n,float3(0.,0.,1.))),V.z)/max(.16,facing);
+float2 w=float2(rel.x,-rel.y);
+float2 cloth=w+.093*angle;
+float fold=sin(74.*cloth.x+1.39*sin(4.3*cloth.y)+.12*sin(167.*cloth.x));
+float hem=1.-smoothstep(.011,.022,abs(cloth.y-.297+.012*fold));
+float foldWidth=.28+.048*fold+.087*cos(4.56*cloth.y);
+float curtain=smoothstep(foldWidth-.032,foldWidth+.018,abs(cloth.x));
+float2 lamp=w+.423*angle-float2(.109,.05);
+float3 honey=float3(1.,.459,.148);
+float3 bright=honey*(.347+.722/(.79+dot(lamp,lamp)*6.));
+float3 drape=float3(.706,.317,.104)*(.979+.22*fold+.321*hem);
+float3 interior=lerp(bright,drape,curtain)*(.69+.31*smoothstep(.001,.074,dist));
+float3 ray=reflect(-V,n);
+ray.xy=mul(float2x2(.74,.673,-.673,.74),ray.xy);
+float3 clouds=TextureCubeSampleLevel(Glazing,GlazingSampler,float3(ray.xy,max(.05,.132+1.27*ray.z)),2.).rgb;
+float horizon=smoothstep(.072,.291,ray.z+.057*sin(ray.x*25.)+.066*cos(ray.y*17.));
+float3 outside=lerp(float3(.081,.122,.096),min(clouds,2.7)*float3(.558,.817,1.12),horizon);
+float gleam=.078+.613*pow(1.-facing,3.71);
+Glow=glass*lerp(interior*(.815+.51*pigment.g),outside,gleam);
+Polish=lerp(.721-Glint*.271,.175,glass);
+Glint*=.73*(1.-glass);
+float3 extra=lerp(1.,ratio,mask*GrainStrength.r*(1.-glass*.611));
+float3 substrate=wood*float3(.822,.796,.791)*exposure*(1.-.824*glass);

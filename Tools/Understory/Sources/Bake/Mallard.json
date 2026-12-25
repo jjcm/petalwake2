@@ -1,0 +1,28 @@
+{
+  "seed": 2731,
+  "source_faces": 8252022,
+  "triangles": 59857,
+  "extents": [
+    0.4280638098716736,
+    0.540624350309372,
+    0.9983374178409576
+  ],
+  "seconds": 61.0,
+  "peak_gib": 6.25,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Duckling",
+      "Mallard"
+    ],
+    "mode": "1536_cascade",
+    "seed": 2731,
+    "tokens": 104000,
+    "triangles": 61700,
+    "size": 4096,
+    "remesh": true,
+    "master": "Relief17",
+    "facade": 0,
+    "out": "Stone17"
+  }
+}

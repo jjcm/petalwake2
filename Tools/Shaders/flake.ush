@@ -1,0 +1,13 @@
+// Use the standing plant's pigment, veins and translucent margins when
+// the flower loses a petal. As it recedes, fade out the atlas well
+// before the mip can start pulling pigment from an adjacent species.
+float4 tissue=Texture2DSample(Tissue,TissueSampler,(UV-float2(0.,1.))*float2(.25,.125));
+float detail=1.-smoothstep(.074,.368,length(fwidth(UV)));
+float2 a=frac(UV);
+float leaf=step(4.,UV.y);
+float edge=smoothstep(.328,.47,abs(a.x-.5));
+float tip=smoothstep(.683,.961,a.y);
+float3 light=lerp(float3(1.,.819,.628),float3(.86,.987,.47),leaf);
+float3 rim=light*(edge+.48*tip)*(.116-.053*leaf);
+float3 paint=C*(1.128+1.34*(tissue.b-.486)+.43*(.531-tissue.a));
+return lerp(C*1.13,paint+rim,detail);

@@ -1,0 +1,27 @@
+// Each tile is the integral through a moving column from two different
+// viewpoints. Keep integrated sunlight separate from extinction. Both
+// quantities survive linear interpolation in space, time and mip level.
+float tick=clamp(Puff.x,0.,62.999);
+float frame=floor(tick);
+float2 cell=float2(fmod(frame,8.),floor(frame*.125));
+float2 next=float2(fmod(frame+1.,8.),floor((frame+1.)*.125));
+float2 st=(8.+240.*UV)/256.;
+float4 f0=Texture2DSample(Vortex,VortexSampler,(cell+st)*.125);
+float4 f1=Texture2DSample(Vortex,VortexSampler,(next+st)*.125);
+float4 both=lerp(f0,f1,frac(tick));
+float2 cloud=lerp(both.rg,float2(both.b,1.-both.a),Puff.y);
+float light=saturate(cloud.y/max(.018,cloud.x));
+float sun=saturate(dot(-V,normalize(float3(.545,-.733,.407))));
+float forward=.763*pow(sun,3.)+1.84*pow(sun,19.);
+Thickness=Flex*smoothstep(.002,.182,cloud.x)*cloud.x;
+// The long chase boom can look along ten metres of dense dust. Reduce
+// the optical depth on the narrow cone from the eye to the courier.
+// A per-pixel falloff preserves the eddies on either side in an orbit.
+float range=length(ToSaddle);
+float wide=smoothstep(5.3,11.4,range);
+float3 radius=ToSaddle-dot(ToSaddle,V)*V;
+float clearance=length(radius*float3(1.,1.,.672));
+float courierMask=1.-smoothstep(.47+.13*wide,1.41+.943*wide,clearance);
+Thickness*=1.-courierMask*(.278+.677*wide);
+Thickness*=1.-.384*wide;
+return C*((.559+1.226*light)+(.237+.76*light)*forward*float3(1.,.893,.69));

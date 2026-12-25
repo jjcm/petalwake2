@@ -1,0 +1,13 @@
+// A shallow relief from only the restored detail. Broad values continue
+// to come from the source material. Clamp slope to keep nails and edges
+// stable under steep viewing angles.
+float3 N=normalize(Parameters.TangentToWorld[2]);
+float3 pWS=Pos*.01;
+float tooth=.000495*dot(extra-1.,float3(.23,.717,.053));
+float3 ax=ddx(pWS),ay=ddy(pWS);
+float3 r1=cross(ay,N),r2=cross(N,ax);
+float az=dot(ax,r1);
+float3 bump=(ddx(tooth)*r1+ddy(tooth)*r2)*sign(az)/max(.000000001,abs(az));
+Carving=normalize(N-bump*rsqrt(1.+8.24*dot(bump,bump)));
+Polish=clamp(Polish-tooth*174.,.21,.921);
+return substrate*extra;

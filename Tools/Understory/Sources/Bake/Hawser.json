@@ -1,0 +1,32 @@
+{
+  "seed": 1763,
+  "source_faces": 35684070,
+  "triangles": 73647,
+  "extents": [
+    0.9910695850849152,
+    0.24077850580215454,
+    0.9459626078605652
+  ],
+  "seconds": 219.02,
+  "peak_gib": 17.76,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Kingfisher",
+      "Hawser",
+      "Creel",
+      "Netting",
+      "Piling",
+      "QuayCase"
+    ],
+    "mode": "1536_cascade",
+    "seed": 1763,
+    "tokens": 104000,
+    "triangles": 77900,
+    "size": 4096,
+    "remesh": false,
+    "master": "Relief11",
+    "facade": 0,
+    "out": "Stone11"
+  }
+}

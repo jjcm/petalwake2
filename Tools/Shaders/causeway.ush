@@ -1,0 +1,29 @@
+// Pitched stone, rounded foot-worn steps and foundation courses. The
+// joint planting is driven by the same 2.3 m survey as the visible path.
+float paving=1.-step(.5,Flex);
+float blocks=step(.842,Flex);
+float tread=saturate(Flex*2.44);
+float3 path=Texture2DSample(Court,CourtSampler,UV).rgb;
+float3 basal=Texture2DSample(Crag,CragSampler,UV*1.683).rgb;
+float3 dressed=Texture2DSample(Cut,CutSampler,UV).rgb;
+float2 a=UnpackNormalMap(Texture2DSample(CourtN,CourtNSampler,UV)).xy;
+float2 b=UnpackNormalMap(Texture2DSample(CragN,CragNSampler,UV*1.683)).xy;
+float2 d=UnpackNormalMap(Texture2DSample(CutN,CutNSampler,UV)).xy;
+float3 warm=path*float3(1.67,1.97,2.24);
+float3 mottled=lerp(float3(.217,.187,.152),basal*float3(1.33,1.23,1.42),.78);
+float3 plinth=dressed*float3(1.28,1.46,2.23);
+float3 rock=lerp(mottled,plinth,blocks);
+float3 face=lerp(rock,warm*clamp(.81+.93*basal,.748,1.29),paving);
+float worn=paving*tread*smoothstep(.074,.201,path.r);
+face+=worn*float3(.037,.033,.029);
+Polish=clamp(.858-.216*worn-.123*(1.-paving)*(1.-blocks)+.184*(basal.g-.19),.403,.948);
+float3 n=normalize(Parameters.TangentToWorld[2]);
+n*=dot(n,V)<0?-1.:1.;
+float3 du=ddx(passing),dv=ddy(passing);
+float2 dx=ddx(UV),dy=ddy(UV);
+float3 rx=cross(dv,n),ry=cross(n,du);
+float3 t=rx*dx.x+ry*dy.x,h=rx*dx.y+ry*dy.y;
+float f=rsqrt(max(1.e-10,max(dot(t,t),dot(h,h))));
+float2 tooth=lerp(lerp(b*.57,d*.95,blocks),a*.89+b*.156,paving)*(1.-.247*worn);
+Patina=normalize(n+f*(t*tooth.x+h*tooth.y));
+return face*C*shadowFoot;

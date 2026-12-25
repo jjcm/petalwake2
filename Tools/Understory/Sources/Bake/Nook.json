@@ -1,0 +1,29 @@
+{
+  "seed": 15772,
+  "source_faces": 24318474,
+  "triangles": 85032,
+  "extents": [
+    0.9966946840286255,
+    0.20470066368579865,
+    0.7419020235538483
+  ],
+  "seconds": 116.6,
+  "peak_gib": 18.53,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Nook",
+      "Redbreast",
+      "Edelweiss"
+    ],
+    "mode": "1536_cascade",
+    "seed": 15772,
+    "tokens": 81200,
+    "triangles": 88600,
+    "size": 4096,
+    "remesh": true,
+    "master": "Relief25",
+    "facade": 0,
+    "out": "Stone25"
+  }
+}

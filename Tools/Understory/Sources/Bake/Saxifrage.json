@@ -1,0 +1,30 @@
+{
+  "seed": 1845,
+  "source_faces": 24553232,
+  "triangles": 79546,
+  "extents": [
+    0.9887568354606628,
+    0.43326131999492645,
+    0.9287627935409546
+  ],
+  "seconds": 160.94,
+  "peak_gib": 13.2,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Rootbank",
+      "Moraine",
+      "Fluting",
+      "Saxifrage"
+    ],
+    "mode": "1536_cascade",
+    "seed": 1845,
+    "tokens": 104000,
+    "triangles": 81200,
+    "size": 4096,
+    "remesh": false,
+    "master": "Relief12",
+    "facade": 0,
+    "out": "Stone12"
+  }
+}

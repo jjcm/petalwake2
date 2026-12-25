@@ -1,0 +1,38 @@
+// Sheets of old granular snow, slightly blue at their melting edges.
+float2 d=UV+.015*sin(UV.yx*3.44+sin(UV*1.78));
+float soft=Texture2DSample(Snow,SnowSampler,d).g;
+float crust=Texture2DSample(Snow,SnowSampler,d.yx*3.384).r;
+float rough=saturate(.66*(soft-.41)+.6*(crust-.37)+.49);
+float3 bounce=lerp(float3(.73,.83,.93),float3(1.,1.,1.),Flex);
+float2 ice=UnpackNormalMap(Texture2DSample(IceN,IceNSampler,UV)).xy;
+float2 shard=UnpackNormalMap(Texture2DSample(IceN,IceNSampler,UV.yx*3.384)).yx;
+float2 tooth=(ice-.46*shard)*(.38+.37*(1.-Flex));
+float3 nearSnow=passing-SnowOrigin;
+float2 field=.5+SnowAxis.z*float2(dot(nearSnow.xy,SnowAxis.xy),
+                                 dot(nearSnow.xy,float2(-SnowAxis.y,SnowAxis.x)));
+float fieldStep=max(length(ddx(field)),length(ddy(field)))*4096.;
+float quiet=1.-smoothstep(2.44,16.8,fieldStep);
+float stamp=.0;
+float bank=.0;
+// The yard, roof and log stacks share this surface. Restrict prints to
+// the floor and ease out before the edge of the relief map.
+[branch] if(quiet>0. && nearSnow.z<1.08 && all(abs(field-.5)<.499))
+{
+    float2 da=float2(1./4096.,0.);
+    float strength=quiet*(1.-smoothstep(.451,.497,max(abs(field.x-.5),abs(field.y-.5))));
+    stamp=Texture2DSampleLevel(Imprints,ImprintsSampler,field,0).r*strength;
+    float l=Texture2DSampleLevel(Imprints,ImprintsSampler,field-da.xy,0).r;
+    float r=Texture2DSampleLevel(Imprints,ImprintsSampler,field+da.xy,0).r;
+    float up=Texture2DSampleLevel(Imprints,ImprintsSampler,field-da.yx,0).r;
+    float down=Texture2DSampleLevel(Imprints,ImprintsSampler,field+da.yx,0).r;
+    // A concave edge shades the inner face while a ridge of loose
+    // grains catches light around a boot. Old tracks have less relief.
+    float2 slope=float2(r-l,down-up)*strength;
+    bank=saturate(max(max(l,r),max(up,down))*strength-stamp);
+    tooth=tooth*(1.-.65*stamp)+slope*(.961+.276*crust);
+}
+Frost=normalize(float3(tooth,1.));
+Slick=lerp(.38+.39*Flex,.27+.146*rough,stamp);
+float3 tread=lerp(float3(.39,.41,.46),float3(.411,.545,.683),Flex);
+float3 tone=lerp(bounce,tread,stamp)+bank*float3(.154,.139,.107);
+return C*tone*clamp(.81+.33*rough,.64,1.01)*shadowFoot;

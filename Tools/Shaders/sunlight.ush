@@ -1,0 +1,28 @@
+// Same orthographic basis as SunRaster.h, measured in metres.
+// Keep 254 m of dynamic cascades for the rider and nearby silhouettes.
+// A small depth fade lets them handle contact shadow without self-shadow
+// stripes at a grazing angle. Empty rays stay lit.
+float2 sunPlane=float2(dot(sunPoint,float3(.8028174752,.5962248750,0.)),
+                      dot(sunPoint,float3(-.2425065042,.3265352849,.9135454576)));
+float2 castPos=(sunPlane+float2(3712.,1536.))/1.8125;
+float sunDepth=dot(sunPoint,float3(.5446785263,-.7334102578,.4067366431))+4096.;
+float mountain=0.;
+[branch] if(all(castPos>1.) && all(castPos<float2(4095.,2047.)))
+{
+    float2 subsample=frac(castPos)-.5;
+    float2 minus=.5*(.5-subsample)*(.5-subsample);
+    float2 plus=.5*(.5+subsample)*(.5+subsample);
+    float2 centre=1.-minus-plus;
+    float2 taps[3]={minus,centre,plus};
+    float2 texel=float2(1./4096.,1./2048.);
+    float2 origin=floor(castPos)-.5;
+    [unroll] for(int qy=0;qy<3;++qy)
+    {
+        [unroll] for(int qx=0;qx<3;++qx)
+        {
+            float2 uvShadow=(origin+float2(qx,qy))*texel;
+            float nearSun=Texture2DSampleLevel(RidgeDepth,RidgeDepthSampler,uvShadow,0.).r*8191.875;
+            mountain+=taps[qx].x*taps[qy].y*smoothstep(11.,54.,nearSun-sunDepth);
+        }
+    }
+}

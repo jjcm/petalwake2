@@ -1,0 +1,733 @@
+[
+  {
+    "asset": "Gneiss",
+    "meters": [
+      2.94,
+      1.89,
+      1.48
+    ],
+    "faces": 67834,
+    "original": 16978844,
+    "source": 69593,
+    "islands": 158,
+    "loose_vertices": 1200,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10833972,
+    "sections": 37
+  },
+  {
+    "asset": "Schist",
+    "meters": [
+      4.08,
+      2.12,
+      1.45
+    ],
+    "faces": 57087,
+    "original": 12984390,
+    "source": 57124,
+    "islands": 3,
+    "loose_vertices": 16,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9221015,
+    "sections": 33
+  },
+  {
+    "asset": "NursePine",
+    "meters": [
+      3.55,
+      0.904,
+      0.777
+    ],
+    "faces": 73490,
+    "original": 6949212,
+    "source": 73554,
+    "islands": 4,
+    "loose_vertices": 19,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10019659,
+    "sections": 29
+  },
+  {
+    "asset": "Snag",
+    "meters": [
+      1.46,
+      1.23,
+      0.88
+    ],
+    "faces": 75635,
+    "original": 17626202,
+    "source": 75689,
+    "islands": 2,
+    "loose_vertices": 6,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9701314,
+    "sections": 26
+  },
+  {
+    "asset": "FellMoss",
+    "meters": [
+      1.35,
+      1.08,
+      0.681
+    ],
+    "faces": 69155,
+    "original": 20447716,
+    "source": 69335,
+    "islands": 13,
+    "loose_vertices": 102,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 11481600,
+    "sections": 40
+  },
+  {
+    "asset": "Cushion",
+    "meters": [
+      0.672,
+      0.512,
+      0.16
+    ],
+    "faces": 70628,
+    "original": 12769814,
+    "source": 71366,
+    "islands": 74,
+    "loose_vertices": 492,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10944943,
+    "sections": 38
+  },
+  {
+    "asset": "BrookBed",
+    "meters": [
+      1.41,
+      0.896,
+      0.241
+    ],
+    "faces": 72472,
+    "original": 7102248,
+    "source": 72484,
+    "islands": 1,
+    "loose_vertices": 0,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 11589722,
+    "sections": 42
+  },
+  {
+    "asset": "Birch",
+    "meters": [
+      2.73,
+      0.492,
+      0.562
+    ],
+    "faces": 74850,
+    "original": 3917002,
+    "source": 75382,
+    "islands": 41,
+    "loose_vertices": 280,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10003450,
+    "sections": 35
+  },
+  {
+    "asset": "Bonnets",
+    "meters": [
+      0.256,
+      0.199,
+      0.236
+    ],
+    "faces": 70998,
+    "original": 39277400,
+    "source": 71109,
+    "islands": 10,
+    "loose_vertices": 60,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9299567,
+    "sections": 40
+  },
+  {
+    "asset": "Spire",
+    "meters": [
+      1.983,
+      1.892,
+      4.916
+    ],
+    "faces": 71871,
+    "original": 6196266,
+    "source": 77073,
+    "islands": 456,
+    "loose_vertices": 3542,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10008540,
+    "sections": 23
+  },
+  {
+    "asset": "Strata",
+    "meters": [
+      5.683,
+      4.284,
+      4.954
+    ],
+    "faces": 60297,
+    "original": 22183982,
+    "source": 60315,
+    "islands": 1,
+    "loose_vertices": 0,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9159179,
+    "sections": 37
+  },
+  {
+    "asset": "Riven",
+    "meters": [
+      1.192,
+      0.632,
+      0.479
+    ],
+    "faces": 57259,
+    "original": 15680784,
+    "source": 57330,
+    "islands": 16,
+    "loose_vertices": 61,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10043273,
+    "sections": 37
+  },
+  {
+    "asset": "Pinecone",
+    "meters": [
+      0.213,
+      0.171,
+      0.103
+    ],
+    "faces": 67749,
+    "original": 30944390,
+    "source": 68440,
+    "islands": 128,
+    "loose_vertices": 544,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9487854,
+    "sections": 37
+  },
+  {
+    "asset": "Sawcut",
+    "meters": [
+      1.84,
+      0.367,
+      0.359
+    ],
+    "faces": 60310,
+    "original": 41851504,
+    "source": 61168,
+    "islands": 15,
+    "loose_vertices": 66,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 12126642,
+    "sections": 45
+  },
+  {
+    "asset": "Splitwood",
+    "meters": [
+      1.316,
+      0.991,
+      0.642
+    ],
+    "faces": 72896,
+    "original": 28935884,
+    "source": 72946,
+    "islands": 6,
+    "loose_vertices": 25,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9807778,
+    "sections": 45
+  },
+  {
+    "asset": "Bolts",
+    "meters": [
+      2.97,
+      1.021,
+      0.615
+    ],
+    "faces": 60604,
+    "original": 32619704,
+    "source": 61206,
+    "islands": 30,
+    "loose_vertices": 120,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 7169853,
+    "sections": 45
+  },
+  {
+    "asset": "Skerry",
+    "meters": [
+      1.683,
+      1.279,
+      0.728
+    ],
+    "faces": 66892,
+    "original": 13296954,
+    "source": 66959,
+    "islands": 9,
+    "loose_vertices": 49,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10700149,
+    "sections": 43
+  },
+  {
+    "asset": "Torrent",
+    "meters": [
+      2.264,
+      1.729,
+      1.032
+    ],
+    "faces": 51771,
+    "original": 14115026,
+    "source": 51775,
+    "islands": 1,
+    "loose_vertices": 0,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10051260,
+    "sections": 39
+  },
+  {
+    "asset": "Quartzite",
+    "meters": [
+      1.41,
+      0.971,
+      0.643
+    ],
+    "faces": 68597,
+    "original": 13131320,
+    "source": 68741,
+    "islands": 10,
+    "loose_vertices": 72,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9829081,
+    "sections": 38
+  },
+  {
+    "asset": "Driftwood",
+    "meters": [
+      2.616,
+      0.568,
+      0.654
+    ],
+    "faces": 64159,
+    "original": 3684190,
+    "source": 64164,
+    "islands": 1,
+    "loose_vertices": 0,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9103389,
+    "sections": 33
+  },
+  {
+    "asset": "Icecap",
+    "meters": [
+      6.342,
+      5.333,
+      3.458
+    ],
+    "faces": 63699,
+    "original": 13074198,
+    "source": 63699,
+    "islands": 1,
+    "loose_vertices": 0,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9803483,
+    "sections": 39
+  },
+  {
+    "asset": "Windthrow",
+    "meters": [
+      2.783,
+      2.092,
+      0.683
+    ],
+    "faces": 67146,
+    "original": 8047876,
+    "source": 69159,
+    "islands": 104,
+    "loose_vertices": 1271,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 8474660,
+    "sections": 22
+  },
+  {
+    "asset": "Hollow",
+    "meters": [
+      2.156,
+      0.993,
+      0.894
+    ],
+    "faces": 67055,
+    "original": 21415188,
+    "source": 67089,
+    "islands": 2,
+    "loose_vertices": 5,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9710016,
+    "sections": 45
+  },
+  {
+    "asset": "Fern",
+    "meters": [
+      0.73,
+      0.635,
+      0.372
+    ],
+    "faces": 67149,
+    "original": 18371474,
+    "source": 70554,
+    "islands": 392,
+    "loose_vertices": 2627,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10464444,
+    "sections": 29
+  },
+  {
+    "asset": "Wash",
+    "meters": [
+      1.674,
+      1.289,
+      0.471
+    ],
+    "faces": 68056,
+    "original": 10636972,
+    "source": 68155,
+    "islands": 11,
+    "loose_vertices": 63,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10416690,
+    "sections": 41
+  },
+  {
+    "asset": "Cyclamen",
+    "meters": [
+      0.416,
+      0.384,
+      0.196
+    ],
+    "faces": 68361,
+    "original": 17578642,
+    "source": 70427,
+    "islands": 9,
+    "loose_vertices": 1175,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10519573,
+    "sections": 38
+  },
+  {
+    "asset": "Stacked",
+    "meters": [
+      2.437,
+      0.403,
+      0.764
+    ],
+    "faces": 59349,
+    "original": 8368964,
+    "source": 60762,
+    "islands": 45,
+    "loose_vertices": 347,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9903163,
+    "sections": 39
+  },
+  {
+    "asset": "Coping",
+    "meters": [
+      2.563,
+      0.416,
+      0.814
+    ],
+    "faces": 54970,
+    "original": 8272064,
+    "source": 57374,
+    "islands": 240,
+    "loose_vertices": 1866,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10929490,
+    "sections": 43
+  },
+  {
+    "asset": "Fieldwall",
+    "meters": [
+      2.396,
+      0.447,
+      0.768
+    ],
+    "faces": 48431,
+    "original": 14263922,
+    "source": 49046,
+    "islands": 34,
+    "loose_vertices": 196,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10261794,
+    "sections": 45
+  },
+  {
+    "asset": "Marble",
+    "meters": [
+      1.183,
+      0.854,
+      0.583
+    ],
+    "faces": 61687,
+    "original": 10170620,
+    "source": 61690,
+    "islands": 1,
+    "loose_vertices": 0,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9294780,
+    "sections": 38
+  },
+  {
+    "asset": "Flag",
+    "meters": [
+      0.503,
+      0.448,
+      0.769
+    ],
+    "faces": 57495,
+    "original": 13657166,
+    "source": 58560,
+    "islands": 104,
+    "loose_vertices": 858,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 8537842,
+    "sections": 16
+  },
+  {
+    "asset": "Caltha",
+    "meters": [
+      0.476,
+      0.392,
+      0.199
+    ],
+    "faces": 59775,
+    "original": 22505282,
+    "source": 59922,
+    "islands": 5,
+    "loose_vertices": 64,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9342169,
+    "sections": 32
+  },
+  {
+    "asset": "Butterbur",
+    "meters": [
+      1.127,
+      0.937,
+      0.604
+    ],
+    "faces": 59468,
+    "original": 31772084,
+    "source": 60882,
+    "islands": 187,
+    "loose_vertices": 1285,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9057868,
+    "sections": 35
+  },
+  {
+    "asset": "Gravel",
+    "meters": [
+      1.944,
+      1.183,
+      0.146
+    ],
+    "faces": 58009,
+    "original": 4178438,
+    "source": 58010,
+    "islands": 1,
+    "loose_vertices": 0,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10290841,
+    "sections": 32
+  },
+  {
+    "asset": "Moraine",
+    "meters": [
+      2.3,
+      1.36,
+      0.56
+    ],
+    "faces": 82046,
+    "original": 9983756,
+    "source": 82149,
+    "islands": 7,
+    "loose_vertices": 34,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 10225333,
+    "sections": 37
+  },
+  {
+    "asset": "Fluting",
+    "meters": [
+      4.16,
+      3.25,
+      3.96
+    ],
+    "faces": 78343,
+    "original": 19824984,
+    "source": 78344,
+    "islands": 1,
+    "loose_vertices": 0,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9099091,
+    "sections": 38
+  },
+  {
+    "asset": "Saxifrage",
+    "meters": [
+      0.4,
+      0.33,
+      0.22
+    ],
+    "faces": 77503,
+    "original": 24553232,
+    "source": 79546,
+    "islands": 29,
+    "loose_vertices": 1106,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9026586,
+    "sections": 38
+  },
+  {
+    "asset": "BogMoss",
+    "meters": [
+      1.15,
+      0.6,
+      0.17
+    ],
+    "faces": 61002,
+    "original": 20156412,
+    "source": 66051,
+    "islands": 543,
+    "loose_vertices": 4094,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 8594485,
+    "sections": 32
+  },
+  {
+    "asset": "Willowherb",
+    "meters": [
+      0.75,
+      0.617,
+      0.96
+    ],
+    "faces": 60311,
+    "original": 24350162,
+    "source": 60468,
+    "islands": 1950,
+    "loose_vertices": 261,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 7680615,
+    "sections": 23
+  },
+  {
+    "asset": "Rootbank",
+    "meters": [
+      2.18,
+      1.04,
+      0.72
+    ],
+    "faces": 76407,
+    "original": 8384438,
+    "source": 76442,
+    "islands": 1,
+    "loose_vertices": 0,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 8895801,
+    "sections": 35
+  },
+  {
+    "asset": "SnowBreak",
+    "meters": [
+      4.596,
+      2.118,
+      1.463
+    ],
+    "faces": 72528,
+    "original": 13478088,
+    "source": 78666,
+    "islands": 636,
+    "loose_vertices": 4238,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 9111969,
+    "sections": 22
+  },
+  {
+    "asset": "WinterRose",
+    "meters": [
+      0.591,
+      0.451,
+      0.564
+    ],
+    "faces": 88723,
+    "original": 9720068,
+    "source": 88792,
+    "islands": 111,
+    "loose_vertices": 0,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 8970148,
+    "sections": 13
+  },
+  {
+    "asset": "StonePine",
+    "meters": [
+      3.112,
+      2.571,
+      1.533
+    ],
+    "faces": 128956,
+    "original": 46052172,
+    "source": 155224,
+    "islands": 257,
+    "loose_vertices": 13003,
+    "lighting": 4096,
+    "rays": 128,
+    "texels": 8418272,
+    "sections": 23
+  }
+]

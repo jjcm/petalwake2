@@ -1,0 +1,25 @@
+// Dry grass has lengthwise ridges and nodes. Vary the position of each
+// node, and keep the tips lighter than the closely bound root.
+float along=saturate(UV.x);
+float seed=frac(13.77*UV.y+sin(4.94*UV.y));
+float3 radial=float3(0.,cos(UV.y),sin(UV.y));
+float3 tangent=normalize(float3(-1.,0.,-.071)+.114*radial*along);
+float3 strand=normalize(TransformLocalVectorToWorld(Parameters,tangent));
+float3 N=Parameters.TangentToWorld[2];
+N*=dot(N,V)<0.?-1.:1.;
+float3 P=normalize(N-strand*dot(N,strand)+.00001);
+float3 side=cross(P,strand);
+float groove=dot(Local,radial.yzx+radial.zxy*.275);
+float2 uv=float2(.496*groove,.032*Local.x+seed*3.78);
+float2 gradU=ddx(uv),gradV=ddy(uv);
+float4 bark=Texture2DSampleGrad(Fiber,FiberSampler,float2(.515625,.515625)+.46875*frac(uv),.46875*gradU,.46875*gradV);
+float visible=1.-smoothstep(.123,.32,max(length(gradU),length(gradV)));
+float joint=abs(frac(along*2.63+seed*1.74)-.5);
+float width=clamp(fwidth(joint),.008,.33);
+float node=1.-smoothstep(.006,.015+width,joint);
+node*=1.-smoothstep(.044,.141,width);
+float toning=(.574+.59*smoothstep(.036,.947,along))*(1.+.271*node);
+float filament=(bark.z-.493)*visible;
+StitchNormal=normalize(lerp(N,P,.321)+side*((bark.x-.5)*visible*.483));
+SurfaceRoughness=clamp(.581+.142*seed+.114*filament-.119*node,.347,.794);
+return C*toning*(1.+.381*filament)*lerp(float3(.816,.691,.639),float3(1.14,1.09,.973),along);

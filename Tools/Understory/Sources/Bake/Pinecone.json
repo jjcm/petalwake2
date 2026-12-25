@@ -1,0 +1,32 @@
+{
+  "seed": 924851,
+  "source_faces": 30944390,
+  "triangles": 68440,
+  "extents": [
+    0.8284965455532074,
+    0.4770379215478897,
+    0.9923176765441895
+  ],
+  "seconds": 199.15,
+  "peak_gib": 16.45,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Skerry",
+      "Quartzite",
+      "Driftwood",
+      "Bolts",
+      "Pinecone",
+      "Torrent"
+    ],
+    "mode": "1536_cascade",
+    "seed": 924851,
+    "tokens": 104000,
+    "triangles": 68400,
+    "size": 4096,
+    "remesh": false,
+    "master": "Relief7",
+    "facade": 0,
+    "out": "Stone7"
+  }
+}

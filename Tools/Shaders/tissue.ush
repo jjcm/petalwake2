@@ -1,0 +1,12 @@
+// In the 4x8 atlas each plant has its own pair of tiles, one leaf
+// and one petal. Unmapped stalks and centres stay in the base material.
+float mapped=step(1.,UV.y);
+float leaf=step(4.,UV.y);
+float variant=(Plant-.5)*2.;
+float2 a=frac(UV);
+float2 tileUV=UV-float2(0.,1.);
+tileUV+=.041*variant*a*(1.-a)*float2(sin(4.1*a.y),cos(5.61*a.x));
+float2 gradient=fwidth(UV);
+float filterWidth=max(gradient.x,gradient.y);
+float detail=mapped*(1.-smoothstep(.096,.446,filterWidth));
+float4 veins=Texture2DSample(Tissue,TissueSampler,tileUV*float2(.25,.125));

@@ -1,0 +1,8 @@
+// Surface types are encoded once per board/stone/tile in the alpha channel.
+float metal=1.-step(.113,Flex);
+float glass=step(.113,Flex)-step(.233,Flex);
+float masonry=step(.233,Flex)-step(.369,Flex);
+float roof=step(.369,Flex)-step(.489,Flex);
+float lime=step(.489,Flex)-step(.59,Flex);
+float timber=step(.59,Flex)-step(.812,Flex);
+float hewn=step(.678,Flex)-step(.722,Flex);

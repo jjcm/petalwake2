@@ -1,0 +1,33 @@
+{
+  "seed": 11791,
+  "source_faces": 20447716,
+  "triangles": 69335,
+  "extents": [
+    0.9928559958934784,
+    0.631689190864563,
+    0.9132657945156097
+  ],
+  "seconds": 131.02,
+  "peak_gib": 10.96,
+  "voxel": 0.0006510416666666666,
+  "options": {
+    "names": [
+      "Windthrow",
+      "Hollow",
+      "Fern",
+      "FellMoss",
+      "Torrent",
+      "Skerry",
+      "Icecap"
+    ],
+    "mode": "1536_cascade",
+    "seed": 11791,
+    "tokens": 104000,
+    "triangles": 69300,
+    "size": 4096,
+    "remesh": false,
+    "master": "Relief5",
+    "facade": 0,
+    "out": "Stone5"
+  }
+}

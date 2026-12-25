@@ -1,0 +1,45 @@
+// The smith's lantern uses one card for each pane. The golden core
+// moves relative to the frame as the viewer passes. Keep the edges
+// darker where the brass leads and trapped soot surround the glass.
+if(Flex>.199 && Flex<.232)
+{
+    float3 normal=normalize(Parameters.TangentToWorld[2]);
+    float incidence=saturate(abs(dot(normal,V)));
+    float2 behind=float2(dot(cross(normal,float3(0,0,1)),V),V.z);
+    float2 toWick=(UV-float2(.5,.56))+behind*float2(.39,-.162);
+    float core=rcp(1.+dot(toWick*float2(9.,22.),toWick));
+    float2 edges=min(UV,1.-UV);
+    float rim=smoothstep(.003,.183,min(edges.x,edges.y*1.92));
+    float smoke=lerp(.36,1.,smoothstep(.045,.41,UV.y));
+    float3 amber=C*(.294+.908*core)+core*core*float3(1.59,1.08,.548);
+    return amber*(.41+.59*rim)*smoke+.07*pow(1.-incidence,3.);
+}
+if(Flex<.126 || Flex>.157)return C*(.052+.86*glass);
+float3 n=normalize(cross(ddy(Pos),ddx(Pos)));
+n*=dot(n,V)<0?-1.:1.;
+float3 horizontal=cross(float3(0,0,1),n);
+float incidence=max(.032,dot(n,V));
+float2 offset=float2(-dot(V,horizontal),V.z*.756)/incidence;
+float warm=smoothstep(.22,.54,C.r);
+float2 curtainUV=UV+.104*offset;
+float side=abs(curtainUV.x-.5)*2.;
+float fold=sin(curtainUV.x*94.1+.94*sin(curtainUV.y*6.8));
+float lace=1.-smoothstep(.016,.055,abs(curtainUV.y-.832+.013*fold));
+float gap=.29+.31*sin(2.57*saturate(curtainUV.y))+.026*fold;
+float curtain=smoothstep(gap-.013,gap+.013,side);
+float3 cloth=lerp(float3(.097,.151,.169),float3(.839,.449,.186),warm);
+cloth*=(.91+.192*fold+.29*lace)*(.839+.23*sin(UV.y*3.14));
+float2 farPane=UV+.49*offset;
+float2 lamp=farPane-float2(.65,.51);
+float glow=.26+.46/(.6+dot(lamp,lamp)*18.);
+float3 room=lerp(float3(.019,.042,.057),float3(.958,.423,.143)*glow,warm);
+room=lerp(room,cloth,curtain);
+float2 margin=min(UV,1.-UV);
+room*=.49+.51*smoothstep(.0,.079,min(margin.x,margin.y));
+float3 reflected=reflect(-V,n);
+float2 ray=mul(float2x2(.74,.673,-.673,.74),reflected.xy);
+float3 sky=TextureCubeSampleLevel(Glazing,GlazingSampler,float3(ray,max(.03,.14+reflected.z*1.23)),2.1).rgb;
+float clouds=smoothstep(.149,.41,reflected.z+.047*sin(ray.x*25.)+.063*cos(ray.y*17.));
+float3 outside=lerp(float3(.032,.078,.066),min(sky,2.7)*float3(.53,.817,1.15),clouds);
+float fresnel=.14+.65*pow(saturate(1.-incidence),3.7);
+return lerp(room,outside,fresnel+.087*(1.-warm));

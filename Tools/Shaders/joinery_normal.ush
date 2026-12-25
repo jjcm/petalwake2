@@ -1,0 +1,21 @@
+float3 p=Pos*.01;
+float3 u=ddx(p),v=ddy(p),n=normalize(Parameters.TangentToWorld[2]);
+n*=dot(n,V)<0?-1.:1.;
+float2 a=ddx(UV),b=ddy(UV);
+float3 r=cross(v,n),s=cross(n,u);
+float3 t=r*a.x+s*b.x,h=r*a.y+s*b.y;
+float f=rsqrt(max(1.e-10,max(dot(t,t),dot(h,h))));
+float2 beam=UnpackNormalMap(Texture2DSample(GrainN,GrainNSampler,UV)).xy;
+float2 shingle=UnpackNormalMap(Texture2DSample(ShingleN,ShingleNSampler,UV)).xy;
+float2 bricks=UnpackNormalMap(Texture2DSample(BlockN,BlockNSampler,UV)).xy;
+float2 splits=UnpackNormalMap(Texture2DSample(SplitN,SplitNSampler,UV.yx)).yx;
+float2 plaster=UnpackNormalMap(Texture2DSample(StuccoN,StuccoNSampler,UV*.72)).xy;
+float2 bump=lerp(.59*beam,.92*splits,hewn)*timber+.89*shingle*roof+bricks*masonry*.79+plaster*lime*.47;
+[branch] if(Flex>.841 && Flex<.928)
+{
+    float2 uv=.015625+.46875*frac(UV*4.78);
+    float2 thread=Texture2DSampleGrad(Fiber,FiberSampler,uv,2.240625*a,2.240625*b).xy;
+    float fade=1.-smoothstep(.031,.193,4.78*max(length(a),length(b)));
+    bump+=fade*.48*(2.*thread-1.);
+}
+return normalize(n+f*(t*bump.x+h*bump.y));

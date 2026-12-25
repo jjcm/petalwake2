@@ -1,0 +1,20 @@
+// Displacement gradients in two geological planes. A straight tangent
+// normal map on the polar horizon would paint the same bevel on every ridge.
+float3 p=Pos*.01;
+float h=dot(UV,UV);
+float3 n=float3(2.*UV,1.-h)/(1.+h);
+float3 face=normalize(cross(ddy(p),ddx(p)));
+face*=dot(face,n)<0.?-1.:1.;
+float snow=smoothstep(.331,.78,C.b);
+float2 axis=float2(.708,.706);
+float2 fold=float2(dot(p.xy,axis),-p.z-.34*p.x+.117*p.y);
+fold.y-=11.*sin(p.y*.015+.31*p.x*.017);
+float3 q=p*.0037+.084*sin(p.yzx*.013+sin(p.zxy*.028))+.019*sin(p.zxy*.083);
+float2 cast=UnpackNormalMap(Texture2DSample(Cast,CastSampler,fold*float2(.00959,.00693)+.09*sin(q.xy*3.63))).xy;
+float2 seam=UnpackNormalMap(Texture2DSample(Beds,CastSampler,float2(q.x-q.y*.457,-q.z-.261*q.x)*5.05)).xy;
+float3 grad=float3(.714*cast.x+.34*cast.y,.71*cast.x-.117*cast.y,cast.y);
+grad+=float3(seam.x+.261*seam.y,-.457*seam.x,seam.y)*.48;
+float local=smoothstep(2559.,2946.,max(abs(p.x),abs(p.y)));
+float fade=local*(1.-.742*snow);
+n=normalize(lerp(n,face,.236*fade));
+return normalize(n+.473*fade*(grad-dot(grad,n)*n));
