@@ -1,0 +1,9 @@
+# For the optional source-data bakes using Python 3.12.
+# The flight checks use the standard library and Pillow.
+numpy==2.5.5
+Pillow==13.0.0
+rasterio==1.5.2
+requests==2.34.2
+scipy==1.18.1
+# Optional volume-to-mesh bake for the sea arch.
+scikit-image==0.26.0
