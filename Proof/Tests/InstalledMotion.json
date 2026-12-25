@@ -1,0 +1,74 @@
+{
+  "matched_frames": 20672,
+  "rates": {
+    "30": {
+      "takes": 12,
+      "frames": 1380,
+      "joints": 72,
+      "sha256": {
+        "takes.csv": "c8421dd6e050eccb003a8171f26d13a9738c898695ff847ce7d80502c67f5530",
+        "strides.json": "ce67c75e93f8d398f40c19d0ff93016eebdc6851966ed8b37e0f05fffec4e4ed",
+        "stature.csv": "cb84d7290ac04ffdda60227f98956f40b5a8bdc1708fac7c1c09e4edd428b5db",
+        "outfit.bin": "c5fad9f414e58005035241c47873e48e266a1bb7011dd433599531a0c2f678cd",
+        "seams.bin": "77a3c56932e42b6339b712d03edb2c9cebef9e965f0dda01c385ce8e1769c900",
+        "silk.bin": "27f0a386606203b94a1172268df24a5a370a5887fcfec03faa09e987e5c58708",
+        "shaft.bin": "c1ce83c95802af582b5babe8200b874fdd38509b4ccd0f35958c98e5ae8ac043",
+        "footing.bin": "db13c0ac94bddc320e432dc9152d2b7f184e647c8c167693d86e6cf893029963",
+        "hat.bin": "93989590fe4e6bd9cb446a58f60c9b88272e6dbb2da1971c4477642dc0539785",
+        "cut.bin": "07a1d46abb99f7f20b42f59cb7d99ac769d1d74408a88feaeecdeb803496eb97"
+      }
+    },
+    "60": {
+      "takes": 12,
+      "frames": 2756,
+      "joints": 72,
+      "sha256": {
+        "takes.csv": "e250041af70c85d5f8892de25c06c1c834ecc5ff6610f1e119324e1e85d38bff",
+        "strides.json": "74f85eafce3f223182ba934bb9e187eb3f0e1c3e6558fc116f297061740cdf52",
+        "stature.csv": "cb84d7290ac04ffdda60227f98956f40b5a8bdc1708fac7c1c09e4edd428b5db",
+        "outfit.bin": "ef4d9b2d2e977c8f91ff94fbacfee786ac4195a2bbc4c20d9ecd29732844c2a8",
+        "seams.bin": "aeb3110ae59deff558775d0ff89fbe91359fa5b4a30f2c9a5919297c6058d1ca",
+        "silk.bin": "d6983a7e7f8f8966ec5c4c06b367c33d0c6eb57ad2620aeeb52aaa1924f7d1c8",
+        "shaft.bin": "df7d4cb90b6a9f92a80900fe7204b356003eea0b9571e73458b6ecb147f2e2e2",
+        "footing.bin": "e8fdf43dcc3f7e99262306649731a0f4efe1742a012936ebea3e0e3e84041f0c",
+        "hat.bin": "93989590fe4e6bd9cb446a58f60c9b88272e6dbb2da1971c4477642dc0539785",
+        "cut.bin": "bfcd546eadf0d0f235f2aa15fc92b4c3766569c7d747fe95e075d9a32294daa4",
+        "gallop.json": "ae3cc104aed50d4e3b8aa12cb86bb2c4fc874a522e7e2a1c15d18f260ed61475"
+      }
+    },
+    "120": {
+      "takes": 12,
+      "frames": 5512,
+      "joints": 72,
+      "sha256": {
+        "takes.csv": "37c3e70725503b7f0d6d66f75f63c4b54de110d6ca9a7b528b4e1211059a41d0",
+        "strides.json": "db603805f153fc5b6b5e1a1d8a1b71fba875097a0cee107b753a4798c12f46eb",
+        "stature.csv": "cb84d7290ac04ffdda60227f98956f40b5a8bdc1708fac7c1c09e4edd428b5db",
+        "outfit.bin": "2db45b379d0fdb9974bd41c0298b4178ea7bf21bec627c33791246930ea17709",
+        "seams.bin": "e713867a8ab475569f13968f5886beb4f387796276cd01f3048cae580a899e01",
+        "silk.bin": "bf94c5a4628d0de6cd6b48a1251fd205d6c85292e9b58f697298b7719ee861db",
+        "shaft.bin": "dd4c6c295b58cac6cc6e1e833d5a0ed5fe7304644936d0cf3590a783eed15005",
+        "footing.bin": "d79e8fd4ab966b90adb146c630bf84ec8bcb5e79c6962108253136cfafd70525",
+        "hat.bin": "93989590fe4e6bd9cb446a58f60c9b88272e6dbb2da1971c4477642dc0539785",
+        "cut.bin": "95042529a37801e407eaf1c98d9198db7814ce537ea848ea3b7575f110f22627"
+      }
+    },
+    "240": {
+      "takes": 12,
+      "frames": 11024,
+      "joints": 72,
+      "sha256": {
+        "takes.csv": "071aec6e7de17743d5b768012e152359d16768e271f3523bb4dacfbeed8a2445",
+        "strides.json": "01e9958b2611a9bac6159eaa55f083190828056999bd8501a0236d18fbe31c6f",
+        "stature.csv": "cb84d7290ac04ffdda60227f98956f40b5a8bdc1708fac7c1c09e4edd428b5db",
+        "outfit.bin": "441fa02ec4f145ca868e7c8445139b5fed880afadf3a75026220c1c227aa9214",
+        "seams.bin": "03c3b87fc15b498c83c699fa5976fa0153e9cb017e9a0e9af008a5c8c3d9563a",
+        "silk.bin": "6ac411b9ab71c0ca496b31dbcf464a16d218ee44ea2aef12c7ed03f4dc254b65",
+        "shaft.bin": "22a25849f4ce3271c4c6da67f731147ff08c2eb7b8c39054a7c918f7f8445ff1",
+        "footing.bin": "d7871dc139cca9a922abd4882c8d9082706973246b99561110bef3f86074d141",
+        "hat.bin": "93989590fe4e6bd9cb446a58f60c9b88272e6dbb2da1971c4477642dc0539785",
+        "cut.bin": "bbb5575d853e060cc1798045cfd2dc0079a2c8c00c8648623cb776ed309f5ffe"
+      }
+    }
+  }
+}

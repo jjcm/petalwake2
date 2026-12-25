@@ -1,0 +1,171 @@
+{
+  "executable_sha256": "e060a00f13d26dc65fc89d6f4f5a0d655aff4803d4d2ae3acb831ffa65874c5c",
+  "rates": {
+    "60": {
+      "rate_hz": 60,
+      "strikes": [
+        16,
+        18,
+        26,
+        29,
+        34,
+        36,
+        40,
+        57,
+        58,
+        62,
+        64,
+        70,
+        73,
+        79,
+        85,
+        88,
+        89
+      ],
+      "samples": 4302,
+      "upper_body_samples": 3512,
+      "body": 0,
+      "hands": 0,
+      "broom": 0,
+      "accessories": {
+        "short_felt": 0,
+        "long_felt": 0,
+        "skirt_felt": 0,
+        "short_straps": 0,
+        "long_straps": 0,
+        "skirt_straps": 0
+      },
+      "pip": {
+        "pad": {
+          "inside_volume": 0,
+          "minimum_ratio": 1.35,
+          "closest_frame": 2403,
+          "closest_part": "back"
+        },
+        "shaft": {
+          "inside_volume": 0,
+          "minimum_ratio": 1.7518,
+          "closest_frame": 2403,
+          "closest_part": "back"
+        },
+        "straw": {
+          "inside_volume": 0,
+          "minimum_ratio": 1.174,
+          "closest_frame": 1772,
+          "closest_part": "hindL"
+        }
+      },
+      "folds": {
+        "short_skirt": 0,
+        "long_skirt": 0,
+        "skirt_self": 0,
+        "tail_tail": 0,
+        "tail_self": 0
+      },
+      "events": []
+    },
+    "120": {
+      "rate_hz": 120,
+      "strikes": [
+        18,
+        34,
+        58,
+        62,
+        79,
+        85,
+        88
+      ],
+      "samples": 3158,
+      "upper_body_samples": 2628,
+      "body": 0,
+      "hands": 0,
+      "broom": 0,
+      "accessories": {
+        "short_felt": 0,
+        "long_felt": 0,
+        "skirt_felt": 0,
+        "short_straps": 0,
+        "long_straps": 0,
+        "skirt_straps": 0
+      },
+      "pip": {
+        "pad": {
+          "inside_volume": 0,
+          "minimum_ratio": 1.3415,
+          "closest_frame": 1605,
+          "closest_part": "back"
+        },
+        "shaft": {
+          "inside_volume": 0,
+          "minimum_ratio": 1.7455,
+          "closest_frame": 1605,
+          "closest_part": "back"
+        },
+        "straw": {
+          "inside_volume": 0,
+          "minimum_ratio": 1.174,
+          "closest_frame": 1605,
+          "closest_part": "hindL"
+        }
+      },
+      "folds": {
+        "short_skirt": 0,
+        "long_skirt": 0,
+        "skirt_self": 0,
+        "tail_tail": 0,
+        "tail_self": 0
+      },
+      "events": []
+    },
+    "240": {
+      "rate_hz": 240,
+      "strikes": [
+        18,
+        26,
+        34,
+        85
+      ],
+      "samples": 2609,
+      "upper_body_samples": 1815,
+      "body": 0,
+      "hands": 0,
+      "broom": 0,
+      "accessories": {
+        "short_felt": 0,
+        "long_felt": 0,
+        "skirt_felt": 0,
+        "short_straps": 0,
+        "long_straps": 0,
+        "skirt_straps": 0
+      },
+      "pip": {
+        "pad": {
+          "inside_volume": 0,
+          "minimum_ratio": 1.3775,
+          "closest_frame": 45,
+          "closest_part": "back"
+        },
+        "shaft": {
+          "inside_volume": 0,
+          "minimum_ratio": 1.7703,
+          "closest_frame": 45,
+          "closest_part": "back"
+        },
+        "straw": {
+          "inside_volume": 0,
+          "minimum_ratio": 1.174,
+          "closest_frame": 45,
+          "closest_part": "hindL"
+        }
+      },
+      "folds": {
+        "short_skirt": 0,
+        "long_skirt": 0,
+        "skirt_self": 0,
+        "tail_tail": 0,
+        "tail_self": 0
+      },
+      "events": []
+    }
+  }
+}

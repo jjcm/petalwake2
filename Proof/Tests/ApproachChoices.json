@@ -1,0 +1,217 @@
+{
+  "automatic_30hz": {
+    "previous": {
+      "flights": 256,
+      "strikes": 0,
+      "peak_climb_mps": 88.757,
+      "median_of_peaks_mps": 35.275,
+      "above_40_mps": 117
+    },
+    "current": {
+      "flights": 256,
+      "strikes": 84,
+      "peak_climb_mps": 35.669,
+      "median_of_peaks_mps": 7.281,
+      "above_40_mps": 0
+    }
+  },
+  "pilot_60hz": {
+    "flights_per_choice": 15,
+    "inputs": {
+      "straight": "0:@B|186:@Q",
+      "pull_at_start": "0:@BS|114:@B|186:@Q",
+      "pull_after_50_ticks": "0:@B|50:@BS|115:@B|186:@Q",
+      "brake_after_55_ticks": "0:@B|55:@Q",
+      "brake_and_pull_after_68_ticks": "0:@B|68:@QS|108:@Q"
+    },
+    "strikes": {
+      "straight": 15,
+      "pull_at_start": 0,
+      "pull_after_50_ticks": 3,
+      "brake_after_55_ticks": 0,
+      "brake_and_pull_after_68_ticks": 0
+    },
+    "trials": [
+      {
+        "course": 219,
+        "reaction": "bank",
+        "straight_time_s": 3.1,
+        "hit_tick": {
+          "straight": 186,
+          "pull_at_start": null,
+          "pull_after_50_ticks": null,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 131,
+        "reaction": "bank",
+        "straight_time_s": 2.983,
+        "hit_tick": {
+          "straight": 179,
+          "pull_at_start": null,
+          "pull_after_50_ticks": null,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 84,
+        "reaction": "bank",
+        "straight_time_s": 2.783,
+        "hit_tick": {
+          "straight": 167,
+          "pull_at_start": null,
+          "pull_after_50_ticks": null,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 222,
+        "reaction": "bank",
+        "straight_time_s": 2.717,
+        "hit_tick": {
+          "straight": 163,
+          "pull_at_start": null,
+          "pull_after_50_ticks": null,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 106,
+        "reaction": "wall",
+        "straight_time_s": 2.683,
+        "hit_tick": {
+          "straight": 161,
+          "pull_at_start": null,
+          "pull_after_50_ticks": null,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 196,
+        "reaction": "bank",
+        "straight_time_s": 2.7,
+        "hit_tick": {
+          "straight": 162,
+          "pull_at_start": null,
+          "pull_after_50_ticks": null,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 46,
+        "reaction": "bank",
+        "straight_time_s": 2.633,
+        "hit_tick": {
+          "straight": 158,
+          "pull_at_start": null,
+          "pull_after_50_ticks": null,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 10,
+        "reaction": "shoulder",
+        "straight_time_s": 2.183,
+        "hit_tick": {
+          "straight": 131,
+          "pull_at_start": null,
+          "pull_after_50_ticks": null,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 86,
+        "reaction": "shoulder",
+        "straight_time_s": 2.133,
+        "hit_tick": {
+          "straight": 128,
+          "pull_at_start": null,
+          "pull_after_50_ticks": null,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 54,
+        "reaction": "shoulder",
+        "straight_time_s": 2.1,
+        "hit_tick": {
+          "straight": 126,
+          "pull_at_start": null,
+          "pull_after_50_ticks": 138,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 171,
+        "reaction": "shoulder",
+        "straight_time_s": 2.1,
+        "hit_tick": {
+          "straight": 126,
+          "pull_at_start": null,
+          "pull_after_50_ticks": null,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 51,
+        "reaction": "wall",
+        "straight_time_s": 2.0,
+        "hit_tick": {
+          "straight": 120,
+          "pull_at_start": null,
+          "pull_after_50_ticks": 130,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 183,
+        "reaction": "bank",
+        "straight_time_s": 1.85,
+        "hit_tick": {
+          "straight": 111,
+          "pull_at_start": null,
+          "pull_after_50_ticks": null,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 56,
+        "reaction": "shoulder",
+        "straight_time_s": 1.833,
+        "hit_tick": {
+          "straight": 110,
+          "pull_at_start": null,
+          "pull_after_50_ticks": null,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      },
+      {
+        "course": 14,
+        "reaction": "wall",
+        "straight_time_s": 1.8,
+        "hit_tick": {
+          "straight": 108,
+          "pull_at_start": null,
+          "pull_after_50_ticks": 111,
+          "brake_after_55_ticks": null,
+          "brake_and_pull_after_68_ticks": null
+        }
+      }
+    ]
+  }
+}

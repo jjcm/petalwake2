@@ -1,0 +1,27 @@
+{
+  "Lark": {
+    "samples": 230,
+    "max_length_drift_mm": 3e-05,
+    "tip_range_mm": {
+      "Left": {
+        "Thumb": 12.59,
+        "Index": 15.63,
+        "Middle": 26.7,
+        "Ring": 29.06,
+        "Pinky": 29.28
+      },
+      "Right": {
+        "Thumb": 13.62,
+        "Index": 15.49,
+        "Middle": 26.67,
+        "Ring": 29.04,
+        "Pinky": 29.24
+      }
+    },
+    "bind_deviation_mm": 0.00018,
+    "measured_vs_animated": {
+      "frames_over_half_mm": 43,
+      "max_mm": 13.99
+    }
+  }
+}

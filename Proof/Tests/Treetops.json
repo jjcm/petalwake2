@@ -1,0 +1,56 @@
+{
+  "rate": 60,
+  "line": [
+    472.493,
+    388.897,
+    346
+  ],
+  "window_m": [
+    -42,
+    95
+  ],
+  "flights": [
+    {
+      "mode": "Meander",
+      "initial_mps": 10.3,
+      "earlier": {
+        "climb_m": -16.328,
+        "descent_m": 109.346,
+        "largest_dip_m": 7.101
+      },
+      "current": {
+        "climb_m": -25.513,
+        "descent_m": 122.981,
+        "largest_dip_m": 0.019
+      }
+    },
+    {
+      "mode": "Cruise",
+      "initial_mps": 26,
+      "earlier": {
+        "climb_m": -21.827,
+        "descent_m": 118.317,
+        "largest_dip_m": 4.689
+      },
+      "current": {
+        "climb_m": -42.978,
+        "descent_m": 157.949,
+        "largest_dip_m": 0.0
+      }
+    },
+    {
+      "mode": "Rush",
+      "initial_mps": 63,
+      "earlier": {
+        "climb_m": -28.594,
+        "descent_m": 124.226,
+        "largest_dip_m": 0.733
+      },
+      "current": {
+        "climb_m": -86.919,
+        "descent_m": 184.749,
+        "largest_dip_m": 0.0
+      }
+    }
+  ]
+}

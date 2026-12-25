@@ -1,0 +1,218 @@
+{
+  "application": {
+    "bundle": "com.YourCompany.Petalwake",
+    "macOS": "14.00",
+    "architectures": [
+      "arm64"
+    ],
+    "sha256": {
+      "Contents/MacOS/Petalwake-Mac-Shipping": "e060a00f13d26dc65fc89d6f4f5a0d655aff4803d4d2ae3acb831ffa65874c5c",
+      "Contents/UE/Petalwake/Content/Paks/Petalwake-Mac.pak": "3529bef21cf1e9a31a506b067b18482189128b5c57cdad5033a15d9c4368a795",
+      "Contents/UE/Petalwake/Content/Paks/Petalwake-Mac.ucas": "22275900f2a7d1d68214fbfbf102cfe142e6b8cd32d161689f52cd3299cdac5d",
+      "Contents/UE/Petalwake/Content/Paks/Petalwake-Mac.utoc": "2018ae636c258274137e01cad26eb4f8ddc30285eef89773b36eedfe488cdaa0",
+      "Contents/UE/Petalwake/Content/Paks/global.ucas": "5434832cf85a1ec31e1123145da15963de0785953f68b4b30af3addfe179ef9d",
+      "Contents/UE/Petalwake/Content/Paks/global.utoc": "f3c88773b9298c8581a7e73126e57bd524f11a6a4b6d3852a27a803490ce2725",
+      "Contents/UE/Petalwake/Content/Credits/NeDO.txt": "8c2f882d6e820b607ab01d5800712b889660b741b8ee49fde6af6ae4913629ad"
+    }
+  },
+  "rates": {
+    "30": {
+      "hz": 30,
+      "window_s": 0.2,
+      "max_broom_height_range_m": 1,
+      "max_broom_pitch_range_deg": 5,
+      "current": {
+        "executable_sha256": "e060a00f13d26dc65fc89d6f4f5a0d655aff4803d4d2ae3acb831ffa65874c5c",
+        "takes_sha256": "49ff2e2e91e2311aded2fd5e5c184befadfa1c4a50431a2b5e69aed33402d87a",
+        "trajectory_sha256": "b3e23ccbb223fa6fbea04e303221bc1ef2089d824820ccc3f6d7f12bf58e403b",
+        "frames": 50948,
+        "near": {
+          "passes": 118,
+          "qualifying_windows": 8539,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.78,
+          "max_drop_deg": 5.909,
+          "worst_pass_index": 107,
+          "window_start_frame": 136,
+          "max_quick_dip_deg": 0.519,
+          "quick_dip_pass_index": 91,
+          "quick_dip_window_start_frame": 18
+        },
+        "wide": {
+          "passes": 118,
+          "qualifying_windows": 8539,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.726,
+          "max_drop_deg": 6.235,
+          "worst_pass_index": 107,
+          "window_start_frame": 136,
+          "max_quick_dip_deg": 0.405,
+          "quick_dip_pass_index": 27,
+          "quick_dip_window_start_frame": 14
+        }
+      }
+    },
+    "60": {
+      "hz": 60,
+      "window_s": 0.2,
+      "max_broom_height_range_m": 1,
+      "max_broom_pitch_range_deg": 5,
+      "current": {
+        "executable_sha256": "e060a00f13d26dc65fc89d6f4f5a0d655aff4803d4d2ae3acb831ffa65874c5c",
+        "takes_sha256": "9b34242423f5a2aea294f1f02769796a16c63d0d09a67534ceac27a14584dd87",
+        "trajectory_sha256": "abfe0ce85471fee3a6de2bee7488e2e514d3fc32172f0c5d0ab7fef4f06f7323",
+        "frames": 101792,
+        "near": {
+          "passes": 118,
+          "qualifying_windows": 17081,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.8035,
+          "max_drop_deg": 6.319,
+          "worst_pass_index": 107,
+          "window_start_frame": 273,
+          "max_quick_dip_deg": 0.472,
+          "quick_dip_pass_index": 59,
+          "quick_dip_window_start_frame": 21
+        },
+        "wide": {
+          "passes": 118,
+          "qualifying_windows": 17081,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.762,
+          "max_drop_deg": 6.67,
+          "worst_pass_index": 107,
+          "window_start_frame": 273,
+          "max_quick_dip_deg": 0.448,
+          "quick_dip_pass_index": 27,
+          "quick_dip_window_start_frame": 31
+        }
+      }
+    },
+    "120": {
+      "hz": 120,
+      "window_s": 0.2,
+      "max_broom_height_range_m": 1,
+      "max_broom_pitch_range_deg": 5,
+      "current": {
+        "executable_sha256": "e060a00f13d26dc65fc89d6f4f5a0d655aff4803d4d2ae3acb831ffa65874c5c",
+        "takes_sha256": "a7be67c01b59cd55f99e4b72e2b5e17399e7b2422e7125474651b17bc773f78d",
+        "trajectory_sha256": "e9de017ab20c72ae04ac7f477fbba2e61cdf29895d1b6883d5b8a5f0ec77505e",
+        "frames": 203584,
+        "near": {
+          "passes": 118,
+          "qualifying_windows": 34189,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.7815,
+          "max_drop_deg": 6.515,
+          "worst_pass_index": 107,
+          "window_start_frame": 546,
+          "max_quick_dip_deg": 0.475,
+          "quick_dip_pass_index": 59,
+          "quick_dip_window_start_frame": 44
+        },
+        "wide": {
+          "passes": 118,
+          "qualifying_windows": 34189,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.752,
+          "max_drop_deg": 6.933,
+          "worst_pass_index": 107,
+          "window_start_frame": 546,
+          "max_quick_dip_deg": 0.451,
+          "quick_dip_pass_index": 27,
+          "quick_dip_window_start_frame": 64
+        }
+      }
+    },
+    "240": {
+      "hz": 240,
+      "window_s": 0.2,
+      "max_broom_height_range_m": 1,
+      "max_broom_pitch_range_deg": 5,
+      "current": {
+        "executable_sha256": "e060a00f13d26dc65fc89d6f4f5a0d655aff4803d4d2ae3acb831ffa65874c5c",
+        "takes_sha256": "bacc44351a02700f40e0c46e6c3f06f4859fe07332c8f13fd9823285919adc1e",
+        "trajectory_sha256": "a89b2c3f4853cd55a5ab268d6286b54d79caaab1de2fb12fc778a3b87d73fddf",
+        "frames": 407168,
+        "near": {
+          "passes": 118,
+          "qualifying_windows": 68499,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.7815,
+          "max_drop_deg": 6.607,
+          "worst_pass_index": 107,
+          "window_start_frame": 1092,
+          "max_quick_dip_deg": 0.485,
+          "quick_dip_pass_index": 59,
+          "quick_dip_window_start_frame": 89
+        },
+        "wide": {
+          "passes": 118,
+          "qualifying_windows": 68499,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.751,
+          "max_drop_deg": 7.06,
+          "worst_pass_index": 107,
+          "window_start_frame": 1092,
+          "max_quick_dip_deg": 0.447,
+          "quick_dip_pass_index": 32,
+          "quick_dip_window_start_frame": 1483
+        }
+      }
+    }
+  },
+  "riverside": {
+    "first_film_frame": 117,
+    "last_film_frame": 123,
+    "rate_hz": 30,
+    "height_gain_m": 0.422,
+    "camera_pitch_drop_deg": 1.675,
+    "samples": [
+      {
+        "frame": 117,
+        "elapsed_s": 3.9,
+        "rider_height_m": 75.226,
+        "camera_pitch_deg": 1.386
+      },
+      {
+        "frame": 118,
+        "elapsed_s": 3.933333,
+        "rider_height_m": 75.328,
+        "camera_pitch_deg": 1.15
+      },
+      {
+        "frame": 119,
+        "elapsed_s": 3.966667,
+        "rider_height_m": 75.417,
+        "camera_pitch_deg": 0.902
+      },
+      {
+        "frame": 120,
+        "elapsed_s": 4.0,
+        "rider_height_m": 75.493,
+        "camera_pitch_deg": 0.636
+      },
+      {
+        "frame": 121,
+        "elapsed_s": 4.033333,
+        "rider_height_m": 75.557,
+        "camera_pitch_deg": 0.351
+      },
+      {
+        "frame": 122,
+        "elapsed_s": 4.066667,
+        "rider_height_m": 75.608,
+        "camera_pitch_deg": 0.043
+      },
+      {
+        "frame": 123,
+        "elapsed_s": 4.1,
+        "rider_height_m": 75.648,
+        "camera_pitch_deg": -0.289
+      }
+    ]
+  },
+  "passes": 944,
+  "max_drop_deg": 7.06,
+  "max_quick_dip_deg": 0.519
+}

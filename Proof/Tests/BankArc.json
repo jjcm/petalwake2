@@ -1,0 +1,293 @@
+{
+  "hinge": {
+    "before_executable_sha256": "12b7496a6b06f449703801a34fc4b4d30a4fb63f02ce63ae453e6372ae82e292",
+    "before": {
+      "strike": 80,
+      "side": "left",
+      "bone": "thigh",
+      "frame": 4143,
+      "peak_step_deg": 123.143
+    },
+    "after": {
+      "strike": 80,
+      "side": "left",
+      "bone": "thigh",
+      "frame": 4129,
+      "peak_step_deg": 40.552
+    },
+    "before_contacts": {
+      "short": 0,
+      "long": 0,
+      "skirt": 0,
+      "straps": 3,
+      "felt": 0
+    },
+    "after_contacts": {
+      "short": 0,
+      "long": 0,
+      "skirt": 0,
+      "straps": 0,
+      "felt": 0
+    }
+  },
+  "rate_hz": 240,
+  "before_executable_sha256": "f0c49f90c2b23a5605280b4943b148b7fc768bbbfa751d8ff74adaca2712a0e6",
+  "executable_sha256": "e060a00f13d26dc65fc89d6f4f5a0d655aff4803d4d2ae3acb831ffa65874c5c",
+  "early_release": {
+    "source_strike": 26,
+    "comparison_frames": 652,
+    "before": {
+      "flight_trace": "78e3ce5c1a707d4429ccb6961a1316bd30e7b683661ab239b45c3565bd18bd03",
+      "sample_numbers": [
+        1081,
+        1082
+      ],
+      "measured_limit_mm": 100,
+      "clearance_mm": [
+        -30.1,
+        -29.32
+      ]
+    },
+    "after": {
+      "flight_trace": "78e3ce5c1a707d4429ccb6961a1316bd30e7b683661ab239b45c3565bd18bd03",
+      "sample_numbers": [
+        429,
+        430
+      ],
+      "measured_limit_mm": 100,
+      "clearance_mm": [
+        100.0,
+        100.0
+      ]
+    }
+  },
+  "bank_tests": {
+    "rate_hz": 240,
+    "strikes": [
+      26,
+      28,
+      47,
+      75,
+      80
+    ],
+    "samples": 4281,
+    "upper_body_samples": 1797,
+    "body": 0,
+    "hands": 0,
+    "broom": 0,
+    "accessories": {
+      "short_felt": 0,
+      "long_felt": 0,
+      "skirt_felt": 0,
+      "short_straps": 0,
+      "long_straps": 0,
+      "skirt_straps": 0
+    },
+    "pip": {
+      "pad": {
+        "inside_volume": 0,
+        "minimum_ratio": 1.4316,
+        "closest_frame": 1486,
+        "closest_part": "back"
+      },
+      "shaft": {
+        "inside_volume": 0,
+        "minimum_ratio": 1.8121,
+        "closest_frame": 1486,
+        "closest_part": "back"
+      },
+      "straw": {
+        "inside_volume": 0,
+        "minimum_ratio": 1.1739,
+        "closest_frame": 1486,
+        "closest_part": "hindL"
+      }
+    },
+    "folds": {
+      "short_skirt": 0,
+      "long_skirt": 0,
+      "skirt_self": 0,
+      "tail_tail": 0,
+      "tail_self": 0
+    },
+    "events": [],
+    "leg_motion": [
+      {
+        "strike": 26,
+        "side": "left",
+        "bone": "thigh",
+        "frame": 444,
+        "peak_step_deg": 7.631
+      },
+      {
+        "strike": 28,
+        "side": "left",
+        "bone": "thigh",
+        "frame": 1550,
+        "peak_step_deg": 16.825
+      },
+      {
+        "strike": 47,
+        "side": "left",
+        "bone": "thigh",
+        "frame": 2472,
+        "peak_step_deg": 20.227
+      },
+      {
+        "strike": 75,
+        "side": "left",
+        "bone": "thigh",
+        "frame": 3372,
+        "peak_step_deg": 18.16
+      },
+      {
+        "strike": 80,
+        "side": "left",
+        "bone": "thigh",
+        "frame": 4129,
+        "peak_step_deg": 40.552
+      },
+      {
+        "strike": 26,
+        "side": "left",
+        "bone": "shin",
+        "frame": 787,
+        "peak_step_deg": 10.402
+      },
+      {
+        "strike": 28,
+        "side": "left",
+        "bone": "shin",
+        "frame": 1550,
+        "peak_step_deg": 12.384
+      },
+      {
+        "strike": 47,
+        "side": "left",
+        "bone": "shin",
+        "frame": 2472,
+        "peak_step_deg": 19.363
+      },
+      {
+        "strike": 75,
+        "side": "left",
+        "bone": "shin",
+        "frame": 3372,
+        "peak_step_deg": 15.532
+      },
+      {
+        "strike": 80,
+        "side": "left",
+        "bone": "shin",
+        "frame": 4129,
+        "peak_step_deg": 45.631
+      },
+      {
+        "strike": 26,
+        "side": "right",
+        "bone": "thigh",
+        "frame": 439,
+        "peak_step_deg": 12.012
+      },
+      {
+        "strike": 28,
+        "side": "right",
+        "bone": "thigh",
+        "frame": 1552,
+        "peak_step_deg": 10.374
+      },
+      {
+        "strike": 47,
+        "side": "right",
+        "bone": "thigh",
+        "frame": 2469,
+        "peak_step_deg": 16.923
+      },
+      {
+        "strike": 75,
+        "side": "right",
+        "bone": "thigh",
+        "frame": 3375,
+        "peak_step_deg": 8.462
+      },
+      {
+        "strike": 80,
+        "side": "right",
+        "bone": "thigh",
+        "frame": 3508,
+        "peak_step_deg": 18.082
+      },
+      {
+        "strike": 26,
+        "side": "right",
+        "bone": "shin",
+        "frame": 439,
+        "peak_step_deg": 11.874
+      },
+      {
+        "strike": 28,
+        "side": "right",
+        "bone": "shin",
+        "frame": 1552,
+        "peak_step_deg": 9.833
+      },
+      {
+        "strike": 47,
+        "side": "right",
+        "bone": "shin",
+        "frame": 2469,
+        "peak_step_deg": 14.09
+      },
+      {
+        "strike": 75,
+        "side": "right",
+        "bone": "shin",
+        "frame": 3375,
+        "peak_step_deg": 6.674
+      },
+      {
+        "strike": 80,
+        "side": "right",
+        "bone": "shin",
+        "frame": 3508,
+        "peak_step_deg": 21.221
+      }
+    ]
+  },
+  "wardrobe_result": "passed",
+  "outfit": {
+    "samples": 4281,
+    "vertices": 47181,
+    "triangles": 68500,
+    "bones": 71,
+    "impact_samples": 1592,
+    "triangle_counts": {
+      "short": 528,
+      "long": 528,
+      "skirt": 3520,
+      "straps": 704,
+      "felt": 21076
+    },
+    "joins": {
+      "waistband": 4281,
+      "hair_in_lining": 2741
+    },
+    "contacts": {
+      "short": 0,
+      "long": 0,
+      "skirt": 0,
+      "straps": 0,
+      "felt": 0
+    },
+    "impact_contacts": {
+      "short": 0,
+      "long": 0,
+      "skirt": 0,
+      "straps": 0,
+      "felt": 0
+    },
+    "contact_frames": 0,
+    "first_contacts": []
+  },
+  "first_contacts": []
+}

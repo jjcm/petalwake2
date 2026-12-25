@@ -1,0 +1,27 @@
+{
+  "location": "Riverside woods",
+  "seconds": [
+    3.9,
+    4.1
+  ],
+  "frames_compared": 273,
+  "rate_hz": 30,
+  "matching_flight": "Identical distance, height, terrain, obstacles and speed at each recorded sample",
+  "height_gain_m": 0.392,
+  "previous": {
+    "pitch_start_deg": 0.996,
+    "pitch_end_deg": -10.49,
+    "pitch_drop_deg": 11.486,
+    "peak_pitch_speed_deg_s": 103.5,
+    "full_take_peak_pitch_speed_deg_s": 103.5,
+    "minimum_camera_clearance_m": 2.561
+  },
+  "revised": {
+    "pitch_start_deg": 0.996,
+    "pitch_end_deg": -0.632,
+    "pitch_drop_deg": 1.628,
+    "peak_pitch_speed_deg_s": 9.51,
+    "full_take_peak_pitch_speed_deg_s": 18.3,
+    "minimum_camera_clearance_m": 2.561
+  }
+}

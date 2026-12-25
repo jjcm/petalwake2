@@ -1,0 +1,228 @@
+{
+  "study": "crossfall30",
+  "approaches": 480,
+  "controls_sha256": "df278a68b3bf0663cae02a5948e4002fb09d23e5d6851037439f8dc4b2adecec",
+  "changed_outcomes": [
+    {
+      "index": 74,
+      "inputs": "0:AQ|6:AQI|90:",
+      "earlier_tumble": true,
+      "new_tumble": false
+    },
+    {
+      "index": 125,
+      "inputs": "0:DQ|9:DQI|90:",
+      "earlier_tumble": true,
+      "new_tumble": false
+    },
+    {
+      "index": 235,
+      "inputs": "0:DQ|6:DQI|90:",
+      "earlier_tumble": false,
+      "new_tumble": true
+    },
+    {
+      "index": 338,
+      "inputs": "0:AWQ|6:AWQI|90:",
+      "earlier_tumble": false,
+      "new_tumble": true
+    }
+  ],
+  "paired_tumbles": 266,
+  "measure": "Vertical clearance in millimetres on the last tumble tick. Each arm uses the lower of sleeve and glove. Negative values extend below the sampled terrain.",
+  "earlier_matched": {
+    "falls": 266,
+    "tips": 1064,
+    "middle_mm": 8.75,
+    "p95_mm": 49.24,
+    "max_arm_mm": 287.3,
+    "max_boot_mm": 758.9,
+    "deepest_mm": -53.0,
+    "worst_index": 388,
+    "over_110_mm": [
+      19,
+      34,
+      77,
+      119,
+      141,
+      231,
+      269,
+      333,
+      361,
+      362,
+      365,
+      381,
+      388,
+      469,
+      477
+    ],
+    "median_roll_s": 1.433,
+    "peak_roll_s": 2.366,
+    "rise_entries": {
+      "side_L58": 82,
+      "side_L66": 8,
+      "side_L74": 43,
+      "side_R58": 67,
+      "side_R66": 13,
+      "side_R74": 52,
+      "side_R82": 1
+    },
+    "lost_support_after_catch": [
+      146
+    ],
+    "failed_to_stand": [],
+    "no_hat_bounce": [
+      173,
+      477
+    ],
+    "missing_hat": []
+  },
+  "new_matched": {
+    "falls": 266,
+    "tips": 1064,
+    "middle_mm": 8.7,
+    "p95_mm": 42.6,
+    "max_arm_mm": 95.7,
+    "max_boot_mm": 69.3,
+    "deepest_mm": -9.3,
+    "worst_index": 362,
+    "over_110_mm": [],
+    "median_roll_s": 1.433,
+    "peak_roll_s": 2.366,
+    "rise_entries": {
+      "knee_R50": 2,
+      "side_L58": 81,
+      "side_L66": 8,
+      "side_L74": 44,
+      "side_R58": 66,
+      "side_R66": 10,
+      "side_R74": 54,
+      "side_R82": 1
+    },
+    "lost_support_after_catch": [],
+    "failed_to_stand": [],
+    "no_hat_bounce": [
+      173,
+      477
+    ],
+    "missing_hat": []
+  },
+  "earlier_total": {
+    "falls": 268,
+    "tips": 1072,
+    "middle_mm": 8.75,
+    "p95_mm": 49.08,
+    "max_arm_mm": 287.3,
+    "max_boot_mm": 758.9,
+    "deepest_mm": -53.0,
+    "worst_index": 388,
+    "over_110_mm": [
+      19,
+      34,
+      77,
+      119,
+      141,
+      231,
+      269,
+      333,
+      361,
+      362,
+      365,
+      381,
+      388,
+      469,
+      477
+    ],
+    "median_roll_s": 1.433,
+    "peak_roll_s": 2.366,
+    "rise_entries": {
+      "side_L58": 84,
+      "side_L66": 8,
+      "side_L74": 43,
+      "side_R58": 67,
+      "side_R66": 13,
+      "side_R74": 52,
+      "side_R82": 1
+    },
+    "lost_support_after_catch": [
+      146
+    ],
+    "failed_to_stand": [],
+    "no_hat_bounce": [
+      173,
+      477
+    ],
+    "missing_hat": []
+  },
+  "new_total": {
+    "falls": 268,
+    "tips": 1072,
+    "middle_mm": 8.7,
+    "p95_mm": 42.6,
+    "max_arm_mm": 95.7,
+    "max_boot_mm": 69.3,
+    "deepest_mm": -9.3,
+    "worst_index": 362,
+    "over_110_mm": [],
+    "median_roll_s": 1.433,
+    "peak_roll_s": 2.366,
+    "rise_entries": {
+      "knee_R50": 2,
+      "side_L58": 81,
+      "side_L66": 8,
+      "side_L74": 44,
+      "side_R58": 66,
+      "side_R66": 10,
+      "side_R74": 56,
+      "side_R82": 1
+    },
+    "lost_support_after_catch": [],
+    "failed_to_stand": [],
+    "no_hat_bounce": [
+      173,
+      477
+    ],
+    "missing_hat": []
+  },
+  "hat_motion": {
+    "loose_hats": 268,
+    "measure": "Distance travelled by the detached crown in 200 ms. Only windows with at least 100 mm of ground clearance count.",
+    "eligible_falls": 263,
+    "windows": 3812,
+    "minimum_travel_mm": 177.5,
+    "under_25_mm": [],
+    "without_a_bounce": [
+      {
+        "approach": 173,
+        "drop_while_loose_m": 10.187,
+        "min_clearance_m": 3.466
+      },
+      {
+        "approach": 477,
+        "drop_while_loose_m": 10.241,
+        "min_clearance_m": 3.281
+      }
+    ]
+  },
+  "earlier_findings": [
+    [
+      "a boot or an arm failed to settle against the terrain"
+    ],
+    [
+      "a boot or an arm failed to settle against the terrain"
+    ],
+    [
+      "a boot or an arm failed to settle against the terrain"
+    ],
+    [
+      "a boot or an arm failed to settle against the terrain",
+      "rise_ankle_mps at frame 26306 exceeded 7.5"
+    ]
+  ],
+  "new_findings": [
+    [],
+    [],
+    [],
+    []
+  ]
+}

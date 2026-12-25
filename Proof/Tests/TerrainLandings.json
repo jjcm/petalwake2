@@ -1,0 +1,422 @@
+{
+  "study": "crossfall30",
+  "approaches": 480,
+  "controls_sha256": "df278a68b3bf0663cae02a5948e4002fb09d23e5d6851037439f8dc4b2adecec",
+  "changed_outcomes": [
+    {
+      "index": 22,
+      "inputs": "0:A|12:AI|90:",
+      "earlier_tumble": true,
+      "new_tumble": false
+    },
+    {
+      "index": 26,
+      "inputs": "0:AB|6:ABI|90:",
+      "earlier_tumble": true,
+      "new_tumble": false
+    },
+    {
+      "index": 126,
+      "inputs": "0:AB|12:ABI|90:",
+      "earlier_tumble": false,
+      "new_tumble": true
+    },
+    {
+      "index": 127,
+      "inputs": "0:DB|12:DBI|90:",
+      "earlier_tumble": true,
+      "new_tumble": false
+    },
+    {
+      "index": 283,
+      "inputs": "0:D|6:DI|90:",
+      "earlier_tumble": true,
+      "new_tumble": false
+    },
+    {
+      "index": 406,
+      "inputs": "0:AB|12:ABI|90:",
+      "earlier_tumble": false,
+      "new_tumble": true
+    },
+    {
+      "index": 443,
+      "inputs": "0:D|6:DI|90:",
+      "earlier_tumble": true,
+      "new_tumble": false
+    }
+  ],
+  "paired_tumbles": 263,
+  "measure": "Vertical clearance in millimetres on the last tumble tick. Each arm uses the lower of sleeve and glove. Negative values extend below the sampled terrain.",
+  "earlier_matched": {
+    "falls": 263,
+    "tips": 1052,
+    "middle_mm": 8.7,
+    "p95_mm": 42.55,
+    "max_arm_mm": 95.7,
+    "max_boot_mm": 69.3,
+    "deepest_mm": -9.3,
+    "worst_index": 362,
+    "over_110_mm": [],
+    "median_roll_s": 1.433,
+    "peak_roll_s": 2.366,
+    "rise_entries": {
+      "knee_R50": 2,
+      "side_L58": 81,
+      "side_L66": 8,
+      "side_L74": 43,
+      "side_R58": 66,
+      "side_R66": 9,
+      "side_R74": 53,
+      "side_R82": 1
+    },
+    "lost_support_after_catch": [],
+    "failed_to_stand": [],
+    "no_hat_bounce": [
+      173,
+      477
+    ],
+    "missing_hat": []
+  },
+  "new_matched": {
+    "falls": 263,
+    "tips": 1052,
+    "middle_mm": 8.55,
+    "p95_mm": 43.55,
+    "max_arm_mm": 105.8,
+    "max_boot_mm": 67.0,
+    "deepest_mm": -8.0,
+    "worst_index": 362,
+    "over_110_mm": [],
+    "median_roll_s": 1.433,
+    "peak_roll_s": 2.366,
+    "rise_entries": {
+      "knee_R50": 2,
+      "side_L58": 81,
+      "side_L66": 5,
+      "side_L74": 44,
+      "side_R58": 70,
+      "side_R66": 12,
+      "side_R74": 48,
+      "side_R82": 1
+    },
+    "lost_support_after_catch": [],
+    "failed_to_stand": [],
+    "no_hat_bounce": [
+      173,
+      447,
+      477
+    ],
+    "missing_hat": []
+  },
+  "earlier_total": {
+    "falls": 268,
+    "tips": 1072,
+    "middle_mm": 8.7,
+    "p95_mm": 43.07,
+    "max_arm_mm": 95.7,
+    "max_boot_mm": 69.3,
+    "deepest_mm": -9.3,
+    "worst_index": 362,
+    "over_110_mm": [],
+    "median_roll_s": 1.433,
+    "peak_roll_s": 2.366,
+    "rise_entries": {
+      "knee_R50": 2,
+      "side_L58": 81,
+      "side_L66": 8,
+      "side_L74": 44,
+      "side_R58": 66,
+      "side_R66": 10,
+      "side_R74": 56,
+      "side_R82": 1
+    },
+    "lost_support_after_catch": [],
+    "failed_to_stand": [],
+    "no_hat_bounce": [
+      173,
+      477
+    ],
+    "missing_hat": []
+  },
+  "new_total": {
+    "falls": 265,
+    "tips": 1060,
+    "middle_mm": 8.6,
+    "p95_mm": 43.51,
+    "max_arm_mm": 105.8,
+    "max_boot_mm": 67.0,
+    "deepest_mm": -8.0,
+    "worst_index": 362,
+    "over_110_mm": [],
+    "median_roll_s": 1.433,
+    "peak_roll_s": 2.366,
+    "rise_entries": {
+      "knee_R50": 2,
+      "side_L58": 81,
+      "side_L66": 5,
+      "side_L74": 44,
+      "side_R58": 71,
+      "side_R66": 12,
+      "side_R74": 49,
+      "side_R82": 1
+    },
+    "lost_support_after_catch": [],
+    "failed_to_stand": [],
+    "no_hat_bounce": [
+      173,
+      447,
+      477
+    ],
+    "missing_hat": []
+  },
+  "hat_motion": {
+    "loose_hats": 265,
+    "measure": "Distance travelled by the detached crown in 200 ms. Only windows with at least 100 mm of ground clearance count.",
+    "eligible_falls": 256,
+    "windows": 3831,
+    "minimum_travel_mm": 128.6,
+    "under_25_mm": [],
+    "without_a_bounce": [
+      {
+        "approach": 173,
+        "drop_while_loose_m": 10.187,
+        "min_clearance_m": 3.466
+      },
+      {
+        "approach": 447,
+        "drop_while_loose_m": 5.815,
+        "min_clearance_m": 0.006
+      },
+      {
+        "approach": 477,
+        "drop_while_loose_m": 10.244,
+        "min_clearance_m": 3.259
+      }
+    ]
+  },
+  "earlier_findings": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "new_findings": [
+    [],
+    [],
+    [],
+    []
+  ],
+  "entry_measure": "Last sample before the first landing request. Positions and clearance in metres.",
+  "changed_approaches": [
+    {
+      "index": 22,
+      "distance_apart_m": 4.201,
+      "earlier": {
+        "before_hold": {
+          "x": -350.122,
+          "y": -157.767,
+          "z": 111.867,
+          "speed": 34.232,
+          "cover": 6.484,
+          "pitch": 39.33
+        },
+        "outcome": "fall",
+        "input": "0:A|12:AI|90:"
+      },
+      "current": {
+        "before_hold": {
+          "x": -350.115,
+          "y": -157.764,
+          "z": 107.666,
+          "speed": 40.248,
+          "cover": 2.293,
+          "pitch": 39.53
+        },
+        "outcome": "aloft",
+        "input": "0:A|12:AI|90:"
+      }
+    },
+    {
+      "index": 26,
+      "distance_apart_m": 0.688,
+      "earlier": {
+        "before_hold": {
+          "x": -369.706,
+          "y": -171.761,
+          "z": 126.403,
+          "speed": 48.634,
+          "cover": 0.901,
+          "pitch": 20.23
+        },
+        "outcome": "fall",
+        "input": "0:AB|6:ABI|90:"
+      },
+      "current": {
+        "before_hold": {
+          "x": -369.755,
+          "y": -171.509,
+          "z": 125.765,
+          "speed": 41.088,
+          "cover": 0.926,
+          "pitch": 20.53
+        },
+        "outcome": "aloft",
+        "input": "0:AB|6:ABI|90:"
+      }
+    },
+    {
+      "index": 126,
+      "distance_apart_m": 3.185,
+      "earlier": {
+        "before_hold": {
+          "x": 843.102,
+          "y": 371.677,
+          "z": 116.646,
+          "speed": 57.742,
+          "cover": 2.034,
+          "pitch": 6.76
+        },
+        "outcome": "aloft",
+        "input": "0:AB|12:ABI|90:"
+      },
+      "current": {
+        "before_hold": {
+          "x": 843.192,
+          "y": 371.359,
+          "z": 119.814,
+          "speed": 57.254,
+          "cover": 5.297,
+          "pitch": 12.19
+        },
+        "outcome": "fall",
+        "input": "0:AB|12:ABI|90:"
+      }
+    },
+    {
+      "index": 127,
+      "distance_apart_m": 5.446,
+      "earlier": {
+        "before_hold": {
+          "x": 841.897,
+          "y": 371.33,
+          "z": 116.673,
+          "speed": 58.31,
+          "cover": 1.782,
+          "pitch": 7.81
+        },
+        "outcome": "fall",
+        "input": "0:DB|12:DBI|90:"
+      },
+      "current": {
+        "before_hold": {
+          "x": 842.02,
+          "y": 370.987,
+          "z": 122.107,
+          "speed": 61.837,
+          "cover": 7.304,
+          "pitch": 19.82
+        },
+        "outcome": "aloft",
+        "input": "0:DB|12:DBI|90:"
+      }
+    },
+    {
+      "index": 283,
+      "distance_apart_m": 1.115,
+      "earlier": {
+        "before_hold": {
+          "x": -714.491,
+          "y": -260.373,
+          "z": 255.87,
+          "speed": 36.958,
+          "cover": 2.773,
+          "pitch": 19.27
+        },
+        "outcome": "fall",
+        "input": "0:D|6:DI|90:"
+      },
+      "current": {
+        "before_hold": {
+          "x": -715.377,
+          "y": -259.702,
+          "z": 255.782,
+          "speed": 31.847,
+          "cover": 5.105,
+          "pitch": 19.43
+        },
+        "outcome": "aloft",
+        "input": "0:D|6:DI|90:"
+      }
+    },
+    {
+      "index": 406,
+      "distance_apart_m": 1.453,
+      "earlier": {
+        "before_hold": {
+          "x": 329.677,
+          "y": 148.579,
+          "z": 57.35,
+          "speed": 50.523,
+          "cover": 3.239,
+          "pitch": 42.28
+        },
+        "outcome": "aloft",
+        "input": "0:AB|12:ABI|90:"
+      },
+      "current": {
+        "before_hold": {
+          "x": 329.735,
+          "y": 147.912,
+          "z": 56.06,
+          "speed": 50.682,
+          "cover": 1.87,
+          "pitch": 42.47
+        },
+        "outcome": "fall",
+        "input": "0:AB|12:ABI|90:"
+      }
+    },
+    {
+      "index": 443,
+      "distance_apart_m": 0.758,
+      "earlier": {
+        "before_hold": {
+          "x": 865.634,
+          "y": 385.639,
+          "z": 116.455,
+          "speed": 30.243,
+          "cover": 3.392,
+          "pitch": -5.24
+        },
+        "outcome": "fall",
+        "input": "0:D|6:DI|90:"
+      },
+      "current": {
+        "before_hold": {
+          "x": 865.643,
+          "y": 385.629,
+          "z": 117.213,
+          "speed": 29.171,
+          "cover": 4.146,
+          "pitch": 0.25
+        },
+        "outcome": "landed",
+        "input": "0:D|6:DI|90:"
+      }
+    }
+  ],
+  "earlier_outcomes": {
+    "aloft": 197,
+    "fall": 268,
+    "landed": 15
+  },
+  "current_outcomes": {
+    "aloft": 199,
+    "fall": 265,
+    "landed": 16
+  },
+  "executable_sha256": "3e17197fd7458a02894248d9ccb3c58fa95453f0a7680975ec0db46005927e30",
+  "earlier_sha256": "4e817f4e1157d8f50dc30ed2db25dd19a4bcf01e013f0a82bed5ffc286eee1a4",
+  "repeat_approaches": 480
+}

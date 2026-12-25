@@ -1,0 +1,73 @@
+{
+  "frames": 240,
+  "fps": 30,
+  "matched_sha256": {
+    "takes.csv": "a84176d317cc1f3a013af3a422e4c7e443bf42d995608999313fb240e84da64f",
+    "neighbours.csv": "d56ae9021501bacbae9e7f48df999b1d31e8c82a990ef144390389b9aec9827f"
+  },
+  "before": {
+    "images": 93,
+    "frame_zero_sha256": "0b3effe592204f00a041f5aa26f345df3f1416d94c4707c52f8f415f4413e971",
+    "first_resolved_frame": 33,
+    "unresolved": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "checked": 42,
+    "red_blue_frame_zero": [
+      0.0016,
+      0.0
+    ],
+    "red_blue_minimum": [
+      0.0011,
+      0.0
+    ]
+  },
+  "after": {
+    "images": 93,
+    "frame_zero_sha256": "071b65188fb00605e01d3b05735dcc7915377616011dcc18b652ce4a1275c31a",
+    "first_resolved_frame": 0,
+    "unresolved": [],
+    "checked": 42,
+    "red_blue_frame_zero": [
+      0.2316,
+      0.2644
+    ],
+    "red_blue_minimum": [
+      0.2056,
+      0.2131
+    ]
+  },
+  "sha256": "86de90f98e2ce70e990e0da7261e14c67921dfcca426e0ce13bfbf09a39eaeec"
+}

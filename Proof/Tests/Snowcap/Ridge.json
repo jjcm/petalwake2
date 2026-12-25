@@ -1,0 +1,770 @@
+{
+  "earlier": {
+    "rates": [
+      30,
+      42,
+      138,
+      144,
+      198,
+      240
+    ],
+    "takes_sha256": {
+      "30": "d3b2916ba6c6c7f2eed73b4c5fb46bcfbb36ef18029da033b455d016ba6b4477",
+      "42": "303aaac662250e87b6f53be23a5e009a217e94959c74e6b2bf0064dd1af6f60e",
+      "138": "0faa25e301b1cd0321fd430a3566d7d7a6d2c87a086aeac1b423e468d582e8e3",
+      "144": "9097818a1a2dcc8fddb50954574d4dd02763912e38b699cb1b362eb123440fff",
+      "198": "f3a121ed3c8bd3ee3c16a32ba5b41ab6fadef5e4bd5d7d607ccf11204f04b547",
+      "240": "fe93e96e330e0d27003900a81e82644118694f5a7935a93680b7e76be90cd1a8"
+    },
+    "measure": "Maximum distance to the 30 Hz path at 1/6 s intervals. Peak upward acceleration uses every consecutive pair of vertical velocities.",
+    "trials": [
+      {
+        "pass": "Ridge",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 525.33
+      },
+      {
+        "pass": "East",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 527.94
+      },
+      {
+        "pass": "West",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 524.4
+      },
+      {
+        "pass": "Clockwise",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 524.76
+      },
+      {
+        "pass": "Counterclockwise",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 537.24
+      },
+      {
+        "pass": "Early dive",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 518.07
+      },
+      {
+        "pass": "Late dive",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 527.79
+      },
+      {
+        "pass": "Cape",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 378.21
+      },
+      {
+        "pass": "Cape clockwise",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 379.95
+      },
+      {
+        "pass": "Cape counterclockwise",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 338.73
+      },
+      {
+        "pass": "Ridge",
+        "hz": 42,
+        "max_position_delta_m": 0.0697,
+        "peak_up_acceleration_m_s2": 525.67
+      },
+      {
+        "pass": "East",
+        "hz": 42,
+        "max_position_delta_m": 0.0532,
+        "peak_up_acceleration_m_s2": 528.32
+      },
+      {
+        "pass": "West",
+        "hz": 42,
+        "max_position_delta_m": 0.0922,
+        "peak_up_acceleration_m_s2": 524.87
+      },
+      {
+        "pass": "Clockwise",
+        "hz": 42,
+        "max_position_delta_m": 0.0573,
+        "peak_up_acceleration_m_s2": 524.58
+      },
+      {
+        "pass": "Counterclockwise",
+        "hz": 42,
+        "max_position_delta_m": 0.0803,
+        "peak_up_acceleration_m_s2": 537.22
+      },
+      {
+        "pass": "Early dive",
+        "hz": 42,
+        "max_position_delta_m": 0.04,
+        "peak_up_acceleration_m_s2": 517.9
+      },
+      {
+        "pass": "Late dive",
+        "hz": 42,
+        "max_position_delta_m": 0.1929,
+        "peak_up_acceleration_m_s2": 688.51
+      },
+      {
+        "pass": "Cape",
+        "hz": 42,
+        "max_position_delta_m": 0.0447,
+        "peak_up_acceleration_m_s2": 406.98
+      },
+      {
+        "pass": "Cape clockwise",
+        "hz": 42,
+        "max_position_delta_m": 0.1482,
+        "peak_up_acceleration_m_s2": 415.04
+      },
+      {
+        "pass": "Cape counterclockwise",
+        "hz": 42,
+        "max_position_delta_m": 0.04,
+        "peak_up_acceleration_m_s2": 386.36
+      },
+      {
+        "pass": "Ridge",
+        "hz": 138,
+        "max_position_delta_m": 1.0553,
+        "peak_up_acceleration_m_s2": 640.04
+      },
+      {
+        "pass": "East",
+        "hz": 138,
+        "max_position_delta_m": 0.354,
+        "peak_up_acceleration_m_s2": 528.82
+      },
+      {
+        "pass": "West",
+        "hz": 138,
+        "max_position_delta_m": 0.0907,
+        "peak_up_acceleration_m_s2": 525.23
+      },
+      {
+        "pass": "Clockwise",
+        "hz": 138,
+        "max_position_delta_m": 0.0624,
+        "peak_up_acceleration_m_s2": 525.09
+      },
+      {
+        "pass": "Counterclockwise",
+        "hz": 138,
+        "max_position_delta_m": 0.1652,
+        "peak_up_acceleration_m_s2": 537.37
+      },
+      {
+        "pass": "Early dive",
+        "hz": 138,
+        "max_position_delta_m": 0.0665,
+        "peak_up_acceleration_m_s2": 518.6
+      },
+      {
+        "pass": "Late dive",
+        "hz": 138,
+        "max_position_delta_m": 0.8202,
+        "peak_up_acceleration_m_s2": 3320.83
+      },
+      {
+        "pass": "Cape",
+        "hz": 138,
+        "max_position_delta_m": 0.0462,
+        "peak_up_acceleration_m_s2": 470.03
+      },
+      {
+        "pass": "Cape clockwise",
+        "hz": 138,
+        "max_position_delta_m": 0.0995,
+        "peak_up_acceleration_m_s2": 461.2
+      },
+      {
+        "pass": "Cape counterclockwise",
+        "hz": 138,
+        "max_position_delta_m": 0.0968,
+        "peak_up_acceleration_m_s2": 427.66
+      },
+      {
+        "pass": "Ridge",
+        "hz": 144,
+        "max_position_delta_m": 1.1112,
+        "peak_up_acceleration_m_s2": 746.5
+      },
+      {
+        "pass": "East",
+        "hz": 144,
+        "max_position_delta_m": 0.3393,
+        "peak_up_acceleration_m_s2": 528.91
+      },
+      {
+        "pass": "West",
+        "hz": 144,
+        "max_position_delta_m": 0.1444,
+        "peak_up_acceleration_m_s2": 525.02
+      },
+      {
+        "pass": "Clockwise",
+        "hz": 144,
+        "max_position_delta_m": 0.07,
+        "peak_up_acceleration_m_s2": 525.17
+      },
+      {
+        "pass": "Counterclockwise",
+        "hz": 144,
+        "max_position_delta_m": 0.3264,
+        "peak_up_acceleration_m_s2": 537.41
+      },
+      {
+        "pass": "Early dive",
+        "hz": 144,
+        "max_position_delta_m": 0.1044,
+        "peak_up_acceleration_m_s2": 518.54
+      },
+      {
+        "pass": "Late dive",
+        "hz": 144,
+        "max_position_delta_m": 1.5154,
+        "peak_up_acceleration_m_s2": 4148.78
+      },
+      {
+        "pass": "Cape",
+        "hz": 144,
+        "max_position_delta_m": 0.0614,
+        "peak_up_acceleration_m_s2": 459.94
+      },
+      {
+        "pass": "Cape clockwise",
+        "hz": 144,
+        "max_position_delta_m": 0.085,
+        "peak_up_acceleration_m_s2": 482.11
+      },
+      {
+        "pass": "Cape counterclockwise",
+        "hz": 144,
+        "max_position_delta_m": 0.1565,
+        "peak_up_acceleration_m_s2": 437.62
+      },
+      {
+        "pass": "Ridge",
+        "hz": 198,
+        "max_position_delta_m": 0.3347,
+        "peak_up_acceleration_m_s2": 526.28
+      },
+      {
+        "pass": "East",
+        "hz": 198,
+        "max_position_delta_m": 0.3623,
+        "peak_up_acceleration_m_s2": 528.86
+      },
+      {
+        "pass": "West",
+        "hz": 198,
+        "max_position_delta_m": 0.346,
+        "peak_up_acceleration_m_s2": 525.29
+      },
+      {
+        "pass": "Clockwise",
+        "hz": 198,
+        "max_position_delta_m": 0.4464,
+        "peak_up_acceleration_m_s2": 823.48
+      },
+      {
+        "pass": "Counterclockwise",
+        "hz": 198,
+        "max_position_delta_m": 0.6591,
+        "peak_up_acceleration_m_s2": 537.57
+      },
+      {
+        "pass": "Early dive",
+        "hz": 198,
+        "max_position_delta_m": 0.277,
+        "peak_up_acceleration_m_s2": 518.56
+      },
+      {
+        "pass": "Late dive",
+        "hz": 198,
+        "max_position_delta_m": 7.5273,
+        "peak_up_acceleration_m_s2": 9925.74
+      },
+      {
+        "pass": "Cape",
+        "hz": 198,
+        "max_position_delta_m": 0.1008,
+        "peak_up_acceleration_m_s2": 456.98
+      },
+      {
+        "pass": "Cape clockwise",
+        "hz": 198,
+        "max_position_delta_m": 0.1423,
+        "peak_up_acceleration_m_s2": 464.9
+      },
+      {
+        "pass": "Cape counterclockwise",
+        "hz": 198,
+        "max_position_delta_m": 0.5002,
+        "peak_up_acceleration_m_s2": 441.14
+      },
+      {
+        "pass": "Ridge",
+        "hz": 240,
+        "max_position_delta_m": 0.4819,
+        "peak_up_acceleration_m_s2": 526.32
+      },
+      {
+        "pass": "East",
+        "hz": 240,
+        "max_position_delta_m": 0.3908,
+        "peak_up_acceleration_m_s2": 528.96
+      },
+      {
+        "pass": "West",
+        "hz": 240,
+        "max_position_delta_m": 0.4733,
+        "peak_up_acceleration_m_s2": 525.36
+      },
+      {
+        "pass": "Clockwise",
+        "hz": 240,
+        "max_position_delta_m": 0.3837,
+        "peak_up_acceleration_m_s2": 525.6
+      },
+      {
+        "pass": "Counterclockwise",
+        "hz": 240,
+        "max_position_delta_m": 0.8681,
+        "peak_up_acceleration_m_s2": 537.6
+      },
+      {
+        "pass": "Early dive",
+        "hz": 240,
+        "max_position_delta_m": 0.4131,
+        "peak_up_acceleration_m_s2": 518.64
+      },
+      {
+        "pass": "Late dive",
+        "hz": 240,
+        "max_position_delta_m": 2.2686,
+        "peak_up_acceleration_m_s2": 7934.88
+      },
+      {
+        "pass": "Cape",
+        "hz": 240,
+        "max_position_delta_m": 0.1301,
+        "peak_up_acceleration_m_s2": 454.8
+      },
+      {
+        "pass": "Cape clockwise",
+        "hz": 240,
+        "max_position_delta_m": 0.1874,
+        "peak_up_acceleration_m_s2": 469.92
+      },
+      {
+        "pass": "Cape counterclockwise",
+        "hz": 240,
+        "max_position_delta_m": 0.5033,
+        "peak_up_acceleration_m_s2": 432.24
+      }
+    ],
+    "max_position_delta_m": 7.5273,
+    "peak_up_acceleration_m_s2": 9925.74,
+    "executable_sha256": "733870e6e14032c8d349a96dd39e033f9282492b4546b2b16b2c1233c3a8d11f"
+  },
+  "current": {
+    "rates": [
+      30,
+      42,
+      138,
+      144,
+      198,
+      240
+    ],
+    "takes_sha256": {
+      "30": "d3b2916ba6c6c7f2eed73b4c5fb46bcfbb36ef18029da033b455d016ba6b4477",
+      "42": "303aaac662250e87b6f53be23a5e009a217e94959c74e6b2bf0064dd1af6f60e",
+      "138": "0faa25e301b1cd0321fd430a3566d7d7a6d2c87a086aeac1b423e468d582e8e3",
+      "144": "9097818a1a2dcc8fddb50954574d4dd02763912e38b699cb1b362eb123440fff",
+      "198": "f3a121ed3c8bd3ee3c16a32ba5b41ab6fadef5e4bd5d7d607ccf11204f04b547",
+      "240": "fe93e96e330e0d27003900a81e82644118694f5a7935a93680b7e76be90cd1a8"
+    },
+    "measure": "Maximum distance to the 30 Hz path at 1/6 s intervals. Peak upward acceleration uses every consecutive pair of vertical velocities.",
+    "trials": [
+      {
+        "pass": "Ridge",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 405.69
+      },
+      {
+        "pass": "East",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 525.12
+      },
+      {
+        "pass": "West",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 422.67
+      },
+      {
+        "pass": "Clockwise",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 472.68
+      },
+      {
+        "pass": "Counterclockwise",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 517.92
+      },
+      {
+        "pass": "Early dive",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 388.38
+      },
+      {
+        "pass": "Late dive",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 522.48
+      },
+      {
+        "pass": "Cape",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 186.0
+      },
+      {
+        "pass": "Cape clockwise",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 209.46
+      },
+      {
+        "pass": "Cape counterclockwise",
+        "hz": 30,
+        "max_position_delta_m": 0.0,
+        "peak_up_acceleration_m_s2": 186.3
+      },
+      {
+        "pass": "Ridge",
+        "hz": 42,
+        "max_position_delta_m": 0.072,
+        "peak_up_acceleration_m_s2": 444.82
+      },
+      {
+        "pass": "East",
+        "hz": 42,
+        "max_position_delta_m": 0.1889,
+        "peak_up_acceleration_m_s2": 525.04
+      },
+      {
+        "pass": "West",
+        "hz": 42,
+        "max_position_delta_m": 0.4816,
+        "peak_up_acceleration_m_s2": 482.41
+      },
+      {
+        "pass": "Clockwise",
+        "hz": 42,
+        "max_position_delta_m": 0.0917,
+        "peak_up_acceleration_m_s2": 503.29
+      },
+      {
+        "pass": "Counterclockwise",
+        "hz": 42,
+        "max_position_delta_m": 0.1567,
+        "peak_up_acceleration_m_s2": 525.34
+      },
+      {
+        "pass": "Early dive",
+        "hz": 42,
+        "max_position_delta_m": 0.5459,
+        "peak_up_acceleration_m_s2": 420.04
+      },
+      {
+        "pass": "Late dive",
+        "hz": 42,
+        "max_position_delta_m": 0.1557,
+        "peak_up_acceleration_m_s2": 522.73
+      },
+      {
+        "pass": "Cape",
+        "hz": 42,
+        "max_position_delta_m": 0.0405,
+        "peak_up_acceleration_m_s2": 187.07
+      },
+      {
+        "pass": "Cape clockwise",
+        "hz": 42,
+        "max_position_delta_m": 0.0605,
+        "peak_up_acceleration_m_s2": 210.25
+      },
+      {
+        "pass": "Cape counterclockwise",
+        "hz": 42,
+        "max_position_delta_m": 0.0933,
+        "peak_up_acceleration_m_s2": 186.69
+      },
+      {
+        "pass": "Ridge",
+        "hz": 138,
+        "max_position_delta_m": 0.3006,
+        "peak_up_acceleration_m_s2": 524.68
+      },
+      {
+        "pass": "East",
+        "hz": 138,
+        "max_position_delta_m": 0.3042,
+        "peak_up_acceleration_m_s2": 525.37
+      },
+      {
+        "pass": "West",
+        "hz": 138,
+        "max_position_delta_m": 0.272,
+        "peak_up_acceleration_m_s2": 524.4
+      },
+      {
+        "pass": "Clockwise",
+        "hz": 138,
+        "max_position_delta_m": 0.29,
+        "peak_up_acceleration_m_s2": 524.68
+      },
+      {
+        "pass": "Counterclockwise",
+        "hz": 138,
+        "max_position_delta_m": 0.2975,
+        "peak_up_acceleration_m_s2": 525.37
+      },
+      {
+        "pass": "Early dive",
+        "hz": 138,
+        "max_position_delta_m": 0.0437,
+        "peak_up_acceleration_m_s2": 472.79
+      },
+      {
+        "pass": "Late dive",
+        "hz": 138,
+        "max_position_delta_m": 0.3667,
+        "peak_up_acceleration_m_s2": 524.54
+      },
+      {
+        "pass": "Cape",
+        "hz": 138,
+        "max_position_delta_m": 0.0278,
+        "peak_up_acceleration_m_s2": 187.68
+      },
+      {
+        "pass": "Cape clockwise",
+        "hz": 138,
+        "max_position_delta_m": 0.0247,
+        "peak_up_acceleration_m_s2": 222.87
+      },
+      {
+        "pass": "Cape counterclockwise",
+        "hz": 138,
+        "max_position_delta_m": 0.0769,
+        "peak_up_acceleration_m_s2": 399.1
+      },
+      {
+        "pass": "Ridge",
+        "hz": 144,
+        "max_position_delta_m": 0.3932,
+        "peak_up_acceleration_m_s2": 524.59
+      },
+      {
+        "pass": "East",
+        "hz": 144,
+        "max_position_delta_m": 0.2739,
+        "peak_up_acceleration_m_s2": 525.31
+      },
+      {
+        "pass": "West",
+        "hz": 144,
+        "max_position_delta_m": 0.4697,
+        "peak_up_acceleration_m_s2": 524.45
+      },
+      {
+        "pass": "Clockwise",
+        "hz": 144,
+        "max_position_delta_m": 0.3542,
+        "peak_up_acceleration_m_s2": 524.59
+      },
+      {
+        "pass": "Counterclockwise",
+        "hz": 144,
+        "max_position_delta_m": 0.1473,
+        "peak_up_acceleration_m_s2": 525.31
+      },
+      {
+        "pass": "Early dive",
+        "hz": 144,
+        "max_position_delta_m": 0.4725,
+        "peak_up_acceleration_m_s2": 455.9
+      },
+      {
+        "pass": "Late dive",
+        "hz": 144,
+        "max_position_delta_m": 0.1351,
+        "peak_up_acceleration_m_s2": 524.59
+      },
+      {
+        "pass": "Cape",
+        "hz": 144,
+        "max_position_delta_m": 0.0425,
+        "peak_up_acceleration_m_s2": 187.63
+      },
+      {
+        "pass": "Cape clockwise",
+        "hz": 144,
+        "max_position_delta_m": 0.0637,
+        "peak_up_acceleration_m_s2": 223.34
+      },
+      {
+        "pass": "Cape counterclockwise",
+        "hz": 144,
+        "max_position_delta_m": 0.1658,
+        "peak_up_acceleration_m_s2": 399.17
+      },
+      {
+        "pass": "Ridge",
+        "hz": 198,
+        "max_position_delta_m": 0.5134,
+        "peak_up_acceleration_m_s2": 524.5
+      },
+      {
+        "pass": "East",
+        "hz": 198,
+        "max_position_delta_m": 0.3624,
+        "peak_up_acceleration_m_s2": 525.29
+      },
+      {
+        "pass": "West",
+        "hz": 198,
+        "max_position_delta_m": 0.6287,
+        "peak_up_acceleration_m_s2": 524.5
+      },
+      {
+        "pass": "Clockwise",
+        "hz": 198,
+        "max_position_delta_m": 0.6644,
+        "peak_up_acceleration_m_s2": 524.7
+      },
+      {
+        "pass": "Counterclockwise",
+        "hz": 198,
+        "max_position_delta_m": 0.2444,
+        "peak_up_acceleration_m_s2": 525.49
+      },
+      {
+        "pass": "Early dive",
+        "hz": 198,
+        "max_position_delta_m": 0.1389,
+        "peak_up_acceleration_m_s2": 477.77
+      },
+      {
+        "pass": "Late dive",
+        "hz": 198,
+        "max_position_delta_m": 0.2476,
+        "peak_up_acceleration_m_s2": 524.5
+      },
+      {
+        "pass": "Cape",
+        "hz": 198,
+        "max_position_delta_m": 0.0987,
+        "peak_up_acceleration_m_s2": 187.7
+      },
+      {
+        "pass": "Cape clockwise",
+        "hz": 198,
+        "max_position_delta_m": 0.1821,
+        "peak_up_acceleration_m_s2": 225.72
+      },
+      {
+        "pass": "Cape counterclockwise",
+        "hz": 198,
+        "max_position_delta_m": 0.1291,
+        "peak_up_acceleration_m_s2": 398.97
+      },
+      {
+        "pass": "Ridge",
+        "hz": 240,
+        "max_position_delta_m": 0.4693,
+        "peak_up_acceleration_m_s2": 524.64
+      },
+      {
+        "pass": "East",
+        "hz": 240,
+        "max_position_delta_m": 0.1313,
+        "peak_up_acceleration_m_s2": 525.36
+      },
+      {
+        "pass": "West",
+        "hz": 240,
+        "max_position_delta_m": 0.1805,
+        "peak_up_acceleration_m_s2": 524.4
+      },
+      {
+        "pass": "Clockwise",
+        "hz": 240,
+        "max_position_delta_m": 0.4951,
+        "peak_up_acceleration_m_s2": 524.64
+      },
+      {
+        "pass": "Counterclockwise",
+        "hz": 240,
+        "max_position_delta_m": 0.1967,
+        "peak_up_acceleration_m_s2": 525.36
+      },
+      {
+        "pass": "Early dive",
+        "hz": 240,
+        "max_position_delta_m": 0.1836,
+        "peak_up_acceleration_m_s2": 480.24
+      },
+      {
+        "pass": "Late dive",
+        "hz": 240,
+        "max_position_delta_m": 0.1836,
+        "peak_up_acceleration_m_s2": 524.64
+      },
+      {
+        "pass": "Cape",
+        "hz": 240,
+        "max_position_delta_m": 0.1288,
+        "peak_up_acceleration_m_s2": 187.68
+      },
+      {
+        "pass": "Cape clockwise",
+        "hz": 240,
+        "max_position_delta_m": 0.1811,
+        "peak_up_acceleration_m_s2": 226.32
+      },
+      {
+        "pass": "Cape counterclockwise",
+        "hz": 240,
+        "max_position_delta_m": 0.1643,
+        "peak_up_acceleration_m_s2": 399.12
+      }
+    ],
+    "max_position_delta_m": 0.6644,
+    "peak_up_acceleration_m_s2": 525.49,
+    "executable_sha256": "3e17197fd7458a02894248d9ccb3c58fa95453f0a7680975ec0db46005927e30"
+  }
+}

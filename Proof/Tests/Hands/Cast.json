@@ -1,0 +1,202 @@
+{
+  "Lark": {
+    "samples": 4831,
+    "max_length_drift_mm": 3e-05,
+    "tip_range_mm": {
+      "Left": {
+        "Thumb": 18.56,
+        "Index": 26.25,
+        "Middle": 40.57,
+        "Ring": 38.62,
+        "Pinky": 33.41
+      },
+      "Right": {
+        "Thumb": 26.97,
+        "Index": 42.3,
+        "Middle": 53.5,
+        "Ring": 46.57,
+        "Pinky": 41.8
+      }
+    },
+    "bind_deviation_mm": 0.00018,
+    "measured_vs_animated": {
+      "frames_over_half_mm": 3420,
+      "max_mm": 27.89
+    }
+  },
+  "Briony": {
+    "samples": 516,
+    "max_length_drift_mm": 3e-05,
+    "tip_range_mm": {
+      "Left": {
+        "Thumb": 22.93,
+        "Index": 34.33,
+        "Middle": 48.98,
+        "Ring": 54.47,
+        "Pinky": 51.57
+      },
+      "Right": {
+        "Thumb": 23.19,
+        "Index": 42.15,
+        "Middle": 55.8,
+        "Ring": 64.43,
+        "Pinky": 59.78
+      }
+    },
+    "bind_deviation_mm": 0.00024,
+    "measured_vs_animated": {
+      "frames_over_half_mm": 143,
+      "max_mm": 19.46
+    }
+  },
+  "Anja": {
+    "samples": 516,
+    "max_length_drift_mm": 3e-05,
+    "tip_range_mm": {
+      "Left": {
+        "Thumb": 22.52,
+        "Index": 32.05,
+        "Middle": 48.43,
+        "Ring": 52.32,
+        "Pinky": 51.66
+      },
+      "Right": {
+        "Thumb": 29.52,
+        "Index": 45.61,
+        "Middle": 58.28,
+        "Ring": 64.44,
+        "Pinky": 61.97
+      }
+    },
+    "bind_deviation_mm": 0.0003,
+    "measured_vs_animated": {
+      "frames_over_half_mm": 365,
+      "max_mm": 33.8
+    }
+  },
+  "Oren": {
+    "samples": 516,
+    "max_length_drift_mm": 3e-05,
+    "tip_range_mm": {
+      "Left": {
+        "Thumb": 20.53,
+        "Index": 26.2,
+        "Middle": 36.23,
+        "Ring": 39.9,
+        "Pinky": 30.88
+      },
+      "Right": {
+        "Thumb": 26.13,
+        "Index": 32.7,
+        "Middle": 40.97,
+        "Ring": 43.83,
+        "Pinky": 31.83
+      }
+    },
+    "bind_deviation_mm": 0.0003,
+    "measured_vs_animated": {
+      "frames_over_half_mm": 424,
+      "max_mm": 14.96
+    }
+  },
+  "Nils": {
+    "samples": 516,
+    "max_length_drift_mm": 3e-05,
+    "tip_range_mm": {
+      "Left": {
+        "Thumb": 23.5,
+        "Index": 27.53,
+        "Middle": 37.74,
+        "Ring": 43.26,
+        "Pinky": 39.61
+      },
+      "Right": {
+        "Thumb": 31.88,
+        "Index": 50.63,
+        "Middle": 41.45,
+        "Ring": 42.74,
+        "Pinky": 39.33
+      }
+    },
+    "bind_deviation_mm": 0.00017,
+    "measured_vs_animated": {
+      "frames_over_half_mm": 84,
+      "max_mm": 18.23
+    }
+  },
+  "Rosa": {
+    "samples": 516,
+    "max_length_drift_mm": 3e-05,
+    "tip_range_mm": {
+      "Left": {
+        "Thumb": 21.23,
+        "Index": 24.19,
+        "Middle": 37.04,
+        "Ring": 35.3,
+        "Pinky": 36.94
+      },
+      "Right": {
+        "Thumb": 26.53,
+        "Index": 33.64,
+        "Middle": 36.29,
+        "Ring": 33.11,
+        "Pinky": 30.34
+      }
+    },
+    "bind_deviation_mm": 0.00019,
+    "measured_vs_animated": {
+      "frames_over_half_mm": 320,
+      "max_mm": 21.27
+    }
+  },
+  "Kit": {
+    "samples": 517,
+    "max_length_drift_mm": 3e-05,
+    "tip_range_mm": {
+      "Left": {
+        "Thumb": 16.15,
+        "Index": 27.17,
+        "Middle": 34.88,
+        "Ring": 31.5,
+        "Pinky": 34.21
+      },
+      "Right": {
+        "Thumb": 17.34,
+        "Index": 38.66,
+        "Middle": 36.51,
+        "Ring": 33.66,
+        "Pinky": 31.06
+      }
+    },
+    "bind_deviation_mm": 0.0002,
+    "measured_vs_animated": {
+      "frames_over_half_mm": 266,
+      "max_mm": 18.8
+    }
+  },
+  "Tilda": {
+    "samples": 516,
+    "max_length_drift_mm": 3e-05,
+    "tip_range_mm": {
+      "Left": {
+        "Thumb": 22.62,
+        "Index": 35.22,
+        "Middle": 53.5,
+        "Ring": 53.99,
+        "Pinky": 46.65
+      },
+      "Right": {
+        "Thumb": 23.89,
+        "Index": 34.23,
+        "Middle": 49.07,
+        "Ring": 49.63,
+        "Pinky": 44.12
+      }
+    },
+    "bind_deviation_mm": 0.00023,
+    "measured_vs_animated": {
+      "frames_over_half_mm": 268,
+      "max_mm": 28.85
+    }
+  }
+}

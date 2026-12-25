@@ -1,0 +1,296 @@
+{
+  "scope": "Each camera follows the same 118 approaches. A steady section is a sliding 0.2-second window in which the broom stays within a 1 m height range and a 5 degree pitch range. A pass counts at most once, regardless of how many windows cross the threshold. The two versions must have identical flight paths and control timings at the same simulation rate.",
+  "matched_flight_samples": 763492,
+  "passes_compared": 944,
+  "rates": {
+    "30": {
+      "hz": 30,
+      "window_s": 0.2,
+      "max_broom_height_range_m": 1,
+      "max_broom_pitch_range_deg": 5,
+      "current": {
+        "executable_sha256": "3e17197fd7458a02894248d9ccb3c58fa95453f0a7680975ec0db46005927e30",
+        "takes_sha256": "49ff2e2e91e2311aded2fd5e5c184befadfa1c4a50431a2b5e69aed33402d87a",
+        "trajectory_sha256": "0a201f1cbf2e7e79801df1a35cc8fdb880cf69bf62e9b95c5289107ebd2473da",
+        "frames": 50948,
+        "near": {
+          "passes": 118,
+          "qualifying_windows": 8833,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.5975,
+          "max_drop_deg": 6.307,
+          "worst_pass_index": 81,
+          "window_start_frame": 20,
+          "max_quick_dip_deg": 0.358,
+          "quick_dip_pass_index": 81,
+          "quick_dip_window_start_frame": 69
+        },
+        "wide": {
+          "passes": 118,
+          "qualifying_windows": 8833,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.5625,
+          "max_drop_deg": 5.962,
+          "worst_pass_index": 81,
+          "window_start_frame": 20,
+          "max_quick_dip_deg": 0.352,
+          "quick_dip_pass_index": 22,
+          "quick_dip_window_start_frame": 237
+        }
+      },
+      "previous": {
+        "executable_sha256": "b58c769fc3cc5b752e0edbb790cae9655e8b0638cb74fdfb456f988485b2e045",
+        "takes_sha256": "49ff2e2e91e2311aded2fd5e5c184befadfa1c4a50431a2b5e69aed33402d87a",
+        "trajectory_sha256": "0a201f1cbf2e7e79801df1a35cc8fdb880cf69bf62e9b95c5289107ebd2473da",
+        "frames": 50948,
+        "near": {
+          "passes": 118,
+          "qualifying_windows": 8833,
+          "passes_over_10_deg": 31,
+          "median_max_drop_deg": 5.044,
+          "max_drop_deg": 16.264,
+          "worst_pass_index": 15,
+          "window_start_frame": 137,
+          "max_quick_dip_deg": 5.312,
+          "quick_dip_pass_index": 113,
+          "quick_dip_window_start_frame": 57
+        },
+        "wide": {
+          "passes": 118,
+          "qualifying_windows": 8833,
+          "passes_over_10_deg": 33,
+          "median_max_drop_deg": 4.8765,
+          "max_drop_deg": 16.172,
+          "worst_pass_index": 15,
+          "window_start_frame": 137,
+          "max_quick_dip_deg": 5.783,
+          "quick_dip_pass_index": 35,
+          "quick_dip_window_start_frame": 133
+        }
+      }
+    },
+    "60": {
+      "hz": 60,
+      "window_s": 0.2,
+      "max_broom_height_range_m": 1,
+      "max_broom_pitch_range_deg": 5,
+      "current": {
+        "executable_sha256": "3e17197fd7458a02894248d9ccb3c58fa95453f0a7680975ec0db46005927e30",
+        "takes_sha256": "9b34242423f5a2aea294f1f02769796a16c63d0d09a67534ceac27a14584dd87",
+        "trajectory_sha256": "bcd96c2dbb452bc33cba9a0149b9773e1dfe556b66a3d8433506fc561b7021db",
+        "frames": 101792,
+        "near": {
+          "passes": 118,
+          "qualifying_windows": 17653,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.6675,
+          "max_drop_deg": 5.956,
+          "worst_pass_index": 45,
+          "window_start_frame": 216,
+          "max_quick_dip_deg": 0.413,
+          "quick_dip_pass_index": 59,
+          "quick_dip_window_start_frame": 20
+        },
+        "wide": {
+          "passes": 118,
+          "qualifying_windows": 17653,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.6175,
+          "max_drop_deg": 5.857,
+          "worst_pass_index": 9,
+          "window_start_frame": 78,
+          "max_quick_dip_deg": 0.407,
+          "quick_dip_pass_index": 32,
+          "quick_dip_window_start_frame": 369
+        }
+      },
+      "previous": {
+        "executable_sha256": "b58c769fc3cc5b752e0edbb790cae9655e8b0638cb74fdfb456f988485b2e045",
+        "takes_sha256": "9b34242423f5a2aea294f1f02769796a16c63d0d09a67534ceac27a14584dd87",
+        "trajectory_sha256": "bcd96c2dbb452bc33cba9a0149b9773e1dfe556b66a3d8433506fc561b7021db",
+        "frames": 101792,
+        "near": {
+          "passes": 118,
+          "qualifying_windows": 17653,
+          "passes_over_10_deg": 31,
+          "median_max_drop_deg": 5.3445,
+          "max_drop_deg": 16.458,
+          "worst_pass_index": 15,
+          "window_start_frame": 275,
+          "max_quick_dip_deg": 5.162,
+          "quick_dip_pass_index": 113,
+          "quick_dip_window_start_frame": 115
+        },
+        "wide": {
+          "passes": 118,
+          "qualifying_windows": 17653,
+          "passes_over_10_deg": 30,
+          "median_max_drop_deg": 5.3905,
+          "max_drop_deg": 16.025,
+          "worst_pass_index": 15,
+          "window_start_frame": 275,
+          "max_quick_dip_deg": 5.318,
+          "quick_dip_pass_index": 35,
+          "quick_dip_window_start_frame": 269
+        }
+      }
+    },
+    "120": {
+      "hz": 120,
+      "window_s": 0.2,
+      "max_broom_height_range_m": 1,
+      "max_broom_pitch_range_deg": 5,
+      "current": {
+        "executable_sha256": "3e17197fd7458a02894248d9ccb3c58fa95453f0a7680975ec0db46005927e30",
+        "takes_sha256": "a7be67c01b59cd55f99e4b72e2b5e17399e7b2422e7125474651b17bc773f78d",
+        "trajectory_sha256": "7e753e11b3246549149f8a0cb39a6d96793a206ef88ca1e3b801eea34ae5739c",
+        "frames": 203584,
+        "near": {
+          "passes": 118,
+          "qualifying_windows": 35304,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.6935,
+          "max_drop_deg": 6.044,
+          "worst_pass_index": 9,
+          "window_start_frame": 156,
+          "max_quick_dip_deg": 0.442,
+          "quick_dip_pass_index": 59,
+          "quick_dip_window_start_frame": 43
+        },
+        "wide": {
+          "passes": 118,
+          "qualifying_windows": 35304,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.6645,
+          "max_drop_deg": 6.047,
+          "worst_pass_index": 9,
+          "window_start_frame": 156,
+          "max_quick_dip_deg": 0.443,
+          "quick_dip_pass_index": 32,
+          "quick_dip_window_start_frame": 740
+        }
+      },
+      "previous": {
+        "executable_sha256": "b58c769fc3cc5b752e0edbb790cae9655e8b0638cb74fdfb456f988485b2e045",
+        "takes_sha256": "a7be67c01b59cd55f99e4b72e2b5e17399e7b2422e7125474651b17bc773f78d",
+        "trajectory_sha256": "7e753e11b3246549149f8a0cb39a6d96793a206ef88ca1e3b801eea34ae5739c",
+        "frames": 203584,
+        "near": {
+          "passes": 118,
+          "qualifying_windows": 35304,
+          "passes_over_10_deg": 30,
+          "median_max_drop_deg": 5.6535,
+          "max_drop_deg": 16.395,
+          "worst_pass_index": 15,
+          "window_start_frame": 553,
+          "max_quick_dip_deg": 4.946,
+          "quick_dip_pass_index": 113,
+          "quick_dip_window_start_frame": 232
+        },
+        "wide": {
+          "passes": 118,
+          "qualifying_windows": 35304,
+          "passes_over_10_deg": 28,
+          "median_max_drop_deg": 5.3355,
+          "max_drop_deg": 15.869,
+          "worst_pass_index": 15,
+          "window_start_frame": 552,
+          "max_quick_dip_deg": 5.07,
+          "quick_dip_pass_index": 35,
+          "quick_dip_window_start_frame": 539
+        }
+      }
+    },
+    "240": {
+      "hz": 240,
+      "window_s": 0.2,
+      "max_broom_height_range_m": 1,
+      "max_broom_pitch_range_deg": 5,
+      "current": {
+        "executable_sha256": "3e17197fd7458a02894248d9ccb3c58fa95453f0a7680975ec0db46005927e30",
+        "takes_sha256": "bacc44351a02700f40e0c46e6c3f06f4859fe07332c8f13fd9823285919adc1e",
+        "trajectory_sha256": "3cd1d8f750541f227c9c2484ec1448cb169bdfcf07fe4f87374c74c7b7000ef2",
+        "frames": 407168,
+        "near": {
+          "passes": 118,
+          "qualifying_windows": 70722,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.719,
+          "max_drop_deg": 6.098,
+          "worst_pass_index": 9,
+          "window_start_frame": 313,
+          "max_quick_dip_deg": 0.448,
+          "quick_dip_pass_index": 59,
+          "quick_dip_window_start_frame": 87
+        },
+        "wide": {
+          "passes": 118,
+          "qualifying_windows": 70722,
+          "passes_over_10_deg": 0,
+          "median_max_drop_deg": 2.6995,
+          "max_drop_deg": 6.102,
+          "worst_pass_index": 9,
+          "window_start_frame": 313,
+          "max_quick_dip_deg": 0.438,
+          "quick_dip_pass_index": 32,
+          "quick_dip_window_start_frame": 1482
+        }
+      },
+      "previous": {
+        "executable_sha256": "b58c769fc3cc5b752e0edbb790cae9655e8b0638cb74fdfb456f988485b2e045",
+        "takes_sha256": "bacc44351a02700f40e0c46e6c3f06f4859fe07332c8f13fd9823285919adc1e",
+        "trajectory_sha256": "3cd1d8f750541f227c9c2484ec1448cb169bdfcf07fe4f87374c74c7b7000ef2",
+        "frames": 407168,
+        "near": {
+          "passes": 118,
+          "qualifying_windows": 70722,
+          "passes_over_10_deg": 29,
+          "median_max_drop_deg": 5.577,
+          "max_drop_deg": 16.754,
+          "worst_pass_index": 6,
+          "window_start_frame": 1008,
+          "max_quick_dip_deg": 4.996,
+          "quick_dip_pass_index": 113,
+          "quick_dip_window_start_frame": 469
+        },
+        "wide": {
+          "passes": 118,
+          "qualifying_windows": 70722,
+          "passes_over_10_deg": 28,
+          "median_max_drop_deg": 5.373,
+          "max_drop_deg": 16.967,
+          "worst_pass_index": 6,
+          "window_start_frame": 1008,
+          "max_quick_dip_deg": 5.096,
+          "quick_dip_pass_index": 35,
+          "quick_dip_window_start_frame": 1080
+        }
+      }
+    }
+  },
+  "previous": {
+    "passes_over_10_deg": 240,
+    "max_drop_deg": 16.967,
+    "max_quick_dip_deg": 5.783
+  },
+  "current": {
+    "passes_over_10_deg": 0,
+    "max_drop_deg": 6.307,
+    "max_quick_dip_deg": 0.448
+  },
+  "landing_check": {
+    "previous_executable_sha256": "b58c769fc3cc5b752e0edbb790cae9655e8b0638cb74fdfb456f988485b2e045",
+    "current_executable_sha256": "3e17197fd7458a02894248d9ccb3c58fa95453f0a7680975ec0db46005927e30",
+    "approaches": 480,
+    "outcomes": {
+      "aloft": 199,
+      "fall": 265,
+      "landed": 16
+    },
+    "changed_outcomes": 0,
+    "matching_samples": 115200,
+    "motion_sha256": "f8226ba4392f7616fd956a47831ca45b446b8fc816a1d213426f3635d7a757a5"
+  },
+  "installed_recheck_hz": 60,
+  "quick_dip_definition": "For each camera angle in each steady window, take the smaller of the fall from the previous high and the rise to the next high. Report the maximum in degrees. A steady pan gives zero. The flight and start frame are zero-based within the camera distance and the take."
+}

@@ -1,0 +1,42 @@
+{
+  "fps": 30,
+  "frames": 681,
+  "takes": [
+    {
+      "title": "The morning post",
+      "start": 0,
+      "count": 162,
+      "render": "Tilda27Right --start 2 --stop 164 --portrait 16 --yaw 60 --width 0.356 --size 960 --samples 24",
+      "sha256_pair_sequence": "2bf5ca909fc5080aae5b1140d0807433eb7948a50aa2a55f6ec53bed919a9ef7"
+    },
+    {
+      "title": "A letter for Kit",
+      "start": 162,
+      "count": 156,
+      "render": "Rosa25Right --start 5 --stop 161 --portrait 14 --yaw 61 --width 0.378 --size 960 --samples 24",
+      "sha256_pair_sequence": "f9b2257644476bacc4d0c51910426b6f7f6c7338579f3a230c670ab4a72ed816"
+    },
+    {
+      "title": "Thanking Lark",
+      "start": 318,
+      "count": 135,
+      "render": "Briony07Right --start 16 --stop 151 --portrait 14 --yaw 46 --width 0.409 --size 960 --samples 24",
+      "sha256_pair_sequence": "7232162aa9b0d476067b971c4ccf20082ebdce06eed020a75da4fb3c2ebba8d8"
+    },
+    {
+      "title": "Good news",
+      "start": 453,
+      "count": 108,
+      "render": "Kit12Right --start 37 --stop 145 --portrait 24 --yaw 51 --width 0.429 --size 960 --samples 24",
+      "sha256_pair_sequence": "76fcd026392fe7069fe2bdd7a39082fb875d34eb1fc91e612e25b0fa5f67caa0"
+    },
+    {
+      "title": "Applause",
+      "start": 561,
+      "count": 120,
+      "render": "Anja08Right --start 38 --stop 158 --portrait 36 --yaw 69 --width 0.466 --size 960 --samples 24",
+      "sha256_pair_sequence": "182d6f6ef9f198cf3f3a9c09dc5e9296ae0fb04c248502f7a32ed589a4bb4cfd"
+    }
+  ],
+  "sha256": "9b391b36333fe94e5f037727d70c6ef774a25d7dd4e4b43a64ad7549f6b4fe5c"
+}

@@ -1,0 +1,200 @@
+{
+  "executable_sha256": "3e17197fd7458a02894248d9ccb3c58fa95453f0a7680975ec0db46005927e30",
+  "scope": "Sixteen eight-second approaches at each rate. Three approaches appear in both sets at different phases of the wind. Intentional joins inside the hat and at the waistband are allowed.",
+  "samples": 26886,
+  "recoveries": 48,
+  "runs": {
+    "silkpin30": {
+      "takes_sha256": "09264b4b9aa7eb01f7445e463a2bc1b963e6d5621587ff51bc4583a24666f945",
+      "hz": 30,
+      "falls": 6,
+      "samples": 1441,
+      "skin_contacts": {
+        "short": 0,
+        "long": 0,
+        "skirt": 0,
+        "straps": 0,
+        "felt": 0
+      },
+      "garment_crossings": 0,
+      "hat_contact_min_s": 0.3,
+      "hat_returns": 6,
+      "accessory_crossings": {
+        "short_felt": 0,
+        "long_felt": 0,
+        "skirt_felt": 0,
+        "short_straps": 0,
+        "long_straps": 0,
+        "skirt_straps": 0
+      },
+      "silk_contact_max_mm": 0.0,
+      "broom_crossings": 0,
+      "glove_failures": 0,
+      "max_limb_gap_mm": 34.08,
+      "min_limb_gap_mm": -8.44,
+      "silk_max_extension": 0.42062,
+      "silk_p99_extension": 0.19421,
+      "silk_frames_over_52_percent": []
+    },
+    "slopefit30": {
+      "takes_sha256": "a23f56e7ca412eedaf93d4c0bd379ba12a2a60483f767de6a0e4e12ac13b34c6",
+      "hz": 30,
+      "falls": 10,
+      "samples": 2401,
+      "skin_contacts": {
+        "short": 0,
+        "long": 0,
+        "skirt": 0,
+        "straps": 0,
+        "felt": 0
+      },
+      "garment_crossings": 0,
+      "hat_contact_min_s": 0.267,
+      "hat_returns": 10,
+      "accessory_crossings": {
+        "short_felt": 0,
+        "long_felt": 0,
+        "skirt_felt": 0,
+        "short_straps": 0,
+        "long_straps": 0,
+        "skirt_straps": 0
+      },
+      "silk_contact_max_mm": 0.0,
+      "broom_crossings": 0,
+      "glove_failures": 0,
+      "max_limb_gap_mm": 72.88,
+      "min_limb_gap_mm": -8.46,
+      "silk_max_extension": 0.4003,
+      "silk_p99_extension": 0.194,
+      "silk_frames_over_52_percent": []
+    },
+    "silkpin60": {
+      "takes_sha256": "16a734f729e1413c4a8799765254bee0b8802ba6b436c66d5d5ace90974e5ccb",
+      "hz": 60,
+      "falls": 6,
+      "samples": 2881,
+      "skin_contacts": {
+        "short": 0,
+        "long": 0,
+        "skirt": 0,
+        "straps": 0,
+        "felt": 0
+      },
+      "garment_crossings": 0,
+      "hat_contact_min_s": 0.267,
+      "hat_returns": 6,
+      "accessory_crossings": {
+        "short_felt": 0,
+        "long_felt": 0,
+        "skirt_felt": 0,
+        "short_straps": 0,
+        "long_straps": 0,
+        "skirt_straps": 0
+      },
+      "silk_contact_max_mm": 0.8023,
+      "broom_crossings": 0,
+      "glove_failures": 0,
+      "max_limb_gap_mm": 33.74,
+      "min_limb_gap_mm": -8.54,
+      "silk_max_extension": 0.48127,
+      "silk_p99_extension": 0.19414,
+      "silk_frames_over_52_percent": []
+    },
+    "slopefit60": {
+      "takes_sha256": "24b01ed2091a406a5492977e2dec9822586fee557bfa66444b4ddff95d0dd193",
+      "hz": 60,
+      "falls": 10,
+      "samples": 4801,
+      "skin_contacts": {
+        "short": 0,
+        "long": 0,
+        "skirt": 0,
+        "straps": 0,
+        "felt": 0
+      },
+      "garment_crossings": 0,
+      "hat_contact_min_s": 0.25,
+      "hat_returns": 10,
+      "accessory_crossings": {
+        "short_felt": 0,
+        "long_felt": 0,
+        "skirt_felt": 0,
+        "short_straps": 0,
+        "long_straps": 0,
+        "skirt_straps": 0
+      },
+      "silk_contact_max_mm": 0.0116,
+      "broom_crossings": 0,
+      "glove_failures": 0,
+      "max_limb_gap_mm": 71.27,
+      "min_limb_gap_mm": -8.54,
+      "silk_max_extension": 0.47636,
+      "silk_p99_extension": 0.194,
+      "silk_frames_over_52_percent": []
+    },
+    "silkpin120": {
+      "takes_sha256": "88e6b232e765d022b042d76fb73a1e976fb9ddc03ef8448bada12288175d7cab",
+      "hz": 120,
+      "falls": 6,
+      "samples": 5761,
+      "skin_contacts": {
+        "short": 0,
+        "long": 0,
+        "skirt": 0,
+        "straps": 0,
+        "felt": 0
+      },
+      "garment_crossings": 0,
+      "hat_contact_min_s": 0.258,
+      "hat_returns": 6,
+      "accessory_crossings": {
+        "short_felt": 0,
+        "long_felt": 0,
+        "skirt_felt": 0,
+        "short_straps": 0,
+        "long_straps": 0,
+        "skirt_straps": 0
+      },
+      "silk_contact_max_mm": 0.70437,
+      "broom_crossings": 0,
+      "glove_failures": 0,
+      "max_limb_gap_mm": 27.8,
+      "min_limb_gap_mm": -8.54,
+      "silk_max_extension": 0.48084,
+      "silk_p99_extension": 0.19419,
+      "silk_frames_over_52_percent": []
+    },
+    "slopefit120": {
+      "takes_sha256": "eeba52c96252649e403fea4578c56b9c72533abfb40ab3ad82c75b674c4c2e62",
+      "hz": 120,
+      "falls": 10,
+      "samples": 9601,
+      "skin_contacts": {
+        "short": 0,
+        "long": 0,
+        "skirt": 0,
+        "straps": 0,
+        "felt": 0
+      },
+      "garment_crossings": 0,
+      "hat_contact_min_s": 0.192,
+      "hat_returns": 10,
+      "accessory_crossings": {
+        "short_felt": 0,
+        "long_felt": 0,
+        "skirt_felt": 0,
+        "short_straps": 0,
+        "long_straps": 0,
+        "skirt_straps": 0
+      },
+      "silk_contact_max_mm": 0.60442,
+      "broom_crossings": 0,
+      "glove_failures": 0,
+      "max_limb_gap_mm": 68.97,
+      "min_limb_gap_mm": -8.54,
+      "silk_max_extension": 0.47943,
+      "silk_p99_extension": 0.194,
+      "silk_frames_over_52_percent": []
+    }
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "fps": 60,
+  "measure": "Vertical distance to local ground on last tumble tick. The arm uses the lower of glove and sleeve.",
+  "limbs": [
+    "Left arm",
+    "Right arm",
+    "Left boot",
+    "Right boot"
+  ],
+  "bind_sha256": "5d8bc40871cab7d7421005d7b8fb2e82fc664fcc4bb16e17e87d80135af60861",
+  "before": {
+    "data": {
+      "takes.csv": "c9342234b9704d1a9faaebeec78f33f26e27d923b0dc31ab9753d47e82a5b72c",
+      "flight.csv": "48c2ba721b187e0e1c8d857265eadb48546f4d7727ec6f8e14097e69a6a25acf",
+      "stature.csv": "cb84d7290ac04ffdda60227f98956f40b5a8bdc1708fac7c1c09e4edd428b5db",
+      "footing.bin": "c70ccf518ef0ae0f1ff6caa5211539fab5286970a17c281f50fcfc5f28991220",
+      "outfit.bin": "f43935652a28bdbd1f48826d9d5df923cee0f51443051d1d81cc8eb17018a928"
+    },
+    "trials": [
+      {
+        "take": 0,
+        "impact": 174,
+        "rest": 259,
+        "rise_frames": 50,
+        "entry_mps": 27.6546,
+        "gaps_mm": [
+          15.118,
+          326.549,
+          101.28,
+          199.454
+        ]
+      },
+      {
+        "take": 1,
+        "impact": 578,
+        "rest": 648,
+        "rise_frames": 49,
+        "entry_mps": 15.9401,
+        "gaps_mm": [
+          98.608,
+          62.194,
+          625.532,
+          -1.308
+        ]
+      },
+      {
+        "take": 2,
+        "impact": 996,
+        "rest": 1081,
+        "rise_frames": 50,
+        "entry_mps": 25.6481,
+        "gaps_mm": [
+          26.621,
+          24.043,
+          327.728,
+          587.34
+        ]
+      },
+      {
+        "take": 3,
+        "impact": 1609,
+        "rest": 1694,
+        "rise_frames": 50,
+        "entry_mps": 24.9434,
+        "gaps_mm": [
+          33.361,
+          86.895,
+          611.437,
+          -2.3
+        ]
+      },
+      {
+        "take": 4,
+        "impact": 2109,
+        "rest": 2195,
+        "rise_frames": 49,
+        "entry_mps": 61.6368,
+        "gaps_mm": [
+          26.465,
+          40.856,
+          392.575,
+          432.318
+        ]
+      },
+      {
+        "take": 5,
+        "impact": 2464,
+        "rest": 2549,
+        "rise_frames": 50,
+        "entry_mps": 25.4929,
+        "gaps_mm": [
+          36.124,
+          131.122,
+          478.589,
+          478.126
+        ]
+      },
+      {
+        "take": 6,
+        "impact": 2954,
+        "rest": 3051,
+        "rise_frames": 49,
+        "entry_mps": 4.9968,
+        "gaps_mm": [
+          26.473,
+          36.0,
+          502.551,
+          504.106
+        ]
+      },
+      {
+        "take": 7,
+        "impact": 3421,
+        "rest": 3506,
+        "rise_frames": 49,
+        "entry_mps": 5.6445,
+        "gaps_mm": [
+          27.047,
+          61.599,
+          221.653,
+          379.108
+        ]
+      },
+      {
+        "take": 8,
+        "impact": 3912,
+        "rest": 3997,
+        "rise_frames": 50,
+        "entry_mps": 24.4131,
+        "gaps_mm": [
+          24.922,
+          32.582,
+          210.232,
+          359.716
+        ]
+      },
+      {
+        "take": 9,
+        "impact": 4383,
+        "rest": 4469,
+        "rise_frames": 49,
+        "entry_mps": 27.2977,
+        "gaps_mm": [
+          35.148,
+          35.195,
+          334.119,
+          166.84
+        ]
+      },
+      {
+        "take": 10,
+        "impact": 4917,
+        "rest": 5002,
+        "rise_frames": 50,
+        "entry_mps": 26.5055,
+        "gaps_mm": [
+          29.376,
+          60.674,
+          172.262,
+          366.32
+        ]
+      },
+      {
+        "take": 11,
+        "impact": 5323,
+        "rest": 5404,
+        "rise_frames": 49,
+        "entry_mps": 20.8022,
+        "gaps_mm": [
+          35.465,
+          30.3,
+          302.147,
+          86.858
+        ]
+      },
+      {
+        "take": 12,
+        "impact": 5816,
+        "rest": 5885,
+        "rise_frames": 49,
+        "entry_mps": 4.3907,
+        "gaps_mm": [
+          24.181,
+          79.631,
+          449.798,
+          448.931
+        ]
+      },
+      {
+        "take": 13,
+        "impact": 6329,
+        "rest": 6414,
+        "rise_frames": 49,
+        "entry_mps": 23.3252,
+        "gaps_mm": [
+          27.421,
+          31.774,
+          303.457,
+          62.383
+        ]
+      }
+    ],
+    "median_mm": 86.876,
+    "arm_max_mm": 326.549,
+    "boot_max_mm": 625.532,
+    "min_mm": -2.3,
+    "p95_mm": 524.915,
+    "max_mm": 625.532
+  },
+  "after": {
+    "data": {
+      "takes.csv": "c9342234b9704d1a9faaebeec78f33f26e27d923b0dc31ab9753d47e82a5b72c",
+      "flight.csv": "43d321635add916a79aca332b5faadb8057acf8ff7de402ac0f7de021560f180",
+      "stature.csv": "cb84d7290ac04ffdda60227f98956f40b5a8bdc1708fac7c1c09e4edd428b5db",
+      "footing.bin": "88d2fa8bc4fe1584a05d9d8afe542815a97f9f677f5062e8756585cc1c19cffe",
+      "outfit.bin": "f2476f934bf16c020abb343c50ae58c86e094baf72ac92e57eb94973979f96ab"
+    },
+    "trials": [
+      {
+        "take": 0,
+        "impact": 174,
+        "rest": 259,
+        "rise_frames": 136,
+        "entry_mps": 27.6546,
+        "gaps_mm": [
+          -1.642,
+          14.933,
+          16.058,
+          7.743
+        ]
+      },
+      {
+        "take": 1,
+        "impact": 578,
+        "rest": 652,
+        "rise_frames": 118,
+        "entry_mps": 15.9401,
+        "gaps_mm": [
+          4.496,
+          14.048,
+          20.43,
+          11.52
+        ]
+      },
+      {
+        "take": 2,
+        "impact": 996,
+        "rest": 1081,
+        "rise_frames": 133,
+        "entry_mps": 25.6481,
+        "gaps_mm": [
+          8.93,
+          19.537,
+          1.688,
+          1.849
+        ]
+      },
+      {
+        "take": 3,
+        "impact": 1628,
+        "rest": 1713,
+        "rise_frames": 137,
+        "entry_mps": 24.9437,
+        "gaps_mm": [
+          17.077,
+          32.106,
+          38.918,
+          33.352
+        ]
+      },
+      {
+        "take": 4,
+        "impact": 2109,
+        "rest": 2207,
+        "rise_frames": 135,
+        "entry_mps": 61.6368,
+        "gaps_mm": [
+          6.525,
+          69.647,
+          6.176,
+          4.366
+        ]
+      },
+      {
+        "take": 5,
+        "impact": 2464,
+        "rest": 2549,
+        "rise_frames": 135,
+        "entry_mps": 25.4929,
+        "gaps_mm": [
+          50.85,
+          30.048,
+          -0.948,
+          2.657
+        ]
+      },
+      {
+        "take": 6,
+        "impact": 2969,
+        "rest": 3055,
+        "rise_frames": 140,
+        "entry_mps": 3.6745,
+        "gaps_mm": [
+          9.627,
+          18.65,
+          24.547,
+          8.512
+        ]
+      },
+      {
+        "take": 7,
+        "impact": 3436,
+        "rest": 3519,
+        "rise_frames": 132,
+        "entry_mps": 4.2602,
+        "gaps_mm": [
+          8.632,
+          42.335,
+          0.898,
+          0.419
+        ]
+      },
+      {
+        "take": 8,
+        "impact": 3912,
+        "rest": 3997,
+        "rise_frames": 133,
+        "entry_mps": 24.4131,
+        "gaps_mm": [
+          8.18,
+          15.192,
+          0.074,
+          -1.295
+        ]
+      },
+      {
+        "take": 9,
+        "impact": 4383,
+        "rest": 4469,
+        "rise_frames": 133,
+        "entry_mps": 27.2977,
+        "gaps_mm": [
+          17.516,
+          22.576,
+          -1.065,
+          1.597
+        ]
+      },
+      {
+        "take": 10,
+        "impact": 4917,
+        "rest": 5002,
+        "rise_frames": 128,
+        "entry_mps": 26.5055,
+        "gaps_mm": [
+          17.231,
+          14.621,
+          -0.806,
+          1.582
+        ]
+      },
+      {
+        "take": 11,
+        "impact": 5323,
+        "rest": 5404,
+        "rise_frames": 132,
+        "entry_mps": 20.8022,
+        "gaps_mm": [
+          8.674,
+          36.674,
+          1.199,
+          2.0
+        ]
+      },
+      {
+        "take": 12,
+        "impact": 5816,
+        "rest": 5885,
+        "rise_frames": 132,
+        "entry_mps": 4.3907,
+        "gaps_mm": [
+          8.796,
+          35.882,
+          1.287,
+          3.492
+        ]
+      },
+      {
+        "take": 13,
+        "impact": 6329,
+        "rest": 6414,
+        "rise_frames": 132,
+        "entry_mps": 23.3252,
+        "gaps_mm": [
+          8.631,
+          14.039,
+          -0.771,
+          1.569
+        ]
+      }
+    ],
+    "median_mm": 8.653,
+    "arm_max_mm": 69.647,
+    "boot_max_mm": 38.918,
+    "min_mm": -1.642,
+    "p95_mm": 39.773,
+    "max_mm": 69.647
+  },
+  "alignment": "impact",
+  "cuts": [
+    {
+      "take": 0,
+      "first": 0,
+      "impact_delta_frames": 0,
+      "views": [
+        {
+          "shot": "Prior00",
+          "survey_p95_mm": 0.859
+        },
+        {
+          "shot": "Run00",
+          "survey_p95_mm": 1.071
+        }
+      ]
+    },
+    {
+      "take": 6,
+      "first": 240,
+      "impact_delta_frames": 15,
+      "views": [
+        {
+          "shot": "Prior06",
+          "survey_p95_mm": 0.584
+        },
+        {
+          "shot": "Run06",
+          "survey_p95_mm": 0.576
+        }
+      ]
+    },
+    {
+      "take": 1,
+      "first": 480,
+      "impact_delta_frames": 0,
+      "views": [
+        {
+          "shot": "Prior01",
+          "survey_p95_mm": 0.649
+        },
+        {
+          "shot": "Run01",
+          "survey_p95_mm": 0.656
+        }
+      ]
+    },
+    {
+      "take": 12,
+      "first": 720,
+      "impact_delta_frames": 0,
+      "views": [
+        {
+          "shot": "Prior12",
+          "survey_p95_mm": 0.683
+        },
+        {
+          "shot": "Run12",
+          "survey_p95_mm": 0.74
+        }
+      ]
+    }
+  ],
+  "frames": 960,
+  "sha256": "e9380047b11e17a99e6ad508cab00ffe65864cd1518dfce137f48428cf37bfbc"
+}

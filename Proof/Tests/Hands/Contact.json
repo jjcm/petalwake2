@@ -1,0 +1,38 @@
+{
+  "samples": 4298,
+  "glove_vertices": 3585,
+  "closed": [
+    1983,
+    1791
+  ],
+  "peak_step_degrees": [
+    51.12,
+    46.01
+  ],
+  "p99_step_degrees": [
+    32.95,
+    31.92
+  ],
+  "penetration_ticks": [
+    0,
+    0
+  ],
+  "inside_ticks": [
+    0,
+    0
+  ],
+  "min_gap_mm": 0.3486700222350217,
+  "worst_patch_mm": 3.2214341043254118,
+  "missed_grip": [
+    0,
+    0
+  ],
+  "incorrect_grasp": [
+    0,
+    0
+  ],
+  "underhand_min_depth_mm": 56.31189796638124,
+  "upward_min_cosine": 0.8804264754326661,
+  "affected": 0,
+  "first_ticks": []
+}

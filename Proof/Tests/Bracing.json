@@ -1,0 +1,54 @@
+{
+  "capture_hz": 120,
+  "playback_fps": 24,
+  "frames": 288,
+  "impact_frame_in_pair": 40,
+  "bytes": 21676030,
+  "shots": {
+    "5": {
+      "scene": "Meadow dive",
+      "first_image": 1,
+      "take": 0,
+      "pose_tick": 191,
+      "hit_tick": 217,
+      "fall_tick": 227,
+      "slope_deg": 17.2,
+      "normal_speed_m_s": 97.50976,
+      "inputs": "0:@BW|288:@"
+    },
+    "6": {
+      "scene": "Rising bank",
+      "first_image": 151,
+      "take": 1,
+      "pose_tick": 52,
+      "hit_tick": 77,
+      "fall_tick": 97,
+      "slope_deg": 52.3,
+      "normal_speed_m_s": 49.00272,
+      "inputs": "0:@B|372:@Q"
+    },
+    "7": {
+      "scene": "Head-on collision",
+      "first_image": 301,
+      "take": 2,
+      "pose_tick": 191,
+      "hit_tick": 217,
+      "fall_tick": 237,
+      "slope_deg": 90.0,
+      "normal_speed_m_s": 61.02199,
+      "inputs": "0:@B|292:@Q|464:@"
+    },
+    "8": {
+      "scene": "Glancing impact",
+      "first_image": 451,
+      "take": 3,
+      "pose_tick": 237,
+      "hit_tick": 261,
+      "fall_tick": 282,
+      "slope_deg": 73.3,
+      "normal_speed_m_s": 38.57257,
+      "inputs": "0:@B|372:@Q"
+    }
+  },
+  "trace_sha256": "203eccf5a0d69639a758ed08a98e530589522e5cf13b94a76aeec3ecf5d26f25"
+}

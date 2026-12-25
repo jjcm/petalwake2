@@ -1,0 +1,29 @@
+{
+  "frames": 876,
+  "fps": 60,
+  "input": "0:@|50:@_|160:@_S|166:@_|232:@_S|314:@_|416:@_W|500:@_|610:@_A|664:@_|694:@_D|754:@_|804:@Q|878:@",
+  "pitch": [
+    {
+      "key": "S",
+      "hold_ms": 100,
+      "peak_deg": 0.84,
+      "final_deg": 0.0
+    },
+    {
+      "key": "S",
+      "hold_ms": 1367,
+      "peak_deg": 51.94,
+      "final_deg": 0.18
+    },
+    {
+      "key": "W",
+      "hold_ms": 1400,
+      "peak_deg": -58.81,
+      "final_deg": -0.1
+    }
+  ],
+  "top_kmh": 220.57,
+  "stopped_kmh": 0.0,
+  "telemetry_sha256": "ab2195f4b8653bd80eb44accd3e01f6ba501051c387b17b9cbc4a1e5d31285d1",
+  "bytes": 23725240
+}

@@ -1,0 +1,40 @@
+{
+  "previous": {
+    "frame": 2531,
+    "position_m": [
+      -660.868,
+      -870.559,
+      683.161
+    ],
+    "trace_sha256": "38e5fad4889703e770238eae1621dfa3306ab7303e8838fcf25ea870e948aefe",
+    "rectangle_px": [
+      590,
+      317,
+      685,
+      456
+    ],
+    "one_channel_at_250": 5291,
+    "near_white_pixels": 964,
+    "two_channels_at_245": 2949,
+    "middle_grey": 217.14
+  },
+  "current": {
+    "frame": 2531,
+    "position_m": [
+      -660.868,
+      -870.559,
+      683.161
+    ],
+    "trace_sha256": "38e5fad4889703e770238eae1621dfa3306ab7303e8838fcf25ea870e948aefe",
+    "rectangle_px": [
+      590,
+      317,
+      685,
+      456
+    ],
+    "one_channel_at_250": 969,
+    "near_white_pixels": 0,
+    "two_channels_at_245": 0,
+    "middle_grey": 146.0
+  }
+}

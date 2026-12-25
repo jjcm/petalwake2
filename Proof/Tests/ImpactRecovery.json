@@ -1,0 +1,1662 @@
+{
+  "application": {
+    "bundle": "com.YourCompany.Petalwake",
+    "macOS": "14.00",
+    "architectures": [
+      "arm64"
+    ],
+    "sha256": {
+      "Contents/MacOS/Petalwake-Mac-Shipping": "e060a00f13d26dc65fc89d6f4f5a0d655aff4803d4d2ae3acb831ffa65874c5c",
+      "Contents/UE/Petalwake/Content/Paks/Petalwake-Mac.pak": "3529bef21cf1e9a31a506b067b18482189128b5c57cdad5033a15d9c4368a795",
+      "Contents/UE/Petalwake/Content/Paks/Petalwake-Mac.ucas": "22275900f2a7d1d68214fbfbf102cfe142e6b8cd32d161689f52cd3299cdac5d",
+      "Contents/UE/Petalwake/Content/Paks/Petalwake-Mac.utoc": "2018ae636c258274137e01cad26eb4f8ddc30285eef89773b36eedfe488cdaa0",
+      "Contents/UE/Petalwake/Content/Paks/global.ucas": "5434832cf85a1ec31e1123145da15963de0785953f68b4b30af3addfe179ef9d",
+      "Contents/UE/Petalwake/Content/Paks/global.utoc": "f3c88773b9298c8581a7e73126e57bd524f11a6a4b6d3852a27a803490ce2725",
+      "Contents/UE/Petalwake/Content/Credits/NeDO.txt": "8c2f882d6e820b607ab01d5800712b889660b741b8ee49fde6af6ae4913629ad"
+    }
+  },
+  "field_approaches": {
+    "samples": 34561,
+    "measured": 34561,
+    "leg_vertices": 14640,
+    "seat_join_frames": 15863,
+    "pad_frames": 34561,
+    "upper_vertices": 25959,
+    "upper_frames": 6827,
+    "hem": {
+      "shaft": 0,
+      "straw": 0,
+      "pad": 0,
+      "saddle": 0
+    },
+    "silk": {
+      "shaft": 0,
+      "straw": 0,
+      "pad": 0,
+      "saddle": 0
+    },
+    "leg": {
+      "shaft": 0,
+      "straw": 0,
+      "pad": 0,
+      "saddle": 0
+    },
+    "upper": {
+      "shaft": 0,
+      "straw": 0,
+      "pad": 0,
+      "saddle": 0
+    },
+    "affected": 0,
+    "first_ticks": []
+  },
+  "ground_samples": {
+    "fieldweave30": {
+      "torso": {
+        "min_mm": 8.59,
+        "below10": 0,
+        "below35": 0,
+        "frame": 25477,
+        "samples": 5790
+      },
+      "head": {
+        "min_mm": 2.21,
+        "below10": 0,
+        "below35": 0,
+        "frame": 28363,
+        "samples": 5790
+      },
+      "sleeve": {
+        "min_mm": -0.04,
+        "below10": 0,
+        "below35": 0,
+        "frame": 14030,
+        "samples": 5790
+      },
+      "hand": {
+        "min_mm": -2.64,
+        "below10": 0,
+        "below35": 0,
+        "frame": 28370,
+        "samples": 5790
+      },
+      "thigh": {
+        "min_mm": -40.81,
+        "below10": 2,
+        "below35": 1,
+        "frame": 15139,
+        "samples": 5790
+      },
+      "shin": {
+        "min_mm": -25.04,
+        "below10": 1,
+        "below35": 0,
+        "frame": 15139,
+        "samples": 5790
+      },
+      "boot": {
+        "min_mm": -5.91,
+        "below10": 0,
+        "below35": 0,
+        "frame": 17185,
+        "samples": 5790
+      },
+      "skirt": {
+        "min_mm": -0.88,
+        "below10": 0,
+        "below35": 0,
+        "frame": 14024,
+        "samples": 5790
+      },
+      "silk": {
+        "min_mm": 3.3,
+        "below10": 0,
+        "below35": 0,
+        "frame": 15205,
+        "samples": 5790
+      },
+      "strap": {
+        "min_mm": 18.22,
+        "below10": 0,
+        "below35": 0,
+        "frame": 32701,
+        "samples": 5790
+      },
+      "felt": {
+        "min_mm": -2.83,
+        "below10": 0,
+        "below35": 0,
+        "frame": 6789,
+        "samples": 4128
+      }
+    },
+    "rockfall": {
+      "torso": {
+        "min_mm": -3.46,
+        "below10": 0,
+        "below35": 0,
+        "frame": 22548,
+        "samples": 14451
+      },
+      "head": {
+        "min_mm": -13.89,
+        "below10": 1,
+        "below35": 0,
+        "frame": 24196,
+        "samples": 14451
+      },
+      "sleeve": {
+        "min_mm": -11.11,
+        "below10": 1,
+        "below35": 0,
+        "frame": 23548,
+        "samples": 14451
+      },
+      "hand": {
+        "min_mm": -15.66,
+        "below10": 2,
+        "below35": 0,
+        "frame": 2470,
+        "samples": 14451
+      },
+      "thigh": {
+        "min_mm": 23.87,
+        "below10": 0,
+        "below35": 0,
+        "frame": 24201,
+        "samples": 14451
+      },
+      "shin": {
+        "min_mm": -11.0,
+        "below10": 1,
+        "below35": 0,
+        "frame": 18510,
+        "samples": 14451
+      },
+      "boot": {
+        "min_mm": -7.73,
+        "below10": 0,
+        "below35": 0,
+        "frame": 7699,
+        "samples": 14451
+      },
+      "skirt": {
+        "min_mm": -0.79,
+        "below10": 0,
+        "below35": 0,
+        "frame": 17569,
+        "samples": 14451
+      },
+      "silk": {
+        "min_mm": -12.27,
+        "below10": 3,
+        "below35": 0,
+        "frame": 27147,
+        "samples": 14451
+      },
+      "strap": {
+        "min_mm": -0.62,
+        "below10": 0,
+        "below35": 0,
+        "frame": 23538,
+        "samples": 14451
+      },
+      "felt": {
+        "min_mm": -32.24,
+        "below10": 11,
+        "below35": 0,
+        "frame": 8679,
+        "samples": 10797
+      }
+    },
+    "sidefalls30": {
+      "torso": {
+        "min_mm": 15.14,
+        "below10": 0,
+        "below35": 0,
+        "frame": 116,
+        "samples": 1639
+      },
+      "head": {
+        "min_mm": -4.5,
+        "below10": 0,
+        "below35": 0,
+        "frame": 788,
+        "samples": 1639
+      },
+      "sleeve": {
+        "min_mm": -3.9,
+        "below10": 0,
+        "below35": 0,
+        "frame": 1514,
+        "samples": 1639
+      },
+      "hand": {
+        "min_mm": -8.53,
+        "below10": 0,
+        "below35": 0,
+        "frame": 1036,
+        "samples": 1639
+      },
+      "thigh": {
+        "min_mm": 35.13,
+        "below10": 0,
+        "below35": 0,
+        "frame": 2706,
+        "samples": 1639
+      },
+      "shin": {
+        "min_mm": -1.03,
+        "below10": 0,
+        "below35": 0,
+        "frame": 2740,
+        "samples": 1639
+      },
+      "boot": {
+        "min_mm": -10.39,
+        "below10": 1,
+        "below35": 0,
+        "frame": 823,
+        "samples": 1639
+      },
+      "skirt": {
+        "min_mm": -20.93,
+        "below10": 2,
+        "below35": 0,
+        "frame": 2717,
+        "samples": 1639
+      },
+      "silk": {
+        "min_mm": 9.21,
+        "below10": 0,
+        "below35": 0,
+        "frame": 2228,
+        "samples": 1639
+      },
+      "strap": {
+        "min_mm": 22.35,
+        "below10": 0,
+        "below35": 0,
+        "frame": 1734,
+        "samples": 1639
+      },
+      "felt": {
+        "min_mm": 8.1,
+        "below10": 0,
+        "below35": 0,
+        "frame": 1054,
+        "samples": 1087
+      }
+    }
+  },
+  "summary": {
+    "hz": 30,
+    "ridge_strikes": 84,
+    "directed": 7,
+    "walkable_paths": 91,
+    "returned_hats": 91,
+    "arrivals": {
+      "5": 1,
+      "6": 41,
+      "7": 11,
+      "8": 38
+    },
+    "max_rest_gap_mm": 90.51,
+    "min_rest_gap_mm": -6.84,
+    "torso_deg": 56.752,
+    "torso_step_deg": 28.494,
+    "pip": {
+      "landings": 91,
+      "peak_last_step_mps": 4.047,
+      "samples": 29932,
+      "pad": {
+        "inside_volume": 0,
+        "minimum_ratio": 1.3661,
+        "closest_frame": 20523,
+        "closest_part": "back"
+      },
+      "shaft": {
+        "inside_volume": 0,
+        "minimum_ratio": 1.1498,
+        "closest_frame": 17687,
+        "closest_part": "hip"
+      },
+      "straw": {
+        "inside_volume": 0,
+        "minimum_ratio": 1.0803,
+        "closest_frame": 27775,
+        "closest_part": "hindR"
+      },
+      "hem": {
+        "inside_volume": 0,
+        "minimum_ratio": 1.5081,
+        "closest_frame": 27077,
+        "closest_part": "brow"
+      },
+      "silk": {
+        "inside_volume": 0,
+        "minimum_ratio": 1.1901,
+        "closest_frame": 27267,
+        "closest_part": "nose"
+      }
+    },
+    "drop_m": [
+      -0.051,
+      69.013
+    ],
+    "impact_to_walk_s": [
+      4.467,
+      7.433
+    ],
+    "broom_distance_m": [
+      1.214,
+      14.56
+    ],
+    "pip_distance_m": [
+      1.001,
+      2.025
+    ],
+    "pitch_step_deg": [
+      2.251,
+      5.003
+    ],
+    "hat_rest_s": [
+      0.367,
+      2.3
+    ],
+    "fabric": {
+      "short_skirt": 0,
+      "long_skirt": 0,
+      "skirt_self": 0,
+      "tail_tail": 0,
+      "tail_self": 0
+    },
+    "broom": {
+      "samples": 29932,
+      "measured": 29932,
+      "leg_vertices": 14640,
+      "seat_join_frames": 2457,
+      "pad_frames": 29932,
+      "upper_vertices": 25959,
+      "upper_frames": 14887,
+      "hem": {
+        "shaft": 0,
+        "straw": 0,
+        "pad": 0,
+        "saddle": 0
+      },
+      "silk": {
+        "shaft": 0,
+        "straw": 0,
+        "pad": 0,
+        "saddle": 0
+      },
+      "leg": {
+        "shaft": 0,
+        "straw": 0,
+        "pad": 0,
+        "saddle": 0
+      },
+      "upper": {
+        "shaft": 0,
+        "straw": 0,
+        "pad": 0,
+        "saddle": 0
+      },
+      "affected": 0,
+      "first_ticks": []
+    },
+    "clothing": {
+      "samples": 29932,
+      "vertices": 47181,
+      "triangles": 68500,
+      "bones": 71,
+      "impact_samples": 14451,
+      "triangle_counts": {
+        "short": 528,
+        "long": 528,
+        "skirt": 3520,
+        "straps": 704,
+        "felt": 21076
+      },
+      "joins": {
+        "waistband": 29679,
+        "hair_in_lining": 16929
+      },
+      "contacts": {
+        "short": 0,
+        "long": 0,
+        "skirt": 0,
+        "straps": 0,
+        "felt": 0
+      },
+      "impact_contacts": {
+        "short": 0,
+        "long": 0,
+        "skirt": 0,
+        "straps": 0,
+        "felt": 0
+      },
+      "contact_frames": 0,
+      "first_contacts": []
+    },
+    "gloves": {
+      "samples": 29932,
+      "glove_vertices": 3585,
+      "closed": [
+        1767,
+        1750
+      ],
+      "braced": 97,
+      "failed_to_release": [
+        0,
+        0
+      ],
+      "peak_step_degrees": [
+        85.93,
+        95.08
+      ],
+      "p99_step_degrees": [
+        37.28,
+        55.41
+      ],
+      "penetration_ticks": [
+        0,
+        0
+      ],
+      "inside_ticks": [
+        0,
+        0
+      ],
+      "min_gap_mm": 0.34866248566658986,
+      "worst_patch_mm": 3.2198728712351103,
+      "missed_grip": [
+        0,
+        0
+      ],
+      "incorrect_grasp": [
+        0,
+        0
+      ],
+      "underhand_min_depth_mm": 56.31196812688138,
+      "upward_min_cosine": 0.8804574480780467,
+      "affected": 0,
+      "first_ticks": []
+    },
+    "accessories": {
+      "samples": 29932,
+      "crossing_frames": {
+        "short_felt": 0,
+        "long_felt": 0,
+        "skirt_felt": 0,
+        "short_straps": 0,
+        "long_straps": 0,
+        "skirt_straps": 0
+      },
+      "first_contacts": {}
+    },
+    "footing": {
+      "all": {
+        "torso": {
+          "min_mm": -3.46,
+          "below10": 0,
+          "below35": 0,
+          "frame": 22548,
+          "samples": 27520
+        },
+        "head": {
+          "min_mm": -13.89,
+          "below10": 1,
+          "below35": 0,
+          "frame": 24196,
+          "samples": 27520
+        },
+        "sleeve": {
+          "min_mm": -11.11,
+          "below10": 1,
+          "below35": 0,
+          "frame": 23548,
+          "samples": 27520
+        },
+        "hand": {
+          "min_mm": -15.66,
+          "below10": 2,
+          "below35": 0,
+          "frame": 2470,
+          "samples": 27520
+        },
+        "thigh": {
+          "min_mm": 23.87,
+          "below10": 0,
+          "below35": 0,
+          "frame": 24201,
+          "samples": 27520
+        },
+        "shin": {
+          "min_mm": -11.0,
+          "below10": 1,
+          "below35": 0,
+          "frame": 18510,
+          "samples": 27520
+        },
+        "boot": {
+          "min_mm": -7.73,
+          "below10": 0,
+          "below35": 0,
+          "frame": 7699,
+          "samples": 27520
+        },
+        "skirt": {
+          "min_mm": -0.79,
+          "below10": 0,
+          "below35": 0,
+          "frame": 17569,
+          "samples": 27520
+        },
+        "silk": {
+          "min_mm": -12.27,
+          "below10": 3,
+          "below35": 0,
+          "frame": 27147,
+          "samples": 27520
+        },
+        "strap": {
+          "min_mm": -0.62,
+          "below10": 0,
+          "below35": 0,
+          "frame": 23538,
+          "samples": 27520
+        },
+        "felt": {
+          "min_mm": -32.24,
+          "below10": 11,
+          "below35": 0,
+          "frame": 8679,
+          "samples": 23866
+        }
+      },
+      "fall": {
+        "torso": {
+          "min_mm": -3.46,
+          "below10": 0,
+          "below35": 0,
+          "frame": 22548,
+          "samples": 14451
+        },
+        "head": {
+          "min_mm": -13.89,
+          "below10": 1,
+          "below35": 0,
+          "frame": 24196,
+          "samples": 14451
+        },
+        "sleeve": {
+          "min_mm": -11.11,
+          "below10": 1,
+          "below35": 0,
+          "frame": 23548,
+          "samples": 14451
+        },
+        "hand": {
+          "min_mm": -15.66,
+          "below10": 2,
+          "below35": 0,
+          "frame": 2470,
+          "samples": 14451
+        },
+        "thigh": {
+          "min_mm": 23.87,
+          "below10": 0,
+          "below35": 0,
+          "frame": 24201,
+          "samples": 14451
+        },
+        "shin": {
+          "min_mm": -11.0,
+          "below10": 1,
+          "below35": 0,
+          "frame": 18510,
+          "samples": 14451
+        },
+        "boot": {
+          "min_mm": -7.73,
+          "below10": 0,
+          "below35": 0,
+          "frame": 7699,
+          "samples": 14451
+        },
+        "skirt": {
+          "min_mm": -0.79,
+          "below10": 0,
+          "below35": 0,
+          "frame": 17569,
+          "samples": 14451
+        },
+        "silk": {
+          "min_mm": -12.27,
+          "below10": 3,
+          "below35": 0,
+          "frame": 27147,
+          "samples": 14451
+        },
+        "strap": {
+          "min_mm": -0.62,
+          "below10": 0,
+          "below35": 0,
+          "frame": 23538,
+          "samples": 14451
+        },
+        "felt": {
+          "min_mm": -32.24,
+          "below10": 11,
+          "below35": 0,
+          "frame": 8679,
+          "samples": 10797
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "line": 0,
+      "arrival": 8,
+      "drop_m": 7.783999999999992,
+      "impact_to_walk_s": 5.0,
+      "broom_distance_m": 3.2886,
+      "path": true,
+      "pip_distance_m": 1.2950334088353825,
+      "pitch_step_deg": 3.442,
+      "hat_rest_s": 2.033
+    },
+    {
+      "line": 1,
+      "arrival": 8,
+      "drop_m": 14.823999999999955,
+      "impact_to_walk_s": 5.433333333333334,
+      "broom_distance_m": 4.3926,
+      "path": true,
+      "pip_distance_m": 2.024768258344574,
+      "pitch_step_deg": 3.4069999999999965,
+      "hat_rest_s": 1.533
+    },
+    {
+      "line": 4,
+      "arrival": 7,
+      "drop_m": 16.098999999999933,
+      "impact_to_walk_s": 5.8,
+      "broom_distance_m": 2.6952,
+      "path": true,
+      "pip_distance_m": 1.4328700045711882,
+      "pitch_step_deg": 3.2459999999999996,
+      "hat_rest_s": 1.866
+    },
+    {
+      "line": 9,
+      "arrival": 8,
+      "drop_m": 42.202,
+      "impact_to_walk_s": 6.7,
+      "broom_distance_m": 3.2533,
+      "path": true,
+      "pip_distance_m": 1.304443084231646,
+      "pitch_step_deg": 2.4739999999999966,
+      "hat_rest_s": 1.167
+    },
+    {
+      "line": 10,
+      "arrival": 8,
+      "drop_m": 55.858999999999924,
+      "impact_to_walk_s": 7.066666666666666,
+      "broom_distance_m": 3.1469,
+      "path": true,
+      "pip_distance_m": 1.3575353697049912,
+      "pitch_step_deg": 3.683,
+      "hat_rest_s": 0.733
+    },
+    {
+      "line": 12,
+      "arrival": 7,
+      "drop_m": 40.423,
+      "impact_to_walk_s": 6.9,
+      "broom_distance_m": 3.1485,
+      "path": true,
+      "pip_distance_m": 1.2345369212787216,
+      "pitch_step_deg": 3.3070000000000004,
+      "hat_rest_s": 1.6
+    },
+    {
+      "line": 13,
+      "arrival": 8,
+      "drop_m": 8.827999999999975,
+      "impact_to_walk_s": 5.233333333333333,
+      "broom_distance_m": 3.1445,
+      "path": true,
+      "pip_distance_m": 1.0763807922848914,
+      "pitch_step_deg": 3.466000000000001,
+      "hat_rest_s": 1.633
+    },
+    {
+      "line": 14,
+      "arrival": 7,
+      "drop_m": 52.20399999999995,
+      "impact_to_walk_s": 7.033333333333333,
+      "broom_distance_m": 3.5688,
+      "path": true,
+      "pip_distance_m": 1.0171044439978405,
+      "pitch_step_deg": 3.853999999999999,
+      "hat_rest_s": 0.967
+    },
+    {
+      "line": 15,
+      "arrival": 6,
+      "drop_m": 4.7309999999999945,
+      "impact_to_walk_s": 5.666666666666667,
+      "broom_distance_m": 3.2358,
+      "path": true,
+      "pip_distance_m": 1.2630051662603874,
+      "pitch_step_deg": 3.4669999999999987,
+      "hat_rest_s": 1.467
+    },
+    {
+      "line": 16,
+      "arrival": 6,
+      "drop_m": 0.09500000000002728,
+      "impact_to_walk_s": 4.6,
+      "broom_distance_m": 4.3567,
+      "path": true,
+      "pip_distance_m": 1.378748167723173,
+      "pitch_step_deg": 3.4490000000000016,
+      "hat_rest_s": 2.1
+    },
+    {
+      "line": 17,
+      "arrival": 6,
+      "drop_m": 32.21899999999994,
+      "impact_to_walk_s": 6.633333333333334,
+      "broom_distance_m": 8.5131,
+      "path": true,
+      "pip_distance_m": 1.5716870521831117,
+      "pitch_step_deg": 3.3999999999999986,
+      "hat_rest_s": 1.133
+    },
+    {
+      "line": 19,
+      "arrival": 6,
+      "drop_m": 5.427999999999997,
+      "impact_to_walk_s": 4.966666666666667,
+      "broom_distance_m": 5.766,
+      "path": true,
+      "pip_distance_m": 1.270817229187612,
+      "pitch_step_deg": 4.523,
+      "hat_rest_s": 1.933
+    },
+    {
+      "line": 20,
+      "arrival": 6,
+      "drop_m": 32.38499999999999,
+      "impact_to_walk_s": 6.433333333333334,
+      "broom_distance_m": 7.9862,
+      "path": true,
+      "pip_distance_m": 1.3813810372231667,
+      "pitch_step_deg": 3.312999999999999,
+      "hat_rest_s": 1.4
+    },
+    {
+      "line": 21,
+      "arrival": 8,
+      "drop_m": 20.504999999999995,
+      "impact_to_walk_s": 5.733333333333333,
+      "broom_distance_m": 8.5358,
+      "path": true,
+      "pip_distance_m": 1.4221053758423376,
+      "pitch_step_deg": 3.3249999999999993,
+      "hat_rest_s": 1.5
+    },
+    {
+      "line": 22,
+      "arrival": 6,
+      "drop_m": 8.793999999999983,
+      "impact_to_walk_s": 5.1,
+      "broom_distance_m": 7.3303,
+      "path": true,
+      "pip_distance_m": 1.3770017647046893,
+      "pitch_step_deg": 3.9450000000000003,
+      "hat_rest_s": 1.4
+    },
+    {
+      "line": 23,
+      "arrival": 6,
+      "drop_m": 6.634999999999991,
+      "impact_to_walk_s": 5.233333333333333,
+      "broom_distance_m": 8.5099,
+      "path": true,
+      "pip_distance_m": 1.3966522580799383,
+      "pitch_step_deg": 3.4239999999999995,
+      "hat_rest_s": 1.367
+    },
+    {
+      "line": 25,
+      "arrival": 8,
+      "drop_m": 0.8269999999999982,
+      "impact_to_walk_s": 4.8,
+      "broom_distance_m": 1.8397,
+      "path": true,
+      "pip_distance_m": 1.6542659369037573,
+      "pitch_step_deg": 3.4670000000000023,
+      "hat_rest_s": 1.433
+    },
+    {
+      "line": 26,
+      "arrival": 8,
+      "drop_m": 8.786000000000058,
+      "impact_to_walk_s": 5.133333333333334,
+      "broom_distance_m": 3.3231,
+      "path": true,
+      "pip_distance_m": 1.2074635605268123,
+      "pitch_step_deg": 3.3519999999999968,
+      "hat_rest_s": 1.633
+    },
+    {
+      "line": 27,
+      "arrival": 6,
+      "drop_m": 2.2590000000000146,
+      "impact_to_walk_s": 4.666666666666667,
+      "broom_distance_m": 1.2143,
+      "path": true,
+      "pip_distance_m": 1.3312995079995769,
+      "pitch_step_deg": 3.371000000000002,
+      "hat_rest_s": 0.767
+    },
+    {
+      "line": 28,
+      "arrival": 6,
+      "drop_m": 5.754000000000019,
+      "impact_to_walk_s": 5.166666666666667,
+      "broom_distance_m": 2.6331,
+      "path": true,
+      "pip_distance_m": 1.365636481645133,
+      "pitch_step_deg": 3.382999999999999,
+      "hat_rest_s": 1.367
+    },
+    {
+      "line": 30,
+      "arrival": 8,
+      "drop_m": 31.985000000000014,
+      "impact_to_walk_s": 5.966666666666667,
+      "broom_distance_m": 2.9896,
+      "path": true,
+      "pip_distance_m": 1.70746543742471,
+      "pitch_step_deg": 3.343,
+      "hat_rest_s": 0.833
+    },
+    {
+      "line": 31,
+      "arrival": 6,
+      "drop_m": 0.6079999999999472,
+      "impact_to_walk_s": 4.766666666666667,
+      "broom_distance_m": 3.8598,
+      "path": true,
+      "pip_distance_m": 1.3570218900224456,
+      "pitch_step_deg": 3.344000000000001,
+      "hat_rest_s": 1.633
+    },
+    {
+      "line": 37,
+      "arrival": 8,
+      "drop_m": 4.492999999999995,
+      "impact_to_walk_s": 4.9,
+      "broom_distance_m": 2.5935,
+      "path": true,
+      "pip_distance_m": 1.3464343764179405,
+      "pitch_step_deg": 3.4670000000000023,
+      "hat_rest_s": 1.933
+    },
+    {
+      "line": 38,
+      "arrival": 6,
+      "drop_m": 16.874000000000024,
+      "impact_to_walk_s": 5.566666666666666,
+      "broom_distance_m": 3.4398,
+      "path": true,
+      "pip_distance_m": 1.2808215059093193,
+      "pitch_step_deg": 3.4670000000000023,
+      "hat_rest_s": 1.766
+    },
+    {
+      "line": 41,
+      "arrival": 6,
+      "drop_m": 6.310999999999979,
+      "impact_to_walk_s": 4.966666666666667,
+      "broom_distance_m": 4.4756,
+      "path": true,
+      "pip_distance_m": 1.5310580230676623,
+      "pitch_step_deg": 3.4659999999999975,
+      "hat_rest_s": 1.567
+    },
+    {
+      "line": 42,
+      "arrival": 6,
+      "drop_m": 7.449999999999989,
+      "impact_to_walk_s": 5.033333333333333,
+      "broom_distance_m": 2.9385,
+      "path": true,
+      "pip_distance_m": 1.221460642018458,
+      "pitch_step_deg": 2.2510000000000048,
+      "hat_rest_s": 1.733
+    },
+    {
+      "line": 44,
+      "arrival": 6,
+      "drop_m": 12.418000000000006,
+      "impact_to_walk_s": 5.7,
+      "broom_distance_m": 3.8064,
+      "path": true,
+      "pip_distance_m": 1.1233595550846285,
+      "pitch_step_deg": 3.7270000000000003,
+      "hat_rest_s": 1.933
+    },
+    {
+      "line": 45,
+      "arrival": 8,
+      "drop_m": 5.6089999999999804,
+      "impact_to_walk_s": 5.133333333333334,
+      "broom_distance_m": 7.3106,
+      "path": true,
+      "pip_distance_m": 1.083979566228103,
+      "pitch_step_deg": 3.9440000000000026,
+      "hat_rest_s": 1.6
+    },
+    {
+      "line": 46,
+      "arrival": 6,
+      "drop_m": 18.894000000000005,
+      "impact_to_walk_s": 5.666666666666667,
+      "broom_distance_m": 6.3258,
+      "path": true,
+      "pip_distance_m": 1.230869286317658,
+      "pitch_step_deg": 3.7840000000000007,
+      "hat_rest_s": 1.467
+    },
+    {
+      "line": 47,
+      "arrival": 6,
+      "drop_m": 14.379000000000019,
+      "impact_to_walk_s": 5.733333333333333,
+      "broom_distance_m": 7.4577,
+      "path": true,
+      "pip_distance_m": 1.1989899624267868,
+      "pitch_step_deg": 3.7410000000000014,
+      "hat_rest_s": 1.833
+    },
+    {
+      "line": 48,
+      "arrival": 8,
+      "drop_m": 7.719999999999999,
+      "impact_to_walk_s": 4.966666666666667,
+      "broom_distance_m": 2.4933,
+      "path": true,
+      "pip_distance_m": 1.7593450230128236,
+      "pitch_step_deg": 2.748000000000001,
+      "hat_rest_s": 1.866
+    },
+    {
+      "line": 49,
+      "arrival": 8,
+      "drop_m": 31.05600000000001,
+      "impact_to_walk_s": 6.533333333333333,
+      "broom_distance_m": 7.3116,
+      "path": true,
+      "pip_distance_m": 1.319078981714103,
+      "pitch_step_deg": 3.782,
+      "hat_rest_s": 1.6
+    },
+    {
+      "line": 50,
+      "arrival": 8,
+      "drop_m": 1.6100000000000136,
+      "impact_to_walk_s": 4.8,
+      "broom_distance_m": 3.6203,
+      "path": true,
+      "pip_distance_m": 1.4350413861627809,
+      "pitch_step_deg": 3.746000000000002,
+      "hat_rest_s": 1.267
+    },
+    {
+      "line": 51,
+      "arrival": 7,
+      "drop_m": 34.13199999999999,
+      "impact_to_walk_s": 6.4,
+      "broom_distance_m": 14.5601,
+      "path": true,
+      "pip_distance_m": 1.2177364000472553,
+      "pitch_step_deg": 3.4029999999999987,
+      "hat_rest_s": 1.133
+    },
+    {
+      "line": 53,
+      "arrival": 8,
+      "drop_m": 4.939999999999998,
+      "impact_to_walk_s": 5.0,
+      "broom_distance_m": 7.336,
+      "path": true,
+      "pip_distance_m": 1.0866167401618705,
+      "pitch_step_deg": 3.466000000000001,
+      "hat_rest_s": 2.166
+    },
+    {
+      "line": 54,
+      "arrival": 8,
+      "drop_m": 2.649000000000001,
+      "impact_to_walk_s": 4.566666666666666,
+      "broom_distance_m": 3.7373,
+      "path": true,
+      "pip_distance_m": 1.2614790208322733,
+      "pitch_step_deg": 3.4670000000000023,
+      "hat_rest_s": 0.833
+    },
+    {
+      "line": 55,
+      "arrival": 8,
+      "drop_m": 58.10300000000001,
+      "impact_to_walk_s": 7.433333333333334,
+      "broom_distance_m": 8.7974,
+      "path": true,
+      "pip_distance_m": 1.4108230115786855,
+      "pitch_step_deg": 3.4670000000000023,
+      "hat_rest_s": 1.1
+    },
+    {
+      "line": 56,
+      "arrival": 8,
+      "drop_m": 21.201999999999998,
+      "impact_to_walk_s": 5.7,
+      "broom_distance_m": 4.3373,
+      "path": true,
+      "pip_distance_m": 1.4066065761256963,
+      "pitch_step_deg": 3.4669999999999987,
+      "hat_rest_s": 1.533
+    },
+    {
+      "line": 57,
+      "arrival": 6,
+      "drop_m": 5.753999999999991,
+      "impact_to_walk_s": 4.766666666666667,
+      "broom_distance_m": 7.335,
+      "path": true,
+      "pip_distance_m": 1.294959871965166,
+      "pitch_step_deg": 3.4450000000000003,
+      "hat_rest_s": 1.5
+    },
+    {
+      "line": 62,
+      "arrival": 8,
+      "drop_m": 23.759000000000015,
+      "impact_to_walk_s": 6.933333333333334,
+      "broom_distance_m": 3.2407,
+      "path": true,
+      "pip_distance_m": 1.5511422436385396,
+      "pitch_step_deg": 3.405999999999999,
+      "hat_rest_s": 2.3
+    },
+    {
+      "line": 74,
+      "arrival": 6,
+      "drop_m": 5.435000000000002,
+      "impact_to_walk_s": 4.833333333333333,
+      "broom_distance_m": 8.0563,
+      "path": true,
+      "pip_distance_m": 1.397759943624064,
+      "pitch_step_deg": 3.686,
+      "hat_rest_s": 1.666
+    },
+    {
+      "line": 83,
+      "arrival": 8,
+      "drop_m": 2.728999999999999,
+      "impact_to_walk_s": 4.9,
+      "broom_distance_m": 12.1395,
+      "path": true,
+      "pip_distance_m": 1.367916693369891,
+      "pitch_step_deg": 3.9380000000000006,
+      "hat_rest_s": 2.0
+    },
+    {
+      "line": 84,
+      "arrival": 6,
+      "drop_m": 6.407999999999987,
+      "impact_to_walk_s": 4.933333333333334,
+      "broom_distance_m": 7.717,
+      "path": true,
+      "pip_distance_m": 1.266322336532056,
+      "pitch_step_deg": 3.6739999999999995,
+      "hat_rest_s": 1.666
+    },
+    {
+      "line": 86,
+      "arrival": 8,
+      "drop_m": 11.673000000000002,
+      "impact_to_walk_s": 5.033333333333333,
+      "broom_distance_m": 7.4145,
+      "path": true,
+      "pip_distance_m": 1.1189993565682226,
+      "pitch_step_deg": 3.6489999999999996,
+      "hat_rest_s": 1.333
+    },
+    {
+      "line": 104,
+      "arrival": 6,
+      "drop_m": 0.8239999999999981,
+      "impact_to_walk_s": 4.566666666666666,
+      "broom_distance_m": 5.3238,
+      "path": true,
+      "pip_distance_m": 1.466010647983164,
+      "pitch_step_deg": 3.4669999999999987,
+      "hat_rest_s": 1.8
+    },
+    {
+      "line": 106,
+      "arrival": 7,
+      "drop_m": 0.2779999999999916,
+      "impact_to_walk_s": 4.833333333333333,
+      "broom_distance_m": 7.666,
+      "path": true,
+      "pip_distance_m": 1.2713644717389343,
+      "pitch_step_deg": 5.003,
+      "hat_rest_s": 1.866
+    },
+    {
+      "line": 129,
+      "arrival": 6,
+      "drop_m": 1.4039999999999964,
+      "impact_to_walk_s": 4.6,
+      "broom_distance_m": 5.6313,
+      "path": true,
+      "pip_distance_m": 1.5002077656111141,
+      "pitch_step_deg": 3.4670000000000023,
+      "hat_rest_s": 1.866
+    },
+    {
+      "line": 131,
+      "arrival": 6,
+      "drop_m": 6.543000000000006,
+      "impact_to_walk_s": 5.033333333333333,
+      "broom_distance_m": 7.3142,
+      "path": true,
+      "pip_distance_m": 1.4154953408613093,
+      "pitch_step_deg": 3.4670000000000023,
+      "hat_rest_s": 1.5
+    },
+    {
+      "line": 135,
+      "arrival": 8,
+      "drop_m": 5.814000000000007,
+      "impact_to_walk_s": 4.9,
+      "broom_distance_m": 6.0308,
+      "path": true,
+      "pip_distance_m": 1.3610926272667676,
+      "pitch_step_deg": 3.4669999999999987,
+      "hat_rest_s": 1.567
+    },
+    {
+      "line": 137,
+      "arrival": 6,
+      "drop_m": 1.4449999999999932,
+      "impact_to_walk_s": 4.733333333333333,
+      "broom_distance_m": 11.8799,
+      "path": true,
+      "pip_distance_m": 1.4241657242048789,
+      "pitch_step_deg": 3.4130000000000003,
+      "hat_rest_s": 2.1
+    },
+    {
+      "line": 144,
+      "arrival": 8,
+      "drop_m": 4.072000000000003,
+      "impact_to_walk_s": 4.733333333333333,
+      "broom_distance_m": 7.5523,
+      "path": true,
+      "pip_distance_m": 1.148504092287032,
+      "pitch_step_deg": 3.4250000000000007,
+      "hat_rest_s": 1.6
+    },
+    {
+      "line": 148,
+      "arrival": 8,
+      "drop_m": 35.831,
+      "impact_to_walk_s": 7.166666666666667,
+      "broom_distance_m": 7.3184,
+      "path": true,
+      "pip_distance_m": 1.3691560210582503,
+      "pitch_step_deg": 3.365000000000002,
+      "hat_rest_s": 2.0
+    },
+    {
+      "line": 149,
+      "arrival": 6,
+      "drop_m": 0.25,
+      "impact_to_walk_s": 4.666666666666667,
+      "broom_distance_m": 2.9705,
+      "path": true,
+      "pip_distance_m": 1.3088312267057642,
+      "pitch_step_deg": 3.3550000000000004,
+      "hat_rest_s": 1.7
+    },
+    {
+      "line": 150,
+      "arrival": 8,
+      "drop_m": 15.79,
+      "impact_to_walk_s": 5.7,
+      "broom_distance_m": 1.6732,
+      "path": true,
+      "pip_distance_m": 1.3864811394317513,
+      "pitch_step_deg": 3.3759999999999977,
+      "hat_rest_s": 1.833
+    },
+    {
+      "line": 151,
+      "arrival": 7,
+      "drop_m": 0.8519999999999994,
+      "impact_to_walk_s": 4.666666666666667,
+      "broom_distance_m": 3.6522,
+      "path": true,
+      "pip_distance_m": 1.3436119752369136,
+      "pitch_step_deg": 3.3530000000000015,
+      "hat_rest_s": 1.567
+    },
+    {
+      "line": 152,
+      "arrival": 7,
+      "drop_m": 2.7909999999999995,
+      "impact_to_walk_s": 4.833333333333333,
+      "broom_distance_m": 4.9015,
+      "path": true,
+      "pip_distance_m": 1.1862161565246576,
+      "pitch_step_deg": 3.4670000000000023,
+      "hat_rest_s": 1.733
+    },
+    {
+      "line": 153,
+      "arrival": 6,
+      "drop_m": -0.050999999999999934,
+      "impact_to_walk_s": 5.033333333333333,
+      "broom_distance_m": 4.3104,
+      "path": true,
+      "pip_distance_m": 1.3775464601965557,
+      "pitch_step_deg": 3.274000000000001,
+      "hat_rest_s": 1.933
+    },
+    {
+      "line": 155,
+      "arrival": 7,
+      "drop_m": 51.07,
+      "impact_to_walk_s": 7.133333333333334,
+      "broom_distance_m": 7.3572,
+      "path": true,
+      "pip_distance_m": 1.228979690637706,
+      "pitch_step_deg": 3.219999999999999,
+      "hat_rest_s": 1.2
+    },
+    {
+      "line": 156,
+      "arrival": 6,
+      "drop_m": 9.046999999999997,
+      "impact_to_walk_s": 5.3,
+      "broom_distance_m": 8.151,
+      "path": true,
+      "pip_distance_m": 1.0940280435162546,
+      "pitch_step_deg": 2.9510000000000005,
+      "hat_rest_s": 1.7
+    },
+    {
+      "line": 157,
+      "arrival": 6,
+      "drop_m": 6.031000000000006,
+      "impact_to_walk_s": 4.9,
+      "broom_distance_m": 8.0276,
+      "path": true,
+      "pip_distance_m": 1.5048578304942557,
+      "pitch_step_deg": 3.4669999999999987,
+      "hat_rest_s": 1.533
+    },
+    {
+      "line": 158,
+      "arrival": 8,
+      "drop_m": 1.8870000000000005,
+      "impact_to_walk_s": 4.7,
+      "broom_distance_m": 3.4709,
+      "path": true,
+      "pip_distance_m": 1.1410802162862883,
+      "pitch_step_deg": 3.4670000000000023,
+      "hat_rest_s": 2.133
+    },
+    {
+      "line": 169,
+      "arrival": 8,
+      "drop_m": 2.061,
+      "impact_to_walk_s": 4.8,
+      "broom_distance_m": 3.6092,
+      "path": true,
+      "pip_distance_m": 1.479570887115551,
+      "pitch_step_deg": 4.460000000000001,
+      "hat_rest_s": 2.166
+    },
+    {
+      "line": 171,
+      "arrival": 8,
+      "drop_m": 28.274,
+      "impact_to_walk_s": 6.1,
+      "broom_distance_m": 7.3938,
+      "path": true,
+      "pip_distance_m": 1.222645762271259,
+      "pitch_step_deg": 3.4669999999999987,
+      "hat_rest_s": 1.333
+    },
+    {
+      "line": 172,
+      "arrival": 8,
+      "drop_m": 1.396,
+      "impact_to_walk_s": 4.666666666666667,
+      "broom_distance_m": 3.4862,
+      "path": true,
+      "pip_distance_m": 1.5164911275704815,
+      "pitch_step_deg": 3.414999999999999,
+      "hat_rest_s": 1.067
+    },
+    {
+      "line": 173,
+      "arrival": 6,
+      "drop_m": 0.2160000000000002,
+      "impact_to_walk_s": 4.466666666666667,
+      "broom_distance_m": 7.596,
+      "path": true,
+      "pip_distance_m": 1.438378966058691,
+      "pitch_step_deg": 3.4669999999999987,
+      "hat_rest_s": 1.9
+    },
+    {
+      "line": 174,
+      "arrival": 8,
+      "drop_m": 55.777,
+      "impact_to_walk_s": 7.266666666666667,
+      "broom_distance_m": 4.9915,
+      "path": true,
+      "pip_distance_m": 1.3108119811780308,
+      "pitch_step_deg": 3.3949999999999996,
+      "hat_rest_s": 1.067
+    },
+    {
+      "line": 178,
+      "arrival": 6,
+      "drop_m": 24.906000000000006,
+      "impact_to_walk_s": 6.333333333333333,
+      "broom_distance_m": 5.9581,
+      "path": true,
+      "pip_distance_m": 1.3537681152989258,
+      "pitch_step_deg": 3.396000000000001,
+      "hat_rest_s": 1.567
+    },
+    {
+      "line": 179,
+      "arrival": 8,
+      "drop_m": 10.11099999999999,
+      "impact_to_walk_s": 5.333333333333333,
+      "broom_distance_m": 9.1494,
+      "path": true,
+      "pip_distance_m": 1.3097222033698617,
+      "pitch_step_deg": 3.404,
+      "hat_rest_s": 2.0
+    },
+    {
+      "line": 180,
+      "arrival": 6,
+      "drop_m": 23.26600000000002,
+      "impact_to_walk_s": 5.933333333333334,
+      "broom_distance_m": 3.3213,
+      "path": true,
+      "pip_distance_m": 1.3239901019266995,
+      "pitch_step_deg": 3.4670000000000023,
+      "hat_rest_s": 1.567
+    },
+    {
+      "line": 181,
+      "arrival": 6,
+      "drop_m": 16.194000000000017,
+      "impact_to_walk_s": 5.8,
+      "broom_distance_m": 7.7367,
+      "path": true,
+      "pip_distance_m": 1.1925164988376193,
+      "pitch_step_deg": 3.4030000000000022,
+      "hat_rest_s": 1.367
+    },
+    {
+      "line": 182,
+      "arrival": 6,
+      "drop_m": 1.9569999999999936,
+      "impact_to_walk_s": 4.566666666666666,
+      "broom_distance_m": 1.9304,
+      "path": true,
+      "pip_distance_m": 1.2644871015554175,
+      "pitch_step_deg": 3.346,
+      "hat_rest_s": 1.067
+    },
+    {
+      "line": 183,
+      "arrival": 6,
+      "drop_m": 13.824000000000012,
+      "impact_to_walk_s": 5.666666666666667,
+      "broom_distance_m": 5.9113,
+      "path": true,
+      "pip_distance_m": 1.2064816658367266,
+      "pitch_step_deg": 3.436,
+      "hat_rest_s": 1.533
+    },
+    {
+      "line": 192,
+      "arrival": 6,
+      "drop_m": 18.99900000000001,
+      "impact_to_walk_s": 5.533333333333333,
+      "broom_distance_m": 8.4055,
+      "path": true,
+      "pip_distance_m": 1.4926179718869717,
+      "pitch_step_deg": 3.3729999999999976,
+      "hat_rest_s": 1.067
+    },
+    {
+      "line": 196,
+      "arrival": 6,
+      "drop_m": 2.6610000000000014,
+      "impact_to_walk_s": 4.566666666666666,
+      "broom_distance_m": 6.1328,
+      "path": true,
+      "pip_distance_m": 1.4096067465786317,
+      "pitch_step_deg": 3.343,
+      "hat_rest_s": 1.467
+    },
+    {
+      "line": 198,
+      "arrival": 6,
+      "drop_m": 7.439999999999998,
+      "impact_to_walk_s": 4.966666666666667,
+      "broom_distance_m": 7.9782,
+      "path": true,
+      "pip_distance_m": 1.2059835405178603,
+      "pitch_step_deg": 3.463000000000001,
+      "hat_rest_s": 1.4
+    },
+    {
+      "line": 219,
+      "arrival": 6,
+      "drop_m": 16.619000000000028,
+      "impact_to_walk_s": 5.733333333333333,
+      "broom_distance_m": 7.392,
+      "path": true,
+      "pip_distance_m": 1.3475188829845812,
+      "pitch_step_deg": 3.3870000000000005,
+      "hat_rest_s": 2.1
+    },
+    {
+      "line": 222,
+      "arrival": 6,
+      "drop_m": 0.7799999999999727,
+      "impact_to_walk_s": 4.733333333333333,
+      "broom_distance_m": 7.4035,
+      "path": true,
+      "pip_distance_m": 1.3090083116619218,
+      "pitch_step_deg": 3.4670000000000023,
+      "hat_rest_s": 1.5
+    },
+    {
+      "line": 225,
+      "arrival": 8,
+      "drop_m": 3.2520000000000095,
+      "impact_to_walk_s": 4.8,
+      "broom_distance_m": 1.6046,
+      "path": true,
+      "pip_distance_m": 1.7454715752484156,
+      "pitch_step_deg": 3.1510000000000034,
+      "hat_rest_s": 2.066
+    },
+    {
+      "line": 227,
+      "arrival": 6,
+      "drop_m": 5.205999999999989,
+      "impact_to_walk_s": 5.166666666666667,
+      "broom_distance_m": 8.2012,
+      "path": true,
+      "pip_distance_m": 1.1531550849733962,
+      "pitch_step_deg": 3.4670000000000023,
+      "hat_rest_s": 1.667
+    },
+    {
+      "line": 228,
+      "arrival": 7,
+      "drop_m": 8.61099999999999,
+      "impact_to_walk_s": 6.2,
+      "broom_distance_m": 2.5857,
+      "path": true,
+      "pip_distance_m": 1.5061652233403204,
+      "pitch_step_deg": 3.4019999999999975,
+      "hat_rest_s": 1.966
+    },
+    {
+      "line": 229,
+      "arrival": 6,
+      "drop_m": 40.16599999999997,
+      "impact_to_walk_s": 6.733333333333333,
+      "broom_distance_m": 1.413,
+      "path": true,
+      "pip_distance_m": 1.3778446356538492,
+      "pitch_step_deg": 2.6069999999999993,
+      "hat_rest_s": 1.667
+    },
+    {
+      "line": 230,
+      "arrival": 8,
+      "drop_m": 22.670999999999992,
+      "impact_to_walk_s": 5.533333333333333,
+      "broom_distance_m": 8.3809,
+      "path": true,
+      "pip_distance_m": 1.1955003094939085,
+      "pitch_step_deg": 3.3949999999999996,
+      "hat_rest_s": 0.9
+    },
+    {
+      "line": 231,
+      "arrival": 8,
+      "drop_m": 6.713999999999999,
+      "impact_to_walk_s": 5.033333333333333,
+      "broom_distance_m": 2.3632,
+      "path": true,
+      "pip_distance_m": 1.0005494990253776,
+      "pitch_step_deg": 3.467000000000006,
+      "hat_rest_s": 2.033
+    },
+    {
+      "line": 232,
+      "arrival": 8,
+      "drop_m": 69.01300000000003,
+      "impact_to_walk_s": 7.4,
+      "broom_distance_m": 2.6684,
+      "path": true,
+      "pip_distance_m": 1.465696506784378,
+      "pitch_step_deg": 3.2020000000000017,
+      "hat_rest_s": 0.367
+    },
+    {
+      "line": "dive",
+      "arrival": 5,
+      "drop_m": 2.515999999999991,
+      "impact_to_walk_s": 4.566666666666666,
+      "broom_distance_m": 7.8907,
+      "path": true,
+      "pip_distance_m": 1.2145112967774119,
+      "pitch_step_deg": 4.053999999999988,
+      "hat_rest_s": 1.5
+    },
+    {
+      "line": "bank",
+      "arrival": 6,
+      "drop_m": 4.7309999999999945,
+      "impact_to_walk_s": 5.666666666666667,
+      "broom_distance_m": 4.3582,
+      "path": true,
+      "pip_distance_m": 1.2630050118667102,
+      "pitch_step_deg": 3.4669999999999987,
+      "hat_rest_s": 1.766
+    },
+    {
+      "line": "building",
+      "arrival": 7,
+      "drop_m": 6.790999999999997,
+      "impact_to_walk_s": 4.866666666666666,
+      "broom_distance_m": 7.343,
+      "path": true,
+      "pip_distance_m": 1.278264628314477,
+      "pitch_step_deg": 3.4670000000000023,
+      "hat_rest_s": 1.167
+    },
+    {
+      "line": "shoulder",
+      "arrival": 8,
+      "drop_m": 55.858999999999924,
+      "impact_to_walk_s": 7.066666666666666,
+      "broom_distance_m": 3.1472,
+      "path": true,
+      "pip_distance_m": 1.3707628131811114,
+      "pitch_step_deg": 3.6310000000000002,
+      "hat_rest_s": 0.733
+    },
+    {
+      "line": "cliff",
+      "arrival": 7,
+      "drop_m": 29.59400000000005,
+      "impact_to_walk_s": 5.866666666666666,
+      "broom_distance_m": 3.7475,
+      "path": true,
+      "pip_distance_m": 1.1301480168543778,
+      "pitch_step_deg": 3.3690000000000033,
+      "hat_rest_s": 1.067
+    },
+    {
+      "line": "rib",
+      "arrival": 8,
+      "drop_m": 0.5850000000000364,
+      "impact_to_walk_s": 4.833333333333333,
+      "broom_distance_m": 2.0725,
+      "path": true,
+      "pip_distance_m": 1.0763839138522486,
+      "pitch_step_deg": 3.4480000000000004,
+      "hat_rest_s": 0.933
+    },
+    {
+      "line": "outcrop",
+      "arrival": 8,
+      "drop_m": 7.783999999999992,
+      "impact_to_walk_s": 5.0,
+      "broom_distance_m": 3.2886,
+      "path": true,
+      "pip_distance_m": 1.2950334088353825,
+      "pitch_step_deg": 3.442,
+      "hat_rest_s": 2.033
+    }
+  ]
+}
