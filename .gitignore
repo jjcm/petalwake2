@@ -1,0 +1,16 @@
+.DS_Store
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Builds/
+*.log
+*.xcworkspace/
+*.xcodeproj/
+__pycache__/
+.ruff_cache/
+*.py[cod]
+*.nb[ci]
+/Proof/**/*.mp4
+/Proof/**/*.wav
+/Video-87733.mp4
