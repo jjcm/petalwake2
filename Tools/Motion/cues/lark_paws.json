@@ -1,0 +1,8 @@
+{
+  "role": "lark",
+  "name": "paws",
+  "prompt": "Two synchronized orthographic views of the very same confident woman. Fixed split screen animation reference. Left panel shows a fixed front view facing the viewer. Right panel shows a fixed side profile facing screen right. Both views perform precisely the same movement at exactly the same time. After a moment she bends her knees into a low balanced crouch, keeping both feet fixed. Looks down in front of her and presents her open blue right palm towards the camera at the level of her knees, fingers pointing down in a greeting. She offers the hand a moment, smiles, then returns to standing. Graceful lively full-body animation with realistic weight, follow-through and overlapping movement. Both cameras locked and motionless. Her right sleeve stays bright blue, her left sleeve pink. Her right leg stays cyan, left leg yellow. Same person and costume throughout. Fixed grey studio wall and floor. Full body in each panel from head to feet throughout, constant size and framing. The black divider is static. No camera movement, captions, cuts, extra subjects or props.",
+  "seed": 315455,
+  "width": 1024,
+  "loop_pose": true
+}

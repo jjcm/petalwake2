@@ -1,0 +1,8 @@
+{
+  "role": "rosa",
+  "name": "apron",
+  "prompt": "Two synchronized orthographic views of the very same confident woman. Fixed split screen animation reference. Left panel shows a fixed front view facing the viewer. Right panel shows a fixed side profile facing screen right. Both views perform precisely the same movement at exactly the same time. The baker has been kneading dough. She looks down at her work clothes, raises her hands to either side of her hips with fingers spread, wipes flour from both palms down the front of her apron twice. She straightens her back and looks around, satisfied. Both feet stay flat, planted in one place. No other objects. Graceful lively full-body animation with realistic weight, follow-through and overlapping movement. Both cameras locked and motionless. Her right sleeve stays bright blue, her left sleeve pink. Her right leg stays cyan, left leg yellow. Same person and costume throughout. Fixed grey studio wall and floor. Full body in each panel from head to feet throughout, constant size and framing. The black divider is static. No camera movement, captions, cuts, extra subjects or props.",
+  "seed": 753251,
+  "width": 1024,
+  "loop_pose": true
+}

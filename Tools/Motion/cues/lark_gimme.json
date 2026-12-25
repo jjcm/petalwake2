@@ -1,0 +1,8 @@
+{
+  "role": "lark",
+  "name": "gimme",
+  "prompt": "Two synchronized orthographic views of the very same confident woman. Fixed split screen animation reference. Left panel shows a fixed front view facing the viewer. Right panel shows a fixed side profile facing screen right. Both views perform precisely the same movement at exactly the same time. She crouches down on her haunches, extending her right arm forward to offer a gentle palm at the height of her knees to someone very small in front. She waits in that position then rises up by planting her left hand on her thigh, and lifts the arm back, relaxing. Both feet planted, full length. Graceful lively full-body animation with realistic weight, follow-through and overlapping movement. Both cameras locked and motionless. Her right sleeve stays bright blue, her left sleeve pink. Her right leg stays cyan, left leg yellow. Same person and costume throughout. Fixed grey studio wall and floor. Full body in each panel from head to feet throughout, constant size and framing. The black divider is static. No camera movement, captions, cuts, extra subjects or props.",
+  "seed": 48611,
+  "width": 1024,
+  "loop_pose": true
+}

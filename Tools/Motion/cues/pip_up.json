@@ -1,0 +1,8 @@
+{
+  "role": "pip",
+  "name": "up",
+  "prompt": "Two synchronized orthographic views of the very same fluffy calico kitten. Fixed split screen animation reference. Left panel shows a fixed front view facing the viewer. Right panel shows a fixed side profile facing screen right. Both views perform precisely the same movement at exactly the same time. The kitten looks up at someone much taller, balances on both hind legs with front paws lifted. Extends the blue forepaw playfully in front of its face as though giving a high five, holds this for a second and drops back onto all fours gently. Front paws in perspective follow each other. All four paws always visible. Graceful lively full-body animation with realistic weight, follow-through and overlapping movement. Both cameras locked and motionless. Exactly four legs. The near foreleg in profile stays blue and the near hind leg cyan. The far foreleg stays pink, far hind leg yellow. One long striped tail with a cream tip. Fixed grey studio wall and floor. Full body in each panel from head to feet throughout, constant size and framing. The black divider is static. No camera movement, captions, cuts, extra subjects or props.",
+  "seed": 854360,
+  "width": 1024,
+  "loop_pose": true
+}

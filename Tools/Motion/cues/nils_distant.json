@@ -1,0 +1,8 @@
+{
+  "role": "nils",
+  "name": "distant",
+  "prompt": "Two synchronized orthographic views of the very same middle aged man. Fixed split screen animation reference. Left panel shows a fixed front view facing the viewer. Right panel shows a fixed side profile facing screen right. Both views perform precisely the same movement at exactly the same time. A sailor spots a friend far away on a boat, lifts his blue arm to wave a long, slow goodbye over his head, his pink hand at his waist. Then drops his arms and chuckles warmly, with both feet planted. Graceful lively full-body animation with realistic weight, follow-through and overlapping movement. Both cameras locked and motionless. His right sleeve stays bright blue, his left sleeve pink. His right leg stays cyan, left leg yellow. Same person and costume throughout. Fixed grey studio wall and floor. Full body in each panel from head to feet throughout, constant size and framing. The black divider is static. No camera movement, captions, cuts, extra subjects or props.",
+  "seed": 381774,
+  "width": 1024,
+  "loop_pose": true
+}

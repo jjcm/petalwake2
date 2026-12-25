@@ -1,0 +1,8 @@
+{
+  "role": "lark",
+  "name": "patient",
+  "prompt": "Two synchronized orthographic views of the very same confident woman. Fixed split screen animation reference. Left panel shows a fixed front view facing the viewer. Right panel shows a fixed side profile facing screen right. Both views perform precisely the same movement at exactly the same time. In a quiet conversation, she is listening, hands behind her back, taking one breath as she tilts her head down and nods yes then looks up, hands relaxing to her sides again. Both feet fixed. Full length throughout. Graceful lively full-body animation with realistic weight, follow-through and overlapping movement. Both cameras locked and motionless. Her right sleeve stays bright blue, her left sleeve pink. Her right leg stays cyan, left leg yellow. Same person and costume throughout. Fixed grey studio wall and floor. Full body in each panel from head to feet throughout, constant size and framing. The black divider is static. No camera movement, captions, cuts, extra subjects or props.",
+  "seed": 841525,
+  "width": 1024,
+  "loop_pose": true
+}
